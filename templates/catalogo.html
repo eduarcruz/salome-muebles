@@ -1,0 +1,663 @@
+{% extends "base.html" %}
+
+{% block title %}Colección y Ambientes | Salomé Muebles{% endblock %}
+
+{% block description %}
+Explora los ambientes de Salomé Muebles, descubre muebles para cada espacio y encuentra la combinación ideal para tu
+hogar.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .catalog-page {
+        color: #29251f;
+        background: #faf9f6;
+        padding-bottom: 70px;
+    }
+
+    .catalog-hero {
+        max-width: 1250px;
+        margin: auto;
+        padding: 75px 24px 45px;
+        text-align: center;
+    }
+
+    .catalog-eyebrow {
+        color: #b18b45;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    .catalog-hero h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(38px, 6vw, 66px);
+        font-weight: 600;
+        line-height: 1.05;
+        margin: 18px 0;
+    }
+
+    .catalog-hero p {
+        max-width: 680px;
+        margin: auto;
+        color: #777168;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .catalog-section {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 35px 24px;
+    }
+
+    .catalog-section-heading {
+        margin-bottom: 27px;
+    }
+
+    .catalog-section-heading span {
+        color: #b18b45;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .catalog-section-heading h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 39px;
+        font-weight: 600;
+        margin: 8px 0;
+    }
+
+    .catalog-section-heading p {
+        color: #777168;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .ambient-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .ambient-card {
+        position: relative;
+        min-height: 390px;
+        overflow: hidden;
+        border-radius: 5px;
+        background: #e9e5de;
+        color: white;
+        text-decoration: none;
+        isolation: isolate;
+    }
+
+    .ambient-card img {
+        width: 100%;
+        height: 100%;
+        min-height: 390px;
+        position: absolute;
+        inset: 0;
+        object-fit: cover;
+        transition: transform .6s ease;
+        z-index: -2;
+    }
+
+    .ambient-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top,
+                rgba(0, 0, 0, .78),
+                rgba(0, 0, 0, .04) 75%);
+        z-index: -1;
+    }
+
+    .ambient-card:hover img {
+        transform: scale(1.06);
+    }
+
+    .ambient-info {
+        position: absolute;
+        left: 25px;
+        right: 25px;
+        bottom: 25px;
+    }
+
+    .ambient-info span {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .ambient-info h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 35px;
+        margin: 8px 0;
+    }
+
+    .ambient-info p {
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 0 0 15px;
+    }
+
+    .ambient-link {
+        display: inline-block;
+        color: white;
+        border-bottom: 1px solid #d7b66f;
+        padding-bottom: 5px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .catalog-filters {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 25px 0 30px;
+    }
+
+    .catalog-filter {
+        padding: 10px 19px;
+        border: 1px solid #ddd7ce;
+        background: transparent;
+        color: #625c53;
+        border-radius: 30px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 12px;
+        transition: .2s;
+    }
+
+    .catalog-filter:hover,
+    .catalog-filter.active {
+        background: #29251f;
+        color: white;
+        border-color: #29251f;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .product-card {
+        background: white;
+        border: 1px solid #eeeae4;
+        overflow: hidden;
+        transition: transform .25s, box-shadow .25s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .07);
+    }
+
+    .product-image {
+        height: 270px;
+        position: relative;
+        overflow: hidden;
+        background: #eeeae4;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform .4s ease;
+    }
+
+    .product-card:hover .product-image img {
+        transform: scale(1.04);
+    }
+
+    .product-image-empty {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #958b7d;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .product-content {
+        padding: 22px;
+    }
+
+    .product-category {
+        color: #b18b45;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+
+    .product-content h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 27px;
+        margin: 9px 0;
+    }
+
+    .product-description {
+        color: #777168;
+        font-size: 13px;
+        line-height: 1.7;
+        min-height: 44px;
+    }
+
+    .product-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-top: 1px solid #eeeae4;
+        padding-top: 17px;
+        margin-top: 18px;
+    }
+
+    .product-price {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .product-detail-link {
+        background: #29251f;
+        color: white;
+        padding: 11px 15px;
+        text-decoration: none;
+        font-size: 11px;
+        border-radius: 3px;
+        white-space: nowrap;
+    }
+
+    .product-detail-link:hover {
+        background: #514637;
+    }
+
+    .empty-catalog {
+        grid-column: 1 / -1;
+        padding: 45px 20px;
+        text-align: center;
+        background: white;
+        border: 1px solid #eeeae4;
+        color: #777168;
+        line-height: 1.8;
+    }
+
+    .catalog-error {
+        max-width: 1250px;
+        margin: 0 auto 20px;
+        padding: 16px 22px;
+        background: #fff0ed;
+        border: 1px solid #f2d0ca;
+        color: #9c352d;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .catalog-cta {
+        max-width: 1250px;
+        margin: 55px auto 0;
+        padding: 65px 25px;
+        text-align: center;
+        background: #29251f;
+        color: white;
+    }
+
+    .catalog-cta h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 42px;
+        margin: 0 0 12px;
+    }
+
+    .catalog-cta p {
+        color: #d0c9bd;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .catalog-cta a {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 13px 25px;
+        background: #c5a46b;
+        color: #211e19;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    @media(max-width: 900px) {
+
+        .ambient-grid,
+        .product-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 600px) {
+        .catalog-hero {
+            padding-top: 48px;
+        }
+
+        .ambient-grid,
+        .product-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .ambient-card,
+        .ambient-card img {
+            min-height: 340px;
+        }
+
+        .catalog-section-heading h2 {
+            font-size: 32px;
+        }
+
+        .catalog-cta {
+            margin-left: 15px;
+            margin-right: 15px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="catalog-page">
+
+    <section class="catalog-hero">
+        <span class="catalog-eyebrow">Salomé Muebles · Colecciones</span>
+
+        <h1>
+            Tu hogar, tu esencia,<br>
+            tu espacio ideal.
+        </h1>
+
+        <p>
+            Descubre ambientes diseñados para inspirarte.
+            Explora cada espacio, conoce sus muebles y crea
+            combinaciones que reflejen tu estilo de vida.
+        </p>
+    </section>
+
+    {% if error_catalogo %}
+    <div class="catalog-error">
+        En este momento no fue posible cargar los productos.
+        Estamos trabajando para restablecer la conexión.
+    </div>
+    {% endif %}
+
+    <!-- AMBIENTES -->
+    <section class="catalog-section">
+
+        <div class="catalog-section-heading">
+            <span>Explora por espacios</span>
+            <h2>Ambientes para vivirlos</h2>
+
+            <p>
+                Recorre espacios completos y descubre los muebles
+                y complementos que forman parte de cada ambiente.
+            </p>
+        </div>
+
+        <div class="ambient-grid">
+
+            <a href="#productos" class="ambient-card" data-category="salas">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+                    alt="Inspiración de sala contemporánea" loading="lazy">
+
+                <div class="ambient-info">
+                    <span>Descubre el espacio</span>
+                    <h3>Salas</h3>
+                    <p>
+                        Sofás, mesas de centro, muebles de televisión y complementos.
+                    </p>
+                    <span class="ambient-link">Explorar colección →</span>
+                </div>
+            </a>
+
+            <a href="#productos" class="ambient-card" data-category="habitaciones">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85"
+                    alt="Inspiración de habitación" loading="lazy">
+
+                <div class="ambient-info">
+                    <span>Descubre el espacio</span>
+                    <h3>Habitaciones</h3>
+                    <p>
+                        Camas, cabeceros, mesas de noche y armarios.
+                    </p>
+                    <span class="ambient-link">Explorar colección →</span>
+                </div>
+            </a>
+
+            <a href="#productos" class="ambient-card" data-category="comedores">
+                <img src="https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=1000&q=85"
+                    alt="Inspiración de comedor" loading="lazy">
+
+                <div class="ambient-info">
+                    <span>Descubre el espacio</span>
+                    <h3>Comedores</h3>
+                    <p>
+                        Mesas, sillas, aparadores y conjuntos.
+                    </p>
+                    <span class="ambient-link">Explorar colección →</span>
+                </div>
+            </a>
+
+            <a href="#productos" class="ambient-card" data-category="cocinas">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Inspiración de cocina" loading="lazy">
+
+                <div class="ambient-info">
+                    <span>Descubre el espacio</span>
+                    <h3>Cocinas</h3>
+                    <p>
+                        Soluciones funcionales para compartir y disfrutar.
+                    </p>
+                    <span class="ambient-link">Explorar colección →</span>
+                </div>
+            </a>
+
+            <a href="#productos" class="ambient-card" data-category="oficinas">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+                    alt="Inspiración de oficina" loading="lazy">
+
+                <div class="ambient-info">
+                    <span>Descubre el espacio</span>
+                    <h3>Estudios y oficinas</h3>
+                    <p>
+                        Escritorios, bibliotecas y mobiliario de trabajo.
+                    </p>
+                    <span class="ambient-link">Explorar colección →</span>
+                </div>
+            </a>
+
+            <a href="{{ url_for('personalizar') }}" class="ambient-card">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Inspiración de diseño interior" loading="lazy">
+
+                <div class="ambient-info">
+                    <span>Diseña a tu manera</span>
+                    <h3>Espacios a medida</h3>
+                    <p>
+                        Imagina tu espacio y encuentra soluciones personalizadas.
+                    </p>
+                    <span class="ambient-link">Personalizar espacio →</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="catalog-section" id="productos">
+
+        <div class="catalog-section-heading">
+            <span>Descubre nuestros muebles</span>
+            <h2>Explora la colección</h2>
+
+            <p>
+                Encuentra piezas individuales para complementar
+                tu hogar y construir ambientes a tu gusto.
+            </p>
+        </div>
+
+        <!-- FILTROS DINÁMICOS DESDE SUPABASE -->
+        <div class="catalog-filters">
+
+            <button type="button" class="catalog-filter active" data-filter="todos">
+                Todos
+            </button>
+
+            {% for categoria in categorias %}
+            <button type="button" class="catalog-filter" data-filter="{{ categoria.slug|lower }}">
+                {{ categoria.nombre }}
+            </button>
+            {% endfor %}
+
+        </div>
+
+        <!-- PRODUCTOS DINÁMICOS DESDE SUPABASE -->
+        <div class="product-grid" id="productGrid">
+
+            {% for producto in productos %}
+
+            <article class="product-card" data-category="{{ producto.categoria_slug|default('otros', true)|lower }}">
+
+                <div class="product-image">
+
+                    {% if producto.imagen %}
+                    <img src="{{ producto.imagen }}" alt="{{ producto.nombre|default('Mueble Salomé') }}"
+                        loading="lazy">
+                    {% else %}
+                    <div class="product-image-empty">
+                        Imagen próximamente
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="product-content">
+
+                    <span class="product-category">
+                        {{ producto.categoria|default('Colección Salomé') }}
+                    </span>
+
+                    <h3>{{ producto.nombre }}</h3>
+
+                    <p class="product-description">
+                        {{ producto.descripcion|default('Descubre los detalles de este diseño.') }}
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <span class="product-price">
+
+                            {% if producto.precio is defined and producto.precio is not none %}
+                            ${{ "{:,.0f}".format(producto.precio|float) }} COP
+                            {% else %}
+                            Consultar precio
+                            {% endif %}
+
+                        </span>
+
+                        <a class="product-detail-link" href="{{ url_for('producto', id=producto.id) }}">
+                            Ver producto →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <div class="empty-catalog">
+                <strong>Estamos preparando nuestra colección.</strong>
+                <br>
+                Pronto encontrarás aquí nuestros muebles y diseños.
+                <br>
+                Las fotografías de los ambientes son referencias de inspiración,
+                no representan inventario ni disponibilidad comercial.
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- DISEÑO PERSONALIZADO -->
+    <section class="catalog-cta">
+
+        <h2>Tu hogar merece algo único</h2>
+
+        <p>
+            ¿Tienes una idea especial o necesitas adaptar un mueble
+            a las dimensiones de tu espacio?
+        </p>
+
+        <a href="{{ url_for('personalizar') }}">
+            Diseñar mi espacio
+        </a>
+
+    </section>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const filtros = document.querySelectorAll(".catalog-filter");
+        const productos = document.querySelectorAll(".product-card");
+        const ambientes = document.querySelectorAll(".ambient-card");
+
+        function aplicarFiltro(categoria) {
+
+            filtros.forEach(function (boton) {
+                boton.classList.toggle(
+                    "active",
+                    boton.dataset.filter === categoria
+                );
+            });
+
+            productos.forEach(function (producto) {
+
+                const coincide =
+                    categoria === "todos" ||
+                    producto.dataset.category === categoria;
+
+                producto.style.display = coincide ? "" : "none";
+            });
+        }
+
+        filtros.forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                aplicarFiltro(boton.dataset.filter);
+            });
+        });
+
+        ambientes.forEach(function (ambiente) {
+            ambiente.addEventListener("click", function () {
+
+                const categoria = ambiente.dataset.category;
+
+                if (categoria) {
+                    aplicarFiltro(categoria);
+                }
+            });
+        });
+
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Gestión de Inventario - Admin{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Control de Inventario y Stock</h2>
+    <p style="color: #aaa;">Monitoreo en tiempo real de unidades disponibles y precios.</p>
+    <table style="width: 100%; margin-top: 1.5rem; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="border-bottom: 1px solid #444; color: #2ecc71;">
+                <th style="padding: 0.75rem;">Mueble</th>
+                <th style="padding: 0.75rem;">Categoría</th>
+                <th style="padding: 0.75rem;">Stock Actual</th>
+                <th style="padding: 0.75rem;">Precio (COP)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="border-bottom: 1px solid #222;">
+                <td style="padding: 0.75rem;">Sofá Modular Elegance</td>
+                <td style="padding: 0.75rem;">Salas</td>
+                <td style="padding: 0.75rem;">8 unidades</td>
+                <td style="padding: 0.75rem;">$2,400,000</td>
+            </tr>
+        </tbody>
+    </table>
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('admin_dashboard') }}" style="color: #2ecc71; text-decoration: none;">← Volver al
+            Dashboard</a>
+    </div>
+</div>
+{% endblock %}

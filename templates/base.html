@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#29251f">
+
+    <title>{% block title %}Salomé Muebles | Diseño para vivir{% endblock %}</title>
+
+    <meta name="description"
+        content="{% block description %}Descubre muebles y espacios diseñados para transformar tu hogar. Salomé Muebles.{% endblock %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+    <style>
+        /* MENÚ DE CUENTA DEL CLIENTE */
+
+        .account-menu {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .account-menu summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        .account-menu summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .account-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: inherit;
+            text-decoration: none;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .account-trigger svg {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+        }
+
+        .account-name {
+            max-width: 125px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .account-arrow {
+            font-size: 10px;
+            transition: transform .2s ease;
+        }
+
+        .account-menu[open] .account-arrow {
+            transform: rotate(180deg);
+        }
+
+        .account-dropdown {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 245px;
+            background: #fff;
+            color: #29251f;
+            border: 1px solid #e9e4dc;
+            border-radius: 8px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .13);
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .account-dropdown-header {
+            padding: 12px;
+            border-bottom: 1px solid #eee9e2;
+            margin-bottom: 7px;
+        }
+
+        .account-dropdown-header strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .account-dropdown-header small {
+            display: block;
+            color: #81796e;
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        .account-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 12px;
+            color: #39342e;
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 5px;
+            transition: background .2s ease;
+        }
+
+        .account-dropdown a:hover {
+            background: #f5f2ed;
+        }
+
+        .account-dropdown .logout-link {
+            color: #a33c35;
+            border-top: 1px solid #eee9e2;
+            margin-top: 7px;
+            padding-top: 14px;
+        }
+
+        .account-login-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .account-login-link svg {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .account-name {
+                max-width: 75px;
+            }
+
+            .account-dropdown {
+                right: -45px;
+                width: 230px;
+            }
+        }
+
+
+        /* =====================================================
+           CONTROLES DE ACCESIBILIDAD PARA CLIENTES
+        ===================================================== */
+
+        .salome-accessibility {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .salome-accessibility summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        .salome-accessibility summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .salome-accessibility-trigger {
+            min-width: 40px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px;
+            border: 1px solid rgba(182, 154, 120, .6);
+            border-radius: 5px;
+            background: transparent;
+            color: inherit;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .salome-accessibility-trigger:focus-visible,
+        .salome-accessibility-panel button:focus-visible,
+        .salome-help-widget summary:focus-visible {
+            outline: 3px solid #b69a78;
+            outline-offset: 3px;
+        }
+
+        .salome-accessibility-panel {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            z-index: 2000;
+            width: 270px;
+            padding: 16px;
+            background: #fff;
+            color: #29251f;
+            border: 1px solid #e9e4dc;
+            border-radius: 8px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .16);
+        }
+
+        .salome-accessibility-panel h2 {
+            margin: 0 0 12px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+        }
+
+        .salome-accessibility-group {
+            margin-bottom: 16px;
+        }
+
+        .salome-accessibility-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .salome-accessibility-group strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .salome-accessibility-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .salome-accessibility-options button {
+            min-height: 36px;
+            padding: 7px 10px;
+            border: 1px solid #d7d0c6;
+            border-radius: 4px;
+            background: #fff;
+            color: #29251f;
+            font-family: inherit;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .salome-accessibility-options button:hover {
+            background: #f5f2ed;
+        }
+
+        .salome-accessibility-options button[aria-pressed="true"] {
+            border-color: #29251f;
+            background: #29251f;
+            color: #fff;
+        }
+
+
+        /* =====================================================
+           SELECTOR DE IDIOMAS
+        ===================================================== */
+
+        .salome-language {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .salome-language-select {
+            min-height: 40px;
+            max-width: 125px;
+            padding: 8px 28px 8px 11px;
+            border: 1px solid rgba(182, 154, 120, .6);
+            border-radius: 5px;
+            background: transparent;
+            color: inherit;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            outline-offset: 3px;
+        }
+
+        .salome-language-select:focus-visible {
+            outline: 3px solid #b69a78;
+        }
+
+        .salome-language-select option {
+            background: #fff;
+            color: #29251f;
+        }
+
+        .salome-language-label {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Contenedor técnico del traductor.
+           No se muestra como parte del diseño de la tienda. */
+
+        #google_translate_element {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            left: -9999px;
+            top: 0;
+        }
+
+        .goog-te-banner-frame,
+        .goog-te-balloon-frame,
+        #goog-gt-tt {
+            display: none !important;
+        }
+
+        body {
+            top: 0 !important;
+        }
+
+        .goog-text-highlight {
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        @media (max-width: 900px) {
+            .salome-language-select {
+                max-width: 112px;
+                padding-left: 8px;
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .salome-language-select {
+                min-height: 38px;
+                max-width: 105px;
+                padding: 7px 22px 7px 7px;
+                font-size: 10px;
+            }
+        }
+
+
+        /* =====================================================
+           AYUDA RÁPIDA
+        ===================================================== */
+
+        .salome-help-widget {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 5000;
+        }
+
+        .salome-help-widget summary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 0 17px;
+            border: 1px solid #d1b18b;
+            border-radius: 30px;
+            background: #29251f;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, .2);
+            list-style: none;
+        }
+
+        .salome-help-widget summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .salome-help-panel {
+            position: absolute;
+            right: 0;
+            bottom: 60px;
+            width: min(320px, calc(100vw - 32px));
+            padding: 20px;
+            background: #fff;
+            color: #29251f;
+            border: 1px solid #e9e4dc;
+            border-radius: 9px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .17);
+        }
+
+        .salome-help-panel h2 {
+            margin: 0 0 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+        }
+
+        .salome-help-panel p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .salome-help-panel ul {
+            padding-left: 19px;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .salome-help-panel a {
+            color: #725536;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        @media (max-width: 600px) {
+
+            .salome-help-widget {
+                right: 12px;
+                bottom: 12px;
+            }
+
+            .salome-help-widget summary {
+                min-height: 44px;
+                padding: 0 14px;
+            }
+
+            .salome-accessibility-panel {
+                right: -55px;
+                width: min(270px, calc(100vw - 30px));
+            }
+
+        }
+
+
+        /* =====================================================
+           TAMAÑOS DE TEXTO
+        ===================================================== */
+
+        body[data-salome-text-size="grande"] {
+            font-size: 112.5%;
+        }
+
+        body[data-salome-text-size="muy-grande"] {
+            font-size: 125%;
+        }
+
+        body[data-salome-text-size="grande"] p,
+        body[data-salome-text-size="grande"] li,
+        body[data-salome-text-size="grande"] label,
+        body[data-salome-text-size="grande"] input,
+        body[data-salome-text-size="grande"] select,
+        body[data-salome-text-size="grande"] textarea {
+            line-height: 1.7;
+        }
+
+        body[data-salome-text-size="muy-grande"] p,
+        body[data-salome-text-size="muy-grande"] li,
+        body[data-salome-text-size="muy-grande"] label,
+        body[data-salome-text-size="muy-grande"] input,
+        body[data-salome-text-size="muy-grande"] select,
+        body[data-salome-text-size="muy-grande"] textarea {
+            line-height: 1.8;
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body data-salome-public="true">
+
+    <!-- ACCESO DIRECTO PARA NAVEGACIÓN CON TECLADO -->
+    <a href="#mainContent" class="salome-skip-link">
+        Saltar al contenido principal
+    </a>
+
+    <div class="announcement">
+        Diseño que transforma tus espacios.
+        <span>Descubre nuestra colección.</span>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+
+        <div class="header-inner">
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="mainNav">
+
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="brand-name">SALOMÉ</span>
+                <span class="brand-subtitle">M U E B L E S</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Menú principal">
+
+                <a href="{{ url_for('index') }}">Inicio</a>
+                <a href="{{ url_for('catalogo') }}">Colección</a>
+                <a href="{{ url_for('catalogo') }}">Salas</a>
+                <a href="{{ url_for('catalogo') }}">Comedores</a>
+                <a href="{{ url_for('catalogo') }}">Habitaciones</a>
+                <a href="#nosotros">Nosotros</a>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <button class="icon-button" type="button" aria-label="Buscar" title="Buscar">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 5 5"></path>
+                    </svg>
+
+                </button>
+
+
+                <!-- SELECTOR DE IDIOMAS -->
+
+                <div class="salome-language">
+
+                    <label class="salome-language-label" for="salomeLanguageSelect">
+                        Seleccionar idioma
+                    </label>
+
+                    <select id="salomeLanguageSelect" class="salome-language-select" aria-label="Seleccionar idioma"
+                        title="Seleccionar idioma">
+
+                        <option value="es">Español</option>
+                        <option value="en">English</option>
+                        <option value="pt">Português</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CONTENEDOR DEL TRADUCTOR DE GOOGLE -->
+
+                <div id="google_translate_element" aria-hidden="true"></div>
+
+
+                <!-- CONTROLES DE ACCESIBILIDAD -->
+
+                <details class="salome-accessibility" id="appearanceMenu">
+
+                    <summary class="salome-accessibility-trigger" aria-label="Abrir opciones de accesibilidad">
+
+                        <span aria-hidden="true">⚙</span>
+                        <span>Accesibilidad</span>
+
+                    </summary>
+
+                    <div class="salome-accessibility-panel" aria-label="Preferencias de visualización">
+
+                        <h2>Personaliza tu experiencia</h2>
+
+                        <div class="salome-accessibility-group">
+
+                            <strong id="salomeThemeLabel">
+                                Apariencia y contraste
+                            </strong>
+
+                            <div class="salome-accessibility-options" role="group" aria-labelledby="salomeThemeLabel">
+
+                                <button type="button" data-salome-theme-choice="original" aria-pressed="true">
+                                    Original
+                                </button>
+
+                                <button type="button" data-salome-theme-choice="claro" aria-pressed="false">
+                                    Claro
+                                </button>
+
+                                <button type="button" data-salome-theme-choice="oscuro" aria-pressed="false">
+                                    Oscuro
+                                </button>
+
+                                <button type="button" data-salome-theme-choice="contraste" aria-pressed="false">
+                                    Alto contraste
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="salome-accessibility-group">
+
+                            <strong id="salomeTextSizeLabel">
+                                Tamaño del texto
+                            </strong>
+
+                            <div class="salome-accessibility-options" role="group"
+                                aria-labelledby="salomeTextSizeLabel">
+
+                                <button type="button" data-salome-text-size="normal" aria-pressed="true">
+                                    Normal
+                                </button>
+
+                                <button type="button" data-salome-text-size="grande" aria-pressed="false">
+                                    Grande
+                                </button>
+
+                                <button type="button" data-salome-text-size="muy-grande" aria-pressed="false">
+                                    Muy grande
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <p class="salome-sr-only">
+                            Las preferencias de apariencia y tamaño de texto
+                            se guardan en este navegador.
+                        </p>
+
+                    </div>
+
+                </details>
+
+
+                {% if g.usuario %}
+
+                <!-- CLIENTE CON SESIÓN INICIADA -->
+
+                <details class="account-menu" id="accountMenu">
+
+                    <summary class="account-trigger" aria-label="Abrir menú de mi cuenta" aria-expanded="false">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                        </svg>
+
+                        <span class="account-name">
+                            {{ g.usuario.get('nombre_completo') or 'Mi cuenta' }}
+                        </span>
+
+                        <span class="account-arrow" aria-hidden="true">▼</span>
+
+                    </summary>
+
+                    <div class="account-dropdown">
+
+                        <div class="account-dropdown-header">
+
+                            <strong>
+                                Hola, {{ g.usuario.get('nombre_completo') or 'Bienvenido' }}
+                            </strong>
+
+                            <small>{{ g.usuario.get('correo') or '' }}</small>
+
+                        </div>
+
+                        <a href="/cliente/perfil">
+                            <span aria-hidden="true">👤</span>
+                            Mi cuenta
+                        </a>
+
+                        <a href="/cliente/perfil">
+                            <span aria-hidden="true">📍</span>
+                            Mis direcciones
+                        </a>
+
+                        <a href="/cliente/pedidos">
+                            <span aria-hidden="true">📦</span>
+                            Mis pedidos
+                        </a>
+
+                        <a href="/cliente/beneficios">
+                            <span aria-hidden="true">🎁</span>
+                            Mis beneficios
+                        </a>
+
+                        <a href="/cliente/perfil">
+                            <span aria-hidden="true">⚙️</span>
+                            Configuración
+                        </a>
+
+                        <a href="{{ url_for('logout') }}" class="logout-link">
+                            <span aria-hidden="true">↪</span>
+                            Cerrar sesión
+                        </a>
+
+                    </div>
+
+                </details>
+
+                {% else %}
+
+                <!-- VISITANTE SIN SESIÓN -->
+
+                <a href="{{ url_for('login') }}" class="icon-button account-login-link" aria-label="Iniciar sesión"
+                    title="Mi cuenta">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                    </svg>
+
+                </a>
+
+                {% endif %}
+
+
+                <a href="{{ url_for('carrito') }}" class="icon-button cart-link" aria-label="Carrito">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h2l2.5 12h11L21 7H6"></path>
+                        <circle cx="9" cy="20" r="1"></circle>
+                        <circle cx="18" cy="20" r="1"></circle>
+                    </svg>
+
+                    <span class="cart-count" id="cartCount">0</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main id="mainContent" tabindex="-1">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="site-footer" id="nosotros">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="{{ url_for('index') }}" class="brand footer-logo">
+                    <span class="brand-name">SALOMÉ</span>
+                    <span class="brand-subtitle">M U E B L E S</span>
+                </a>
+
+                <p>
+                    Creamos espacios que inspiran, muebles que acompañan
+                    y experiencias para disfrutar cada rincón de tu hogar.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Explora</h3>
+
+                <a href="{{ url_for('catalogo') }}">Colección</a>
+                <a href="{{ url_for('catalogo') }}">Salas</a>
+                <a href="{{ url_for('catalogo') }}">Comedores</a>
+                <a href="{{ url_for('catalogo') }}">Habitaciones</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Servicio</h3>
+
+                <a href="#">Contacto</a>
+                <a href="#">Envíos</a>
+                <a href="#">Garantías</a>
+                <a href="#">Preguntas frecuentes</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Conecta con nosotros</h3>
+
+                <p>Estamos para ayudarte a crear tu espacio ideal.</p>
+
+                <a href="#" class="footer-contact">
+                    Habla con un asesor ↗
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="currentYear"></span> Salomé Muebles.
+            </span>
+
+            <span>Diseño para vivir.</span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- AYUDA RÁPIDA PARA CLIENTES -->
+
+    <details class="salome-help-widget" id="salomeHelpWidget">
+
+        <summary aria-label="Abrir ayuda rápida">
+
+            <span aria-hidden="true">?</span>
+            <span>¿Necesitas ayuda?</span>
+
+        </summary>
+
+        <div class="salome-help-panel" aria-label="Información de ayuda">
+
+            <h2>Estamos para ayudarte</h2>
+
+            <p>
+                Puedes utilizar estas opciones para orientarte dentro
+                de Salomé Muebles.
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Inicio:</strong>
+                    descubre nuestra tienda y novedades.
+                </li>
+
+                <li>
+                    <strong>Colección:</strong>
+                    explora los muebles disponibles.
+                </li>
+
+                <li>
+                    <strong>Mi cuenta:</strong>
+                    consulta tus datos y pedidos.
+                </li>
+
+                <li>
+                    <strong>Carrito:</strong>
+                    revisa los productos que deseas comprar.
+                </li>
+            </ul>
+
+            <p>
+                <strong>Atajos de teclado:</strong>
+            </p>
+
+            <ul>
+                <li>Alt + 1: Inicio.</li>
+                <li>Alt + 2: Colección.</li>
+                <li>Alt + 3: Carrito.</li>
+                <li>Alt + 0: Ayuda.</li>
+                <li>Escape: cerrar menús.</li>
+            </ul>
+
+            <p>
+                Para cerrar esta ayuda, vuelve a seleccionar
+                el botón «¿Necesitas ayuda?» o presiona Escape.
+            </p>
+
+        </div>
+
+    </details>
+
+
+    <!-- REGIÓN DE ANUNCIOS PARA LECTORES DE PANTALLA -->
+
+    <div id="salomeLiveRegion" class="salome-sr-only" role="status" aria-live="polite" aria-atomic="true">
+    </div>
+
+
+    <!-- GOOGLE TRANSLATE -->
+
+    <script>
+        /*
+         * GOOGLE TRANSLATE
+         * Idioma original: español.
+         * Idiomas disponibles: inglés y portugués.
+         */
+
+        function googleTranslateElementInit() {
+
+            if (
+                !window.google ||
+                !window.google.translate ||
+                !window.google.translate.TranslateElement
+            ) {
+                return;
+            }
+
+            new google.translate.TranslateElement(
+                {
+                    pageLanguage: "es",
+                    includedLanguages: "en,pt",
+                    autoDisplay: false,
+                    multilanguagePage: true
+                },
+                "google_translate_element"
+            );
+
+        }
+    </script>
+
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async>
+    </script>
+
+
+    <!-- GESTIÓN DEL SELECTOR DE IDIOMAS -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const languageSelect = document.getElementById(
+                "salomeLanguageSelect"
+            );
+
+            if (!languageSelect) return;
+
+            const supportedLanguages = ["es", "en", "pt"];
+
+            function getSavedLanguage() {
+
+                const match = document.cookie.match(
+                    /(?:^|;\s*)googtrans=\/es\/([a-z]{2})/
+                );
+
+                if (match && supportedLanguages.includes(match[1])) {
+                    return match[1];
+                }
+
+                return "es";
+            }
+
+            function updateLanguageSelector() {
+
+                const currentLanguage = getSavedLanguage();
+
+                languageSelect.value = currentLanguage;
+
+                document.documentElement.lang = currentLanguage;
+
+            }
+
+            function setTranslationCookie(language) {
+
+                const oneYear = 365 * 24 * 60 * 60;
+
+                const expires = new Date(
+                    Date.now() + oneYear * 1000
+                ).toUTCString();
+
+                const secure = window.location.protocol === "https:"
+                    ? "; Secure"
+                    : "";
+
+                if (language === "es") {
+
+                    document.cookie =
+                        "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+
+                    document.cookie =
+                        "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax";
+
+                    const hostname = window.location.hostname;
+
+                    if (
+                        hostname &&
+                        hostname !== "localhost" &&
+                        hostname !== "127.0.0.1"
+                    ) {
+
+                        document.cookie =
+                            "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=" +
+                            hostname;
+
+                    }
+
+                    return;
+
+                }
+
+                document.cookie =
+                    "googtrans=/es/" + language +
+                    "; expires=" + expires +
+                    "; path=/; SameSite=Lax" + secure;
+
+                const hostname = window.location.hostname;
+
+                if (
+                    hostname &&
+                    hostname !== "localhost" &&
+                    hostname !== "127.0.0.1"
+                ) {
+
+                    document.cookie =
+                        "googtrans=/es/" + language +
+                        "; expires=" + expires +
+                        "; path=/; domain=" + hostname +
+                        "; SameSite=Lax" + secure;
+
+                }
+
+            }
+
+            languageSelect.addEventListener("change", function () {
+
+                const selectedLanguage = languageSelect.value;
+
+                if (!supportedLanguages.includes(selectedLanguage)) {
+                    languageSelect.value = getSavedLanguage();
+                    return;
+                }
+
+                if (selectedLanguage === getSavedLanguage()) {
+                    return;
+                }
+
+                setTranslationCookie(selectedLanguage);
+
+                window.location.reload();
+
+            });
+
+            updateLanguageSelector();
+
+        });
+    </script>
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+
+    <script>
+        // Cerrar el menú de cuenta al hacer clic fuera de él.
+        document.addEventListener("click", function (event) {
+
+            const menu = document.getElementById("accountMenu");
+
+            if (menu && !menu.contains(event.target)) {
+                menu.removeAttribute("open");
+            }
+
+        });
+
+
+        // Cerrar el menú de cuenta con Escape.
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                const menu = document.getElementById("accountMenu");
+
+                if (menu) {
+                    menu.removeAttribute("open");
+                }
+
+            }
+
+        });
+
+
+        // Cerrar los controles de apariencia al hacer clic fuera.
+        document.addEventListener("click", function (event) {
+
+            const menu = document.getElementById("appearanceMenu");
+
+            if (menu && !menu.contains(event.target)) {
+                menu.removeAttribute("open");
+            }
+
+        });
+
+    </script>
+
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

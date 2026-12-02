@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Contabilidad y Finanzas - Salome Muebles{% endblock %}
+{% block content %}
+<div class="card">
+    <span
+        style="background: #e74c3c22; color: #e74c3c; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: bold;">Módulo
+        Financiero</span>
+    <h2 style="margin-top: 1rem; color: #fff;">Control de Arriendos, Impuestos y Gastos</h2>
+    <p style="color: #aaa;">Registro de obligaciones fiscales, arriendo de bodegas, servicios e importaciones de materia
+        prima.</p>
+
+    <table style="width: 100%; margin-top: 1.5rem; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="border-bottom: 1px solid #444; color: #e74c3c;">
+                <th style="padding: 0.75rem;">Concepto / Gasto</th>
+                <th style="padding: 0.75rem;">Categoría</th>
+                <th style="padding: 0.75rem;">Fecha Vencimiento</th>
+                <th style="padding: 0.75rem;">Monto (COP)</th>
+                <th style="padding: 0.75rem;">Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="border-bottom: 1px solid #222;">
+                <td style="padding: 0.75rem;">Arriendo Bodega Principal Cali</td>
+                <td style="padding: 0.75rem;">Infraestructura</td>
+                <td style="padding: 0.75rem;">10/11/2026</td>
+                <td style="padding: 0.75rem;">$4,500,000</td>
+                <td style="padding: 0.75rem; color: #2ecc71;">Pagado</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #222;">
+                <td style="padding: 0.75rem;">Declaración Impuestos DIAN (IVA)</td>
+                <td style="padding: 0.75rem;">Impuestos</td>
+                <td style="padding: 0.75rem;">15/11/2026</td>
+                <td style="padding: 0.75rem;">$2,800,000</td>
+                <td style="padding: 0.75rem; color: #f39c12;">Pendiente</td>
+            </tr>
+        </tbody>
+    </table>
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('admin_dashboard') }}" style="color: #2ecc71; text-decoration: none;">← Volver al
+            Dashboard</a>
+    </div>
+</div>
+{% endblock %}

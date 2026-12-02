@@ -1,0 +1,873 @@
+{% extends "base.html" %}
+
+{% block title %}Gestión de usuarios | Salomé Muebles{% endblock %}
+
+{% block extra_css %}
+<style>
+    .users-shell {
+        --bg: #10100f;
+        --panel: #191917;
+        --card: #20201d;
+        --border: rgba(255, 255, 255, .08);
+        --text: #f3f0e9;
+        --muted: #a6a297;
+        --gold: #c7a879;
+        --gold-light: #e0c9a5;
+
+        display: flex;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+    }
+
+    .users-shell * {
+        box-sizing: border-box;
+    }
+
+    .users-sidebar {
+        width: 255px;
+        min-width: 255px;
+        background: #171715;
+        border-right: 1px solid var(--border);
+        padding: 28px 17px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .users-brand {
+        padding: 5px 13px 30px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 25px;
+    }
+
+    .users-brand h2 {
+        font-size: 23px;
+        letter-spacing: 5px;
+        margin: 0;
+        color: var(--gold-light);
+        font-weight: 500;
+    }
+
+    .users-brand span {
+        display: block;
+        font-size: 9px;
+        letter-spacing: 5px;
+        margin-top: 7px;
+        color: #aaa398;
+    }
+
+    .users-nav-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #77746d;
+        padding: 0 13px;
+        margin: 18px 0 10px;
+        font-weight: bold;
+    }
+
+    .users-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .users-nav a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        padding: 12px 13px;
+        border-radius: 7px;
+        color: #b9b5aa;
+        font-size: 13px;
+        transition: .2s;
+    }
+
+    .users-nav a:hover,
+    .users-nav a.active {
+        color: var(--gold-light);
+        background: rgba(199, 168, 121, .12);
+    }
+
+    .users-nav a.active {
+        border-left: 3px solid var(--gold);
+    }
+
+    .users-nav-icon {
+        width: 21px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .users-sidebar-bottom {
+        margin-top: auto;
+        padding-top: 25px;
+    }
+
+    .users-owner {
+        border-top: 1px solid var(--border);
+        padding: 20px 8px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+    }
+
+    .users-avatar {
+        width: 38px;
+        height: 38px;
+        background: #3b3328;
+        color: var(--gold-light);
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-weight: bold;
+    }
+
+    .users-owner strong {
+        display: block;
+        font-size: 12px;
+        color: #eee9df;
+    }
+
+    .users-owner small {
+        display: block;
+        color: #8f8b81;
+        font-size: 10px;
+        margin-top: 4px;
+        word-break: break-word;
+    }
+
+    .users-main {
+        flex: 1;
+        min-width: 0;
+        padding: 28px 35px 45px;
+    }
+
+    .users-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 22px;
+        margin-bottom: 32px;
+    }
+
+    .users-breadcrumb {
+        color: #8e8b82;
+        font-size: 12px;
+    }
+
+    .users-breadcrumb strong {
+        color: var(--gold-light);
+        font-weight: 500;
+    }
+
+    .users-logout {
+        color: #e6b3aa;
+        border: 1px solid rgba(220, 100, 90, .3);
+        padding: 9px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 11px;
+    }
+
+    .users-heading {
+        margin-bottom: 28px;
+    }
+
+    .users-eyebrow {
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: 3px;
+        font-weight: bold;
+    }
+
+    .users-heading h1 {
+        font-size: clamp(25px, 3vw, 35px);
+        font-weight: 500;
+        margin: 12px 0 9px;
+        color: #f1ede5;
+    }
+
+    .users-heading p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0;
+        max-width: 760px;
+    }
+
+    .users-banner {
+        background: linear-gradient(115deg, #29251f, #1d1b18 65%, #272219);
+        border: 1px solid rgba(199, 168, 121, .22);
+        border-radius: 10px;
+        padding: 22px 25px;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .users-banner h3 {
+        color: #e8d5b5;
+        font-size: 15px;
+        font-weight: 500;
+        margin: 0 0 8px;
+    }
+
+    .users-banner p {
+        color: #aaa398;
+        font-size: 11px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .users-banner-icon {
+        color: var(--gold);
+        font-size: 32px;
+    }
+
+    .users-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .users-summary-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 19px;
+    }
+
+    .users-summary-card span {
+        display: block;
+        color: #aaa69b;
+        font-size: 11px;
+    }
+
+    .users-summary-card strong {
+        display: block;
+        font-size: 25px;
+        font-weight: 500;
+        color: #f1ede5;
+        margin-top: 12px;
+    }
+
+    .users-section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 24px;
+        margin-bottom: 23px;
+    }
+
+    .users-section-heading {
+        margin-bottom: 22px;
+    }
+
+    .users-section-heading h2 {
+        color: #eee9df;
+        font-size: 16px;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    .users-section-heading p {
+        color: #89857c;
+        font-size: 11px;
+        line-height: 1.6;
+        margin: 7px 0 0;
+    }
+
+    .users-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .users-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .users-field.full {
+        grid-column: 1 / -1;
+    }
+
+    .users-field label {
+        color: #c8c2b7;
+        font-size: 11px;
+    }
+
+    .users-field input {
+        width: 100%;
+        background: #121211;
+        color: #eee9df;
+        border: 1px solid rgba(255, 255, 255, .11);
+        border-radius: 6px;
+        padding: 13px 14px;
+        outline: none;
+        font-size: 12px;
+        transition: .2s;
+    }
+
+    .users-field input:focus {
+        border-color: rgba(199, 168, 121, .7);
+        box-shadow: 0 0 0 3px rgba(199, 168, 121, .08);
+    }
+
+    .users-field input::placeholder {
+        color: #69665e;
+    }
+
+    .users-help {
+        color: #858176;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .users-role-info {
+        background: rgba(199, 168, 121, .07);
+        border: 1px solid rgba(199, 168, 121, .18);
+        border-radius: 7px;
+        padding: 14px;
+        color: #c9b795;
+        font-size: 11px;
+        line-height: 1.7;
+        grid-column: 1 / -1;
+    }
+
+    .users-submit {
+        background: linear-gradient(135deg, #c7a879, #a98756);
+        color: #171511;
+        border: none;
+        padding: 13px 21px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .users-submit:hover {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+    }
+
+    .users-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .users-table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .users-table th {
+        color: #a99b82;
+        font-size: 10px;
+        font-weight: 500;
+        padding: 13px 10px;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+    }
+
+    .users-table td {
+        color: #c9c4b9;
+        font-size: 11px;
+        padding: 15px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, .045);
+    }
+
+    .users-table tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .users-status {
+        display: inline-block;
+        padding: 6px 9px;
+        border-radius: 20px;
+        font-size: 9px;
+        background: rgba(104, 185, 135, .12);
+        color: #79c49a;
+    }
+
+    .users-role {
+        display: inline-block;
+        padding: 6px 9px;
+        border-radius: 20px;
+        font-size: 9px;
+        background: rgba(199, 168, 121, .12);
+        color: var(--gold-light);
+    }
+
+    .users-empty {
+        padding: 35px 15px;
+        text-align: center;
+        color: #99958b;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .users-empty-icon {
+        font-size: 27px;
+        margin-bottom: 12px;
+        color: var(--gold);
+    }
+
+    .users-notice {
+        padding: 13px 15px;
+        border-radius: 7px;
+        margin-bottom: 20px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .users-notice.success {
+        background: rgba(104, 185, 135, .1);
+        border: 1px solid rgba(104, 185, 135, .2);
+        color: #8dd0a8;
+    }
+
+    .users-notice.error {
+        background: rgba(220, 100, 90, .1);
+        border: 1px solid rgba(220, 100, 90, .2);
+        color: #e6aaa2;
+    }
+
+    .users-footer {
+        border-top: 1px solid var(--border);
+        margin-top: 35px;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: #77746c;
+        font-size: 10px;
+    }
+
+    @media(max-width:950px) {
+        .users-summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width:760px) {
+        .users-shell {
+            display: block;
+        }
+
+        .users-sidebar {
+            width: 100%;
+            min-width: 0;
+            padding: 17px;
+        }
+
+        .users-brand {
+            padding-bottom: 15px;
+            margin-bottom: 12px;
+        }
+
+        .users-sidebar-bottom {
+            display: none;
+        }
+
+        .users-main {
+            padding: 20px 15px 35px;
+        }
+
+        .users-topbar {
+            align-items: flex-start;
+        }
+
+        .users-summary,
+        .users-form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .users-field.full,
+        .users-role-info {
+            grid-column: auto;
+        }
+
+        .users-banner {
+            align-items: flex-start;
+        }
+
+        .users-footer {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="users-shell">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="users-sidebar">
+
+        <div class="users-brand">
+            <h2>SALOMÉ</h2>
+            <span>M U E B L E S</span>
+        </div>
+
+        <div class="users-nav-label">CENTRO DE CONTROL</div>
+
+        <nav class="users-nav">
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                <span class="users-nav-icon">▦</span>
+                Resumen ejecutivo
+            </a>
+
+            <a href="{{ url_for('admin_usuarios') }}" class="active">
+                <span class="users-nav-icon">♙</span>
+                Gestión de usuarios
+            </a>
+
+        </nav>
+
+        <div class="users-nav-label">GESTIÓN CORPORATIVA</div>
+
+        <nav class="users-nav">
+
+            <a href="{{ url_for('admin_inventario') }}">
+                <span class="users-nav-icon">▣</span>
+                Inventario
+            </a>
+
+            <a href="{{ url_for('admin_contabilidad') }}">
+                <span class="users-nav-icon">▤</span>
+                Contabilidad
+            </a>
+
+            <a href="{{ url_for('admin_nomina') }}">
+                <span class="users-nav-icon">♙</span>
+                Nómina
+            </a>
+
+            <a href="{{ url_for('admin_promociones') }}">
+                <span class="users-nav-icon">◇</span>
+                Marketing
+            </a>
+
+        </nav>
+
+        <div class="users-sidebar-bottom">
+
+            <div class="users-owner">
+                <div class="users-avatar">A</div>
+
+                <div>
+                    <strong>Propietario</strong>
+                    <small>{{ session.get('user_email', 'Usuario administrador') }}</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="users-main">
+
+        <header class="users-topbar">
+
+            <div class="users-breadcrumb">
+                SALOMÉ MUEBLES &nbsp; / &nbsp;
+                <strong>Gestión de usuarios</strong>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="users-logout">
+                Cerrar sesión ↗
+            </a>
+
+        </header>
+
+        <section class="users-heading">
+
+            <span class="users-eyebrow">
+                ADMINISTRACIÓN Y SEGURIDAD
+            </span>
+
+            <h1>Gestión de usuarios y empleados</h1>
+
+            <p>
+                Administra las cuentas corporativas de Salomé Muebles.
+                Registra empleados, consulta sus perfiles y prepara
+                la asignación individual de departamentos y permisos.
+            </p>
+
+        </section>
+
+        <section class="users-banner">
+
+            <div>
+                <h3>Control centralizado de acceso corporativo</h3>
+
+                <p>
+                    Las cuentas creadas desde este módulo son privadas.
+                    El registro público de clientes permanece independiente.
+                    Cada empleado tendrá un perfil y permisos controlados
+                    por el propietario.
+                </p>
+            </div>
+
+            <div class="users-banner-icon">✧</div>
+
+        </section>
+
+        <!-- MENSAJES DEL SISTEMA -->
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+        {% for categoria, mensaje in mensajes %}
+
+        <div class="users-notice {{ 'success' if categoria == 'success' else 'error' }}">
+            {{ mensaje }}
+        </div>
+
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- INDICADORES -->
+
+        <section class="users-summary">
+
+            <article class="users-summary-card">
+                <span>Empleados registrados</span>
+                <strong>{{ empleados|length }}</strong>
+            </article>
+
+            <article class="users-summary-card">
+                <span>Cuentas activas</span>
+                <strong>{{ empleados|selectattr('activo')|list|length }}</strong>
+            </article>
+
+            <article class="users-summary-card">
+                <span>Rol de las nuevas cuentas</span>
+                <strong style="font-size:17px;">Empleado</strong>
+            </article>
+
+        </section>
+
+        <!-- REGISTRO DE EMPLEADOS -->
+
+        <section class="users-section">
+
+            <div class="users-section-heading">
+                <h2>Registrar nuevo empleado</h2>
+
+                <p>
+                    Completa los datos para crear una cuenta corporativa
+                    en Supabase Auth y su perfil en Salomé Muebles.
+                </p>
+            </div>
+
+            <form method="POST" action="{{ url_for('admin_usuarios') }}" autocomplete="off">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <div class="users-form-grid">
+
+                    <div class="users-field">
+                        <label for="nombre">
+                            Nombre completo *
+                        </label>
+
+                        <input type="text" id="nombre" name="nombre" placeholder="Nombre y apellidos" minlength="3"
+                            maxlength="150" required>
+                    </div>
+
+                    <div class="users-field">
+                        <label for="email">
+                            Correo corporativo *
+                        </label>
+
+                        <input type="email" id="email" name="email" placeholder="empleado@salomemuebles.com"
+                            maxlength="254" required>
+                    </div>
+
+                    <div class="users-field">
+                        <label for="telefono">
+                            Teléfono
+                        </label>
+
+                        <input type="tel" id="telefono" name="telefono" placeholder="Número de contacto" maxlength="30">
+                    </div>
+
+                    <div class="users-field">
+                        <label for="password">
+                            Contraseña inicial *
+                        </label>
+
+                        <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres"
+                            minlength="8" autocomplete="new-password" required>
+
+                        <span class="users-help">
+                            Establece una contraseña inicial segura
+                            y entrégala al empleado de forma privada.
+                        </span>
+                    </div>
+
+                    <div class="users-field">
+                        <label for="confirmar_password">
+                            Confirmar contraseña *
+                        </label>
+
+                        <input type="password" id="confirmar_password" name="confirmar_password"
+                            placeholder="Repite la contraseña" minlength="8" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="users-role-info">
+                        <strong>Rol asignado automáticamente: EMPLEADO</strong><br>
+                        La cuenta no recibirá privilegios administrativos
+                        por el simple hecho de ser creada. Los departamentos
+                        y permisos se configurarán individualmente.
+                    </div>
+
+                    <div class="users-field full">
+                        <button type="submit" class="users-submit">
+                            + REGISTRAR EMPLEADO
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- LISTADO DE EMPLEADOS -->
+
+        <section class="users-section">
+
+            <div class="users-section-heading">
+                <h2>Directorio de empleados</h2>
+
+                <p>
+                    Cuentas que tienen asignado el rol base empleado.
+                </p>
+            </div>
+
+            {% if empleados %}
+
+            <div class="users-table-wrap">
+
+                <table class="users-table">
+
+                    <thead>
+                        <tr>
+                            <th>Nombre completo</th>
+                            <th>Correo electrónico</th>
+                            <th>Teléfono</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Fecha de registro</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for empleado in empleados %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ empleado.nombre_completo or 'Sin nombre' }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ empleado.correo or 'Sin correo' }}
+                            </td>
+
+                            <td>
+                                {{ empleado.telefono or 'No registrado' }}
+                            </td>
+
+                            <td>
+                                <span class="users-role">
+                                    Empleado
+                                </span>
+                            </td>
+
+                            <td>
+
+                                {% if empleado.activo %}
+
+                                <span class="users-status">
+                                    Activo
+                                </span>
+
+                                {% else %}
+
+                                <span class="users-status" style="background:rgba(220,100,90,.12);color:#e6aaa2;">
+                                    Inactivo
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ empleado.created_at or 'No disponible' }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="users-empty">
+
+                <div class="users-empty-icon">♙</div>
+
+                <strong>El directorio todavía está vacío.</strong>
+
+                <p>
+                    Cuando registres el primer empleado,
+                    aparecerá aquí automáticamente.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        <footer class="users-footer">
+
+            <span>© 2026 Salomé Muebles</span>
+
+            <span>Gestión corporativa · Seguridad de usuarios</span>
+
+            <span>Acceso exclusivo del propietario</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+{% endblock %}

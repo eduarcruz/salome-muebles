@@ -1,0 +1,509 @@
+{% extends "base.html" %}
+
+{% set nombre = producto.nombre if producto is defined and producto else 'Producto Salomé Muebles' %}
+{% set descripcion = producto.descripcion if producto is defined and producto else 'Descubre los detalles y acabados de
+nuestra colección.' %}
+{% set referencia = producto.referencia if producto is defined and producto else 'Por asignar' %}
+{% set precio = producto.precio if producto is defined and producto and producto.precio is defined else none %}
+{% set imagenes = producto.imagenes if producto is defined and producto and producto.imagenes is defined else [] %}
+{% set acabados = producto.acabados if producto is defined and producto and producto.acabados is defined else [] %}
+{% set materiales = producto.materiales if producto is defined and producto and producto.materiales is defined else []
+%}
+{% set producto_id_actual = producto.id if producto is defined and producto and producto.id is defined else
+producto_id|default('') %}
+
+{% block title %}{{ nombre }} | Salomé Muebles{% endblock %}
+
+{% block extra_css %}
+<style>
+    .product-page {
+        max-width: 1250px;
+        margin: auto;
+        padding: 45px 24px 80px;
+        color: #29251f;
+    }
+
+    .product-breadcrumb {
+        color: #827b71;
+        font-size: 12px;
+        margin-bottom: 30px;
+    }
+
+    .product-breadcrumb a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .product-layout {
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        gap: 55px;
+        align-items: start;
+    }
+
+    .product-gallery-main {
+        width: 100%;
+        height: 540px;
+        background: #f0ede8;
+        overflow: hidden;
+    }
+
+    .product-gallery-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-thumbnails {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .product-thumbnail {
+        height: 90px;
+        border: 1px solid transparent;
+        padding: 0;
+        cursor: pointer;
+        background: #f0ede8;
+        overflow: hidden;
+    }
+
+    .product-thumbnail.active {
+        border-color: #ad884b;
+    }
+
+    .product-thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-info {
+        padding-top: 15px;
+    }
+
+    .product-category {
+        color: #ad884b;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .product-info h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 48px;
+        font-weight: 600;
+        line-height: 1.1;
+        margin: 13px 0;
+    }
+
+    .product-reference {
+        color: #827b71;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .product-description {
+        color: #777168;
+        line-height: 1.8;
+        font-size: 14px;
+        margin: 25px 0;
+    }
+
+    .product-price {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 34px;
+        margin: 20px 0;
+    }
+
+    .product-availability {
+        display: inline-block;
+        background: #edf2e9;
+        color: #526b47;
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .product-option {
+        margin: 25px 0;
+    }
+
+    .product-option label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .product-option select {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #ddd7ce;
+        background: white;
+        color: #29251f;
+        font-family: inherit;
+    }
+
+    .product-quantity {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 25px 0;
+    }
+
+    .product-quantity input {
+        width: 75px;
+        padding: 12px;
+        border: 1px solid #ddd7ce;
+    }
+
+    .product-add {
+        width: 100%;
+        padding: 18px;
+        background: #29251f;
+        color: white;
+        border: 0;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .product-add:hover {
+        background: #80643b;
+    }
+
+    .product-technical {
+        margin-top: 65px;
+        border-top: 1px solid #eae5dd;
+        padding-top: 35px;
+    }
+
+    .product-technical h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 35px;
+    }
+
+    .product-technical-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: #eae5dd;
+        margin-top: 25px;
+        border: 1px solid #eae5dd;
+    }
+
+    .technical-item {
+        padding: 20px;
+        background: #fff;
+    }
+
+    .technical-item span {
+        display: block;
+        color: #827b71;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .technical-item strong {
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .product-placeholder-note {
+        color: #8a6b37;
+        background: #f7f2e8;
+        padding: 12px;
+        font-size: 11px;
+        line-height: 1.6;
+        margin-top: 15px;
+    }
+
+    @media(max-width: 850px) {
+        .product-layout {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .product-gallery-main {
+            height: 420px;
+        }
+
+        .product-info h1 {
+            font-size: 39px;
+        }
+    }
+
+    @media(max-width: 550px) {
+        .product-page {
+            padding: 30px 15px 55px;
+        }
+
+        .product-gallery-main {
+            height: 330px;
+        }
+
+        .product-thumbnail {
+            height: 65px;
+        }
+
+        .product-technical-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="product-page">
+
+    <nav class="product-breadcrumb">
+        <a href="{{ url_for('index') }}">Inicio</a>
+        /
+        <a href="{{ url_for('catalogo') }}">Catálogo</a>
+        /
+        {{ nombre }}
+    </nav>
+
+    <section class="product-layout">
+
+        <div class="product-gallery">
+
+            <div class="product-gallery-main">
+                {% if imagenes and imagenes|length > 0 %}
+                {% set primera_imagen = imagenes[0].url if imagenes[0] is mapping else imagenes[0] %}
+                <img id="imagenPrincipal" src="{{ primera_imagen }}" alt="{{ nombre }}">
+                {% else %}
+                <img id="imagenPrincipal"
+                    src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=85"
+                    alt="Imagen ilustrativa de mobiliario">
+                {% endif %}
+            </div>
+
+            <div class="product-thumbnails">
+                {% if imagenes and imagenes|length > 0 %}
+                {% for imagen in imagenes[:10] %}
+                {% set imagen_url = imagen.url if imagen is mapping else imagen %}
+                <button type="button" class="product-thumbnail {% if loop.first %}active{% endif %}"
+                    data-image="{{ imagen_url }}" aria-label="Ver fotografía {{ loop.index }}">
+                    <img src="{{ imagen_url }}" alt="{{ nombre }} - fotografía {{ loop.index }}">
+                </button>
+                {% endfor %}
+                {% else %}
+                <div class="product-placeholder-note">
+                    Imagen ilustrativa temporal. Las fotografías reales deberán
+                    cargarse en la galería de la referencia correspondiente.
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="product-info">
+
+            <span class="product-category">
+                {{ producto.categoria if producto is defined and producto and producto.categoria is defined else
+                'Colección Salomé' }}
+            </span>
+
+            <h1>{{ nombre }}</h1>
+
+            <span class="product-reference">
+                REFERENCIA: {{ referencia }}
+            </span>
+
+            <p class="product-description">{{ descripcion }}</p>
+
+            {% if precio is not none %}
+            <div class="product-price">
+                ${{ "{:,.0f}".format(precio|float) }} COP
+            </div>
+            {% else %}
+            <div class="product-placeholder-note">
+                Precio pendiente de conexión con el catálogo de productos.
+            </div>
+            {% endif %}
+
+            <div class="product-availability">
+                Disponibilidad pendiente de confirmación
+            </div>
+
+            {% if acabados %}
+            <div class="product-option">
+                <label for="acabadoProducto">Selecciona el acabado</label>
+                <select id="acabadoProducto">
+                    {% for acabado in acabados %}
+                    <option value="{{ acabado }}">{{ acabado }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+
+            {% if materiales %}
+            <div class="product-option">
+                <label for="materialProducto">Selecciona el material</label>
+                <select id="materialProducto">
+                    {% for material in materiales %}
+                    <option value="{{ material }}">{{ material }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+
+            <div class="product-quantity">
+                <label for="cantidadProducto">Cantidad</label>
+                <input type="number" id="cantidadProducto" value="1" min="1" max="99">
+            </div>
+
+            <button type="button" class="product-add" id="agregarProducto" data-product-id="{{ producto_id_actual }}"
+                data-product-name="{{ nombre }}" data-product-reference="{{ referencia }}"
+                data-product-price="{{ precio if precio is not none else '' }}">
+                AGREGAR AL CARRITO
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="product-technical">
+
+        <h2>Ficha técnica del producto</h2>
+
+        <div class="product-technical-grid">
+
+            <div class="technical-item">
+                <span>Referencia</span>
+                <strong>{{ referencia }}</strong>
+            </div>
+
+            <div class="technical-item">
+                <span>Material</span>
+                <strong>{{ producto.material if producto is defined and producto and producto.material is defined else
+                    'Por especificar' }}</strong>
+            </div>
+
+            <div class="technical-item">
+                <span>Estructura</span>
+                <strong>{{ producto.estructura if producto is defined and producto and producto.estructura is defined
+                    else 'Por especificar' }}</strong>
+            </div>
+
+            <div class="technical-item">
+                <span>Alto</span>
+                <strong>{{ producto.alto if producto is defined and producto and producto.alto is defined else 'Por
+                    especificar' }}</strong>
+            </div>
+
+            <div class="technical-item">
+                <span>Ancho</span>
+                <strong>{{ producto.ancho if producto is defined and producto and producto.ancho is defined else 'Por
+                    especificar' }}</strong>
+            </div>
+
+            <div class="technical-item">
+                <span>Profundidad</span>
+                <strong>{{ producto.profundidad if producto is defined and producto and producto.profundidad is defined
+                    else 'Por especificar' }}</strong>
+            </div>
+
+            <div class="technical-item">
+                <span>Peso</span>
+                <strong>{{ producto.peso if producto is defined and producto and producto.peso is defined else 'Por
+                    especificar' }}</strong>
+            </div>
+
+            <div class="technical-item">
+                <span>Acabado</span>
+                <strong>{{ producto.acabado if producto is defined and producto and producto.acabado is defined else
+                    'Por especificar' }}</strong>
+            </div>
+
+            <div class="technical-item">
+                <span>Garantía</span>
+                <strong>{{ producto.garantia if producto is defined and producto and producto.garantia is defined else
+                    'Por especificar' }}</strong>
+            </div>
+
+            <div class="technical-item">
+                <span>Cuidados</span>
+                <strong>{{ producto.cuidados if producto is defined and producto and producto.cuidados is defined else
+                    'Consultar recomendaciones' }}</strong>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const imagenPrincipal = document.getElementById("imagenPrincipal");
+
+        document.querySelectorAll(".product-thumbnail").forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                const nuevaImagen = boton.dataset.image;
+
+                if (imagenPrincipal && nuevaImagen) {
+                    imagenPrincipal.src = nuevaImagen;
+                }
+
+                document.querySelectorAll(".product-thumbnail").forEach(function (elemento) {
+                    elemento.classList.remove("active");
+                });
+
+                boton.classList.add("active");
+            });
+        });
+
+        const botonAgregar = document.getElementById("agregarProducto");
+
+        if (!botonAgregar) return;
+
+        botonAgregar.addEventListener("click", function () {
+
+            const id = botonAgregar.dataset.productId;
+            const nombreProducto = botonAgregar.dataset.productName;
+            const referenciaProducto = botonAgregar.dataset.productReference;
+            const precioProducto = botonAgregar.dataset.productPrice;
+
+            const cantidadElemento = document.getElementById("cantidadProducto");
+            const acabadoElemento = document.getElementById("acabadoProducto");
+            const materialElemento = document.getElementById("materialProducto");
+
+            if (!id || precioProducto === "") {
+                alert("Este producto todavía no tiene precio e información comercial configurados.");
+                return;
+            }
+
+            if (typeof window.agregarAlCarrito !== "function") {
+                alert("No se pudo cargar el carrito. Recarga la página e inténtalo nuevamente.");
+                return;
+            }
+
+            window.agregarAlCarrito({
+                id: id,
+                nombre: nombreProducto,
+                referencia: referenciaProducto,
+                precio: Number(precioProducto),
+                cantidad: cantidadElemento.value,
+                acabado: acabadoElemento ? acabadoElemento.value : "",
+                material: materialElemento ? materialElemento.value : "",
+                imagen: imagenPrincipal ? imagenPrincipal.src : ""
+            });
+
+        });
+
+    });
+</script>
+{% endblock %}

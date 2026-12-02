@@ -1,0 +1,184 @@
+/* ==========================================
+   LÁMPARA INTERACTIVA DE BIENVENIDA
+========================================== */
+
+.lamp-welcome {
+    position: absolute;
+    z-index: 8;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: rgba(12, 11, 9, .38);
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.lamp-welcome.is-on {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lamp-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0;
+    height: 100%;
+}
+
+.lamp-wire {
+    width: 2px;
+    height: clamp(65px, 13vh, 125px);
+    background: linear-gradient(#b6a080, #e7d2ad);
+}
+
+.lamp-shade {
+    position: relative;
+    width: clamp(125px, 17vw, 190px);
+    height: clamp(70px, 9vw, 100px);
+    background: linear-gradient(135deg, #f0dfc1, #a98b63);
+    clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+    border-radius: 4px 4px 50% 50%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .5);
+}
+
+.lamp-shade::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, rgba(255, 255, 255, .4), transparent 45%);
+}
+
+.lamp-bulb {
+    width: 15px;
+    height: 15px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: #f8e6bd;
+    opacity: .3;
+    transition: all .8s ease;
+}
+
+.lamp-light-beam {
+    position: absolute;
+    top: clamp(135px, 22vh, 225px);
+    left: 50%;
+    width: min(65vw, 650px);
+    height: min(58vw, 570px);
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at top,
+            rgba(255, 222, 164, .32),
+            rgba(255, 211, 143, .13) 35%,
+            transparent 72%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.3s ease;
+}
+
+.lamp-pull {
+    position: absolute;
+    top: calc(clamp(65px, 13vh, 125px) + clamp(70px, 9vw, 100px));
+    left: calc(50% + clamp(35px, 5vw, 65px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    padding: 0 15px;
+}
+
+.lamp-pull:active {
+    cursor: grabbing;
+}
+
+.lamp-chain {
+    width: 1px;
+    height: 105px;
+    background: repeating-linear-gradient(to bottom,
+            #e5c99c 0 3px,
+            transparent 3px 7px);
+    transition: height .3s ease;
+}
+
+.lamp-handle {
+    width: 13px;
+    height: 23px;
+    border-radius: 50% 50% 5px 5px;
+    background: linear-gradient(90deg, #a77d48, #f0d2a2, #967044);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+}
+
+.lamp-instruction {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90%, 380px);
+    text-align: center;
+    color: white;
+    pointer-events: none;
+}
+
+.lamp-instruction small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #e7c99e;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.lamp-instruction strong {
+    display: block;
+    font-family: var(--font-title);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+}
+
+.lamp-instruction span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 12px;
+    color: rgba(255, 255, 255, .8);
+}
+
+.lamp-welcome.lamp-lit .lamp-light-beam {
+    opacity: 1;
+}
+
+.lamp-welcome.lamp-lit .lamp-bulb {
+    opacity: 1;
+    box-shadow: 0 0 35px 15px rgba(255, 224, 170, .85);
+}
+
+.lamp-welcome.lamp-lit .lamp-shade {
+    filter: brightness(1.35);
+    box-shadow: 0 0 45px rgba(255, 220, 160, .4);
+}
+
+@media (max-width: 600px) {
+    .lamp-instruction {
+        top: 43%;
+    }
+
+    .lamp-pull {
+        left: calc(50% + 38px);
+    }
+
+    .lamp-light-beam {
+        width: 95vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lamp-welcome,
+    .lamp-light-beam,
+    .lamp-bulb {
+        transition: none;
+    }
+}

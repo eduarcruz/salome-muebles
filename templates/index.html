@@ -1,0 +1,1111 @@
+{% extends "base.html" %}
+
+{% block title %}Salomé Muebles | Luxury Living Experience{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ==========================================
+   SALOMÉ MUEBLES - SHOWROOM DE LUJO
+========================================== */
+
+    .luxury-entry {
+        position: relative;
+        min-height: min(850px, 92vh);
+        height: 850px;
+        max-height: 950px;
+        overflow: hidden;
+        isolation: isolate;
+        background: #171510;
+        color: #fff;
+    }
+
+    .luxury-entry::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+            linear-gradient(90deg, rgba(15, 13, 11, .72), rgba(15, 13, 11, .25) 52%, rgba(15, 13, 11, .05)),
+            linear-gradient(0deg, rgba(15, 13, 11, .45), transparent 48%);
+    }
+
+    .luxury-background {
+        position: absolute;
+        inset: -3%;
+        z-index: 0;
+        background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=2400&q=95");
+        background-size: cover;
+        background-position: center;
+        transform: scale(1.04);
+        transition: transform 1.5s ease, filter 1.2s ease;
+        animation: luxuryReveal 2s ease both, luxuryCamera 24s ease-in-out infinite alternate;
+        will-change: transform;
+    }
+
+    @keyframes luxuryReveal {
+        from {
+            opacity: .5;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes luxuryCamera {
+        from {
+            transform: scale(1.04) translate3d(0, 0, 0);
+        }
+
+        to {
+            transform: scale(1.12) translate3d(-1%, .5%, 0);
+        }
+    }
+
+    .luxury-entry-content {
+        position: relative;
+        z-index: 3;
+        width: min(590px, 52%);
+        padding: 0 0 0 5.2%;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .luxury-overline {
+        display: block;
+        color: #d7b77e;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+    }
+
+    .luxury-title {
+        margin: 0;
+        color: #fff;
+        font-family: var(--font-title, Georgia, serif);
+        font-size: clamp(62px, 8vw, 112px);
+        font-weight: 400;
+        line-height: .96;
+        letter-spacing: -3px;
+    }
+
+    .luxury-title em {
+        display: block;
+        color: #d9b77f;
+        font-weight: 400;
+    }
+
+    .luxury-description {
+        max-width: 440px;
+        margin: 35px 0;
+        color: rgba(255, 255, 255, .82);
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .luxury-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .luxury-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 63px;
+        padding: 0 34px;
+        color: #17130e;
+        background: #d9b77f;
+        border: 1px solid #d9b77f;
+        text-decoration: none;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: .3s ease;
+    }
+
+    .luxury-primary:hover {
+        color: #fff;
+        background: transparent;
+    }
+
+    .luxury-secondary {
+        color: #fff;
+        text-decoration: none;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        border-bottom: 1px solid rgba(255, 255, 255, .55);
+        padding-bottom: 7px;
+        transition: .3s;
+    }
+
+    .luxury-secondary:hover {
+        color: #d7bb95;
+        border-color: #d7bb95;
+    }
+
+    /* ==========================================
+   LÁMPARA INTERACTIVA - DISEÑO ESCULTÓRICO
+   Se conserva el showroom original.
+========================================== */
+
+    .lamp-welcome {
+        position: absolute;
+        z-index: 8;
+        inset: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        overflow: hidden;
+        background:
+            radial-gradient(ellipse at 50% 36%, rgba(31, 25, 17, .18), rgba(5, 5, 4, .78) 76%),
+            rgba(7, 6, 5, .66);
+        transition: opacity 1.2s ease, visibility 1.2s ease, background 1.4s ease;
+    }
+
+    .lamp-welcome.is-on {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .lamp-stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        width: min(760px, 100%);
+        filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45));
+    }
+
+    /* Cable fino de suspensión */
+    .lamp-wire {
+        position: relative;
+        width: 1px;
+        height: clamp(55px, 10vh, 105px);
+        background: linear-gradient(90deg,
+                rgba(117, 83, 42, .8),
+                #f2d9a6 48%,
+                rgba(122, 88, 46, .8));
+        box-shadow: 0 0 3px rgba(255, 222, 166, .45);
+    }
+
+    /* Base superior de la luminaria */
+    .lamp-wire::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: 50%;
+        width: 72px;
+        height: 13px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: linear-gradient(180deg, #f5dfb1, #98703c 55%, #e7c88d);
+        box-shadow:
+            0 3px 10px rgba(0, 0, 0, .45),
+            0 0 20px rgba(226, 187, 119, .16);
+    }
+
+    /* Cuerpo central con acabado dorado */
+    .lamp-shade {
+        position: relative;
+        width: clamp(260px, 43vw, 520px);
+        height: clamp(105px, 17vw, 190px);
+        margin-top: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        clip-path: none;
+        box-shadow: none;
+        transform-style: preserve-3d;
+        transition: filter .9s ease, transform .9s ease;
+    }
+
+    /* Tres aros de cristal y metal dorado */
+    .lamp-shade::before {
+        content: "";
+        position: absolute;
+        inset: 8% 4% 30%;
+        border: clamp(7px, 1.15vw, 13px) solid #d8b36f;
+        border-radius: 50%;
+        transform: rotate(-8deg) perspective(500px) rotateX(8deg);
+        background:
+            repeating-linear-gradient(90deg,
+                rgba(255, 255, 255, .82) 0 2px,
+                rgba(255, 229, 174, .2) 2px 5px,
+                rgba(141, 100, 45, .6) 5px 7px,
+                rgba(255, 255, 255, .25) 7px 9px);
+        background-clip: padding-box;
+        box-shadow:
+            inset 0 2px 5px rgba(255, 255, 255, .8),
+            inset 0 -5px 9px rgba(104, 67, 25, .55),
+            0 0 9px rgba(255, 220, 153, .75),
+            0 0 25px rgba(255, 205, 124, .35),
+            0 8px 18px rgba(0, 0, 0, .45);
+    }
+
+    .lamp-shade::after {
+        content: "";
+        position: absolute;
+        inset: 39% 17% 0 17%;
+        border: clamp(7px, 1.1vw, 12px) solid #e2bf7d;
+        border-radius: 50%;
+        transform: rotate(8deg) perspective(500px) rotateX(8deg);
+        background:
+            repeating-linear-gradient(90deg,
+                rgba(255, 255, 255, .86) 0 2px,
+                rgba(255, 226, 170, .3) 2px 5px,
+                rgba(152, 109, 48, .55) 5px 7px,
+                rgba(255, 255, 255, .28) 7px 9px);
+        background-clip: padding-box;
+        box-shadow:
+            inset 0 2px 5px rgba(255, 255, 255, .8),
+            inset 0 -5px 9px rgba(104, 67, 25, .55),
+            0 0 12px rgba(255, 220, 153, .75),
+            0 0 28px rgba(255, 205, 124, .38),
+            0 8px 18px rgba(0, 0, 0, .45);
+    }
+
+    /* Luz interior cálida */
+    .lamp-bulb {
+        position: absolute;
+        top: 43%;
+        left: 50%;
+        width: 11px;
+        height: 11px;
+        margin: 0;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: #ffe8b8;
+        opacity: .24;
+        box-shadow: 0 0 0 rgba(255, 224, 170, 0);
+        transition: all .9s ease;
+    }
+
+    /* Proyección de luz hacia la sala original */
+    .lamp-light-beam {
+        position: absolute;
+        z-index: 0;
+        top: clamp(155px, 26vh, 270px);
+        left: 50%;
+        width: min(90vw, 1050px);
+        height: min(72vw, 700px);
+        transform: translateX(-50%);
+        background:
+            radial-gradient(ellipse at 50% 0%,
+                rgba(255, 235, 191, .54) 0%,
+                rgba(255, 218, 158, .28) 24%,
+                rgba(255, 198, 119, .12) 48%,
+                transparent 74%);
+        filter: blur(8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 1.6s ease;
+    }
+
+    /* Cadena y tirador */
+    .lamp-pull {
+        position: absolute;
+        z-index: 3;
+        top: calc(clamp(55px, 10vh, 105px) + clamp(105px, 17vw, 190px) - 4px);
+        left: calc(50% + clamp(75px, 12vw, 145px));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        padding: 0 18px;
+    }
+
+    .lamp-pull:active {
+        cursor: grabbing;
+    }
+
+    .lamp-chain {
+        width: 2px;
+        height: 105px;
+        background: repeating-linear-gradient(to bottom,
+                #f1d39b 0 2px,
+                #9d743f 2px 4px,
+                transparent 4px 7px);
+        filter: drop-shadow(0 0 3px rgba(255, 215, 148, .55));
+        transition: height .3s ease;
+    }
+
+    .lamp-handle {
+        width: 13px;
+        height: 23px;
+        border-radius: 50% 50% 5px 5px;
+        background: linear-gradient(90deg, #a77d48, #f0d2a2, #967044);
+        box-shadow:
+            0 2px 8px rgba(0, 0, 0, .4),
+            0 0 9px rgba(255, 213, 145, .2);
+    }
+
+    .lamp-instruction {
+        position: absolute;
+        z-index: 2;
+        bottom: 15%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(90%, 430px);
+        text-align: center;
+        color: white;
+        pointer-events: none;
+        text-shadow: 0 3px 20px rgba(0, 0, 0, .75);
+    }
+
+    .lamp-instruction small {
+        display: block;
+        font-size: 9px;
+        letter-spacing: 4px;
+        color: #e7c99e;
+        text-transform: uppercase;
+        margin-bottom: 13px;
+    }
+
+    .lamp-instruction strong {
+        display: block;
+        font-family: var(--font-title);
+        font-size: clamp(32px, 5vw, 48px);
+        font-weight: 400;
+    }
+
+    .lamp-instruction span {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 1px;
+        margin-top: 12px;
+        color: rgba(255, 255, 255, .85);
+    }
+
+    .lamp-welcome.lamp-lit {
+        background: rgba(12, 11, 9, .08);
+    }
+
+    .lamp-welcome.lamp-lit .lamp-light-beam {
+        opacity: 1;
+    }
+
+    .lamp-welcome.lamp-lit .lamp-bulb {
+        opacity: 1;
+        box-shadow:
+            0 0 25px 12px rgba(255, 224, 170, .85),
+            0 0 85px 35px rgba(255, 211, 143, .38);
+    }
+
+    .lamp-welcome.lamp-lit .lamp-shade {
+        filter: brightness(1.45) saturate(1.12);
+        transform: scale(1.025);
+    }
+
+    .lamp-welcome.lamp-lit .lamp-instruction {
+        opacity: 0;
+        transition: opacity .6s ease;
+    }
+
+    /* ==========================================
+   PUNTOS INTERACTIVOS DEL SHOWROOM
+========================================== */
+
+    .luxury-hotspot {
+        position: absolute;
+        z-index: 4;
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(255, 255, 255, .8);
+        border-radius: 50%;
+        background: rgba(215, 187, 149, .2);
+        cursor: pointer;
+        transition: .3s ease;
+    }
+
+    .luxury-hotspot:hover,
+    .luxury-hotspot.active {
+        background: rgba(215, 187, 149, .8);
+        box-shadow: 0 0 0 8px rgba(215, 187, 149, .15);
+    }
+
+    .luxury-hotspot::before,
+    .luxury-hotspot::after {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 1px solid rgba(255, 255, 255, .8);
+        border-radius: 50%;
+    }
+
+    .luxury-hotspot::after {
+        inset: -7px;
+        border-color: rgba(255, 255, 255, .35);
+        animation: hotspotPulse 2.5s infinite;
+    }
+
+    @keyframes hotspotPulse {
+        0% {
+            transform: scale(.8);
+            opacity: .8;
+        }
+
+        100% {
+            transform: scale(1.5);
+            opacity: 0;
+        }
+    }
+
+    .luxury-hotspot-card {
+        position: absolute;
+        z-index: 5;
+        width: min(280px, 80vw);
+        padding: 22px;
+        color: #fff;
+        background: rgba(24, 21, 17, .92);
+        border: 1px solid rgba(215, 187, 149, .45);
+        backdrop-filter: blur(12px);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: .35s ease;
+    }
+
+    .luxury-hotspot-card.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .luxury-hotspot-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #e1c18f;
+        font-family: var(--font-title);
+        font-size: 22px;
+        font-weight: 400;
+    }
+
+    .luxury-hotspot-card p {
+        margin: 0;
+        color: rgba(255, 255, 255, .8);
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    /* ==========================================
+   RESTO DE ESTILOS ORIGINALES
+========================================== */
+
+    .luxury-section {
+        padding: 90px 7%;
+        background: #f4f0e9;
+    }
+
+    .luxury-section-header {
+        max-width: 720px;
+        margin: 0 auto 48px;
+        text-align: center;
+    }
+
+    .luxury-section-header span {
+        color: #a17e4e;
+        font-size: 10px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+    }
+
+    .luxury-section-header h2 {
+        margin: 16px 0;
+        color: #27221c;
+        font-family: var(--font-title, Georgia, serif);
+        font-size: clamp(34px, 4vw, 54px);
+        font-weight: 400;
+    }
+
+    .luxury-section-header p {
+        color: #766d62;
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .luxury-categories {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .luxury-category {
+        position: relative;
+        min-height: 360px;
+        overflow: hidden;
+        color: white;
+        text-decoration: none;
+        background: #211c16;
+    }
+
+    .luxury-category img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .8s ease;
+    }
+
+    .luxury-category:hover img {
+        transform: scale(1.06);
+    }
+
+    .luxury-category::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(0, 0, 0, .7), transparent 65%);
+    }
+
+    .luxury-category-content {
+        position: absolute;
+        z-index: 1;
+        left: 25px;
+        bottom: 25px;
+    }
+
+    .luxury-category-content h3 {
+        margin: 0 0 8px;
+        font-family: var(--font-title, Georgia, serif);
+        font-size: 30px;
+        font-weight: 400;
+    }
+
+    .luxury-category-content span {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .luxury-editorial {
+        min-height: 480px;
+        display: flex;
+        align-items: center;
+        padding: 80px 9%;
+        color: white;
+        background:
+            linear-gradient(90deg, rgba(10, 9, 8, .78), rgba(10, 9, 8, .2)),
+            url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800&q=90") center/cover;
+    }
+
+    .luxury-editorial-content {
+        max-width: 580px;
+    }
+
+    .luxury-editorial-content span {
+        color: #d7bb95;
+        font-size: 10px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+    }
+
+    .luxury-editorial-content h2 {
+        margin: 18px 0;
+        font-family: var(--font-title, Georgia, serif);
+        font-size: clamp(40px, 5vw, 66px);
+        font-weight: 400;
+        line-height: 1.05;
+    }
+
+    .luxury-editorial-content p {
+        max-width: 440px;
+        color: rgba(255, 255, 255, .8);
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .luxury-benefits {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        padding: 75px 7%;
+        background: #f5f1eb;
+        text-align: center;
+    }
+
+    .luxury-benefit h3 {
+        color: #9b794b;
+        font-family: var(--font-title, Georgia, serif);
+        font-size: 26px;
+        font-weight: 400;
+    }
+
+    .luxury-benefit p {
+        color: #766d62;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    /* ==========================================
+   RESPONSIVE ORIGINAL + AJUSTE LUMINARIA
+========================================== */
+
+    @media (max-width: 900px) {
+        .luxury-entry-content {
+            width: 70%;
+        }
+
+        .luxury-categories {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .luxury-entry {
+            height: 780px;
+            min-height: 88vh;
+        }
+
+        .luxury-entry-content {
+            width: 90%;
+            padding-left: 7%;
+        }
+
+        .luxury-title {
+            font-size: clamp(58px, 13vw, 82px);
+        }
+
+        .luxury-description {
+            font-size: 12px;
+        }
+
+        .luxury-categories {
+            grid-template-columns: 1fr;
+        }
+
+        .luxury-category {
+            min-height: 310px;
+        }
+
+        .luxury-benefits {
+            grid-template-columns: 1fr;
+        }
+
+        .lamp-stage {
+            width: 100%;
+        }
+
+        .lamp-instruction {
+            bottom: 10%;
+            width: 88%;
+        }
+
+        .lamp-pull {
+            left: calc(50% + 72px);
+        }
+
+        .lamp-light-beam {
+            width: 100vw;
+            height: 75vh;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .luxury-entry *,
+        .luxury-entry *::before,
+        .luxury-entry *::after,
+        .luxury-background {
+            animation-duration: .01ms !important;
+            transition-duration: .01ms !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ==========================================
+     SHOWROOM CINEMATOGRÁFICO
+========================================== -->
+
+<section class="luxury-entry" id="luxuryExperience">
+
+    <div class="luxury-background" id="luxuryBackground"></div>
+
+    <!-- LÁMPARA INTERACTIVA DE BIENVENIDA -->
+
+    <div class="lamp-welcome" id="lampWelcome">
+
+        <div class="lamp-light-beam"></div>
+
+        <div class="lamp-instruction">
+            <small>Salomé Muebles presenta</small>
+            <strong>Enciende tu inspiración.</strong>
+            <span>Tira suavemente de la cadena para descubrir el espacio.</span>
+        </div>
+
+        <div class="lamp-stage">
+
+            <div class="lamp-wire"></div>
+            <div class="lamp-shade"></div>
+            <div class="lamp-bulb"></div>
+
+            <div class="lamp-pull" id="lampPull" role="button" tabindex="0"
+                aria-label="Tirar de la cadena para encender la lámpara">
+
+                <div class="lamp-chain" id="lampChain"></div>
+                <div class="lamp-handle"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TEXTO PRINCIPAL -->
+
+    <div class="luxury-entry-content">
+
+        <span class="luxury-overline">
+            Salomé Muebles · Interior Design
+        </span>
+
+        <h1 class="luxury-title">
+            El arte de
+            <em>vivir bien.</em>
+        </h1>
+
+        <p class="luxury-description">
+            Descubre una nueva forma de habitar. Ambientes extraordinarios,
+            piezas excepcionales y espacios creados para inspirar tu vida.
+        </p>
+
+        <div class="luxury-actions">
+
+            <a href="{{ url_for('catalogo') }}" class="luxury-primary">
+                Explorar colección ↗
+            </a>
+
+            <a href="#ambientes" class="luxury-secondary">
+                Descubrir ambientes
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- PUNTOS INTERACTIVOS DEL SHOWROOM -->
+
+    <button class="luxury-hotspot" style="top:48%;left:66%;" data-hotspot="one"
+        aria-label="Descubrir confort excepcional"></button>
+
+    <div class="luxury-hotspot-card" id="hotspotCardOne" style="top:54%;left:68%;">
+        <strong>Confort excepcional</strong>
+        <p>Diseño pensado para disfrutar cada momento y convertir tu hogar en un espacio único.</p>
+    </div>
+
+    <button class="luxury-hotspot" style="top:66%;left:80%;" data-hotspot="two"
+        aria-label="Descubrir diseño atemporal"></button>
+
+    <div class="luxury-hotspot-card" id="hotspotCardTwo" style="top:70%;left:52%;">
+        <strong>Diseño atemporal</strong>
+        <p>Materiales, texturas y formas que mantienen su elegancia con el paso del tiempo.</p>
+    </div>
+
+    <button class="luxury-hotspot" style="top:72%;left:39%;" data-hotspot="three"
+        aria-label="Descubrir ambientes con carácter"></button>
+
+    <div class="luxury-hotspot-card" id="hotspotCardThree" style="top:48%;left:35%;">
+        <strong>Ambientes con carácter</strong>
+        <p>Composiciones cuidadosamente seleccionadas para expresar tu estilo personal.</p>
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     AMBIENTES
+========================================== -->
+
+<section class="luxury-section" id="ambientes">
+
+    <div class="luxury-section-header">
+        <span>Diseño que inspira</span>
+        <h2>Espacios para vivir extraordinariamente.</h2>
+        <p>
+            Cada ambiente cuenta una historia. Descubre propuestas
+            que combinan diseño, comodidad y personalidad.
+        </p>
+    </div>
+
+    <div class="luxury-categories">
+
+        <a href="{{ url_for('catalogo') }}" class="luxury-category">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=90"
+                alt="Sala contemporánea elegante" loading="lazy">
+            <div class="luxury-category-content">
+                <h3>Salas</h3>
+                <span>Confort con personalidad ↗</span>
+            </div>
+        </a>
+
+        <a href="{{ url_for('catalogo') }}" class="luxury-category">
+            <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=1000&q=90" alt="Comedor de diseño"
+                loading="lazy">
+            <div class="luxury-category-content">
+                <h3>Comedores</h3>
+                <span>Momentos para compartir ↗</span>
+            </div>
+        </a>
+
+        <a href="{{ url_for('catalogo') }}" class="luxury-category">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1000&q=90" alt="Habitación de lujo"
+                loading="lazy">
+            <div class="luxury-category-content">
+                <h3>Habitaciones</h3>
+                <span>Descanso y armonía ↗</span>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     EDITORIAL
+========================================== -->
+
+<section class="luxury-editorial">
+
+    <div class="luxury-editorial-content">
+        <span>Más que mobiliario</span>
+        <h2>El lujo está en cómo se siente cada espacio.</h2>
+        <p>
+            Explora ambientes, combina estilos y encuentra piezas
+            que expresen tu manera de vivir.
+        </p>
+        <a href="{{ url_for('catalogo') }}" class="luxury-primary">
+            Descubrir colección ↗
+        </a>
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     BENEFICIOS
+========================================== -->
+
+<section class="luxury-benefits">
+
+    <div class="luxury-benefit">
+        <h3>Diseño</h3>
+        <p>Piezas y ambientes con identidad propia.</p>
+    </div>
+
+    <div class="luxury-benefit">
+        <h3>Calidad</h3>
+        <p>Detalles que se aprecian y se disfrutan.</p>
+    </div>
+
+    <div class="luxury-benefit">
+        <h3>Inspiración</h3>
+        <p>Ideas para crear espacios extraordinarios.</p>
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        /* ==========================================
+           MOVIMIENTO CINEMATOGRÁFICO DEL SHOWROOM
+        ========================================== */
+
+        const experience = document.getElementById("luxuryExperience");
+        const background = document.getElementById("luxuryBackground");
+
+        if (experience && background) {
+
+            experience.addEventListener("mousemove", function (event) {
+
+                const rect = experience.getBoundingClientRect();
+
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+                background.style.transform =
+                    "scale(1.08) translate3d(" +
+                    (x * -12) + "px," +
+                    (y * -8) + "px,0)";
+
+            });
+
+            experience.addEventListener("mouseleave", function () {
+                background.style.transform = "";
+            });
+
+        }
+
+
+        /* ==========================================
+           LÁMPARA INTERACTIVA
+        ========================================== */
+
+        const lampWelcome = document.getElementById("lampWelcome");
+        const lampPull = document.getElementById("lampPull");
+        const lampChain = document.getElementById("lampChain");
+
+        if (lampWelcome && lampPull && lampChain) {
+
+            let dragging = false;
+            let startY = 0;
+            let distance = 0;
+            let lampActivated = false;
+
+            function activateLamp() {
+
+                if (lampActivated) return;
+
+                lampActivated = true;
+
+                lampWelcome.classList.add("lamp-lit");
+
+                window.setTimeout(function () {
+                    lampWelcome.classList.add("is-on");
+                }, 1500);
+
+            }
+
+            lampPull.addEventListener("pointerdown", function (event) {
+
+                if (lampActivated) return;
+
+                dragging = true;
+                startY = event.clientY;
+                distance = 0;
+
+                lampPull.setPointerCapture(event.pointerId);
+
+            });
+
+            lampPull.addEventListener("pointermove", function (event) {
+
+                if (!dragging || lampActivated) return;
+
+                distance = Math.max(0, event.clientY - startY);
+
+                lampChain.style.height = (105 + distance) + "px";
+
+                if (distance >= 65) {
+                    dragging = false;
+                    activateLamp();
+                }
+
+            });
+
+            function releaseLamp() {
+
+                if (!dragging || lampActivated) return;
+
+                dragging = false;
+                distance = 0;
+                lampChain.style.height = "105px";
+
+            }
+
+            lampPull.addEventListener("pointerup", releaseLamp);
+            lampPull.addEventListener("pointercancel", releaseLamp);
+
+            lampPull.addEventListener("keydown", function (event) {
+
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    activateLamp();
+                }
+
+            });
+
+        }
+
+
+        /* ==========================================
+           PUNTOS INTERACTIVOS DEL SHOWROOM
+        ========================================== */
+
+        const hotspots = document.querySelectorAll(".luxury-hotspot");
+
+        const cards = {
+            one: document.getElementById("hotspotCardOne"),
+            two: document.getElementById("hotspotCardTwo"),
+            three: document.getElementById("hotspotCardThree")
+        };
+
+        hotspots.forEach(function (hotspot) {
+
+            hotspot.addEventListener("click", function () {
+
+                const selected = hotspot.dataset.hotspot;
+                const selectedCard = cards[selected];
+
+                const wasVisible =
+                    selectedCard &&
+                    selectedCard.classList.contains("visible");
+
+                Object.values(cards).forEach(function (card) {
+                    if (card) card.classList.remove("visible");
+                });
+
+                hotspots.forEach(function (item) {
+                    item.classList.remove("active");
+                });
+
+                if (!wasVisible && selectedCard) {
+                    selectedCard.classList.add("visible");
+                    hotspot.classList.add("active");
+                }
+
+            });
+
+        });
+
+
+        /* ==========================================
+           CERRAR INFORMACIÓN AL HACER CLIC FUERA
+        ========================================== */
+
+        if (experience) {
+            experience.addEventListener("click", function (event) {
+
+                if (
+                    !event.target.closest(".luxury-hotspot") &&
+                    !event.target.closest(".luxury-hotspot-card")
+                ) {
+
+                    Object.values(cards).forEach(function (card) {
+                        if (card) card.classList.remove("visible");
+                    });
+
+                    hotspots.forEach(function (item) {
+                        item.classList.remove("active");
+                    });
+
+                }
+
+            });
+        }
+
+    });
+</script>
+{% endblock %}

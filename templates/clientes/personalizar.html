@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Muebles Personalizados - Salome Muebles{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto; padding: 2.5rem;">
+    <span
+        style="background: #3498db22; color: #3498db; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: bold;">Diseño
+        a la Medida</span>
+    <h2 style="margin-top: 1rem; color: #fff;">Crea el Mueble de tus Sueños</h2>
+    <p style="color: #aaa; margin-bottom: 2rem;">Cuéntanos las dimensiones de tu espacio, el tipo de madera y el acabado
+        que imaginas. Nuestro equipo de diseño de interiores te contactará con planos 3D y presupuesto.</p>
+
+    <form method="POST">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.2rem;">
+            <div>
+                <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Tipo de Mueble:</label>
+                <select
+                    style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px;">
+                    <option>Sofá / Sala Modular</option>
+                    <option>Closet / Vestier</option>
+                    <option>Mesa de Comedor</option>
+                    <option>Escritorio / Estudio</option>
+                </select>
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Madera Preferida:</label>
+                <select
+                    style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px;">
+                    <option>Roble Macizo</option>
+                    <option>Nogal Oscuro</option>
+                    <option>Teca Natural</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-bottom: 1.2rem;">
+            <div>
+                <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Ancho (cm):</label>
+                <input type="number" placeholder="Ej: 220"
+                    style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px;"
+                    required>
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Profundidad (cm):</label>
+                <input type="number" placeholder="Ej: 90"
+                    style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px;"
+                    required>
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Alto (cm):</label>
+                <input type="number" placeholder="Ej: 85"
+                    style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px;"
+                    required>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Detalles adicionales o referencias de
+                diseño:</label>
+            <textarea rows="4" placeholder="Describe texturas, colores de tapizado o especificaciones especiales..."
+                style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px; resize: vertical;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-accent"
+            style="width: 100%; padding: 0.85rem; font-size: 1.1rem; background: #2ecc71; color: #000; border-radius: 6px; font-weight: bold; cursor: pointer;">Enviar
+            Solicitud de Cotización 3D</button>
+    </form>
+</div>
+{% endblock %}

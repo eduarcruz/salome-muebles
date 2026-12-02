@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Nómina y Personal - Salome Muebles{% endblock %}
+{% block content %}
+<div class="card">
+    <span
+        style="background: #3498db22; color: #3498db; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: bold;">Gestión
+        Humana</span>
+    <h2 style="margin-top: 1rem; color: #fff;">Nómina, Sueldos y Comisiones</h2>
+    <p style="color: #aaa;">Control de pagos quincenales, aportes parafiscales y comisiones de asesores de diseño.</p>
+
+    <table style="width: 100%; margin-top: 1.5rem; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="border-bottom: 1px solid #444; color: #3498db;">
+                <th style="padding: 0.75rem;">Colaborador</th>
+                <th style="padding: 0.75rem;">Cargo</th>
+                <th style="padding: 0.75rem;">Sueldo Base</th>
+                <th style="padding: 0.75rem;">Comisiones Ventas</th>
+                <th style="padding: 0.75rem;">Total Quincena</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="border-bottom: 1px solid #222;">
+                <td style="padding: 0.75rem;">Carlos Mendoza</td>
+                <td style="padding: 0.75rem;">Jefe de Bodega e Inventario</td>
+                <td style="padding: 0.75rem;">$1,800,000</td>
+                <td style="padding: 0.75rem;">$0</td>
+                <td style="padding: 0.75rem; color: #fff;">$1,800,000</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #222;">
+                <td style="padding: 0.75rem;">Ana Sofía Restrepo</td>
+                <td style="padding: 0.75rem;">Asesora Comercial / Diseño</td>
+                <td style="padding: 0.75rem;">$1,400,000</td>
+                <td style="padding: 0.75rem;">$650,000</td>
+                <td style="padding: 0.75rem; color: #fff;">$2,050,000</td>
+            </tr>
+        </tbody>
+    </table>
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('admin_dashboard') }}" style="color: #2ecc71; text-decoration: none;">← Volver al
+            Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+
+{% block title %}Mi carrito | Salomé Muebles{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-page {
+        max-width: 1200px;
+        margin: auto;
+        padding: 55px 24px 85px;
+        color: #29251f;
+    }
+
+    .cart-heading {
+        margin-bottom: 35px;
+    }
+
+    .cart-heading span {
+        color: #b18b45;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .cart-heading h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 48px;
+        font-weight: 600;
+        margin: 10px 0;
+    }
+
+    .cart-heading p {
+        color: #777168;
+        font-size: 14px;
+    }
+
+    .cart-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 35px;
+        align-items: start;
+    }
+
+    .cart-items {
+        min-width: 0;
+    }
+
+    .cart-item {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr) auto;
+        gap: 22px;
+        padding: 22px 0;
+        border-bottom: 1px solid #eae5dd;
+        align-items: start;
+    }
+
+    .cart-item-image {
+        width: 150px;
+        height: 135px;
+        background: #eeeae4;
+        overflow: hidden;
+    }
+
+    .cart-item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .cart-no-image {
+        height: 100%;
+        display: grid;
+        place-items: center;
+        color: #b18b45;
+        font-family: 'Cormorant Garamond', serif;
+        letter-spacing: 3px;
+    }
+
+    .cart-item-reference {
+        color: #b18b45;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .cart-item-info h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 25px;
+        margin: 5px 0 8px;
+    }
+
+    .cart-item-info p {
+        color: #777168;
+        font-size: 12px;
+        margin: 5px 0;
+    }
+
+    .cart-item-price {
+        display: block;
+        font-size: 14px;
+        margin-top: 12px;
+    }
+
+    .cart-item-subtotal {
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        padding-top: 25px;
+    }
+
+    .cart-item-actions {
+        display: flex;
+        gap: 17px;
+        align-items: center;
+        margin-top: 15px;
+    }
+
+    .cart-quantity {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd7ce;
+    }
+
+    .cart-quantity button {
+        width: 32px;
+        height: 32px;
+        border: 0;
+        background: white;
+        cursor: pointer;
+        font-size: 17px;
+    }
+
+    .cart-quantity span {
+        min-width: 30px;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .cart-remove {
+        background: none;
+        border: none;
+        color: #9b5148;
+        text-decoration: underline;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11px;
+    }
+
+    .cart-summary {
+        background: #f5f2ed;
+        padding: 27px;
+        position: sticky;
+        top: 25px;
+    }
+
+    .cart-summary h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 29px;
+        margin: 0 0 23px;
+    }
+
+    .cart-summary-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 17px 0;
+        font-size: 13px;
+    }
+
+    .cart-summary-line span:first-child {
+        color: #777168;
+    }
+
+    .cart-summary-total {
+        border-top: 1px solid #ddd7ce;
+        padding-top: 19px;
+        margin-top: 22px;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .cart-checkout {
+        width: 100%;
+        display: block;
+        padding: 16px;
+        margin-top: 24px;
+        background: #29251f;
+        color: white;
+        border: none;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        cursor: not-allowed;
+        opacity: .55;
+    }
+
+    .cart-checkout:disabled {
+        cursor: not-allowed;
+    }
+
+    .cart-security-note {
+        color: #777168;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 17px;
+    }
+
+    .cart-continue {
+        display: inline-block;
+        margin-top: 23px;
+        color: #80643b;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .cart-empty {
+        padding: 70px 20px;
+        text-align: center;
+        background: #f5f2ed;
+    }
+
+    .cart-empty-icon {
+        font-size: 45px;
+        margin-bottom: 15px;
+    }
+
+    .cart-empty h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 34px;
+        margin: 10px 0;
+    }
+
+    .cart-empty p {
+        color: #777168;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .cart-empty .cart-continue {
+        padding: 14px 25px;
+        background: #29251f;
+        color: white;
+    }
+
+    .cart-clear {
+        display: block;
+        margin-top: 18px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #9b5148;
+        text-decoration: underline;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11px;
+    }
+
+    @media(max-width: 850px) {
+        .cart-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .cart-summary {
+            position: static;
+        }
+    }
+
+    @media(max-width: 560px) {
+        .cart-page {
+            padding: 35px 15px 60px;
+        }
+
+        .cart-heading h1 {
+            font-size: 39px;
+        }
+
+        .cart-item {
+            grid-template-columns: 105px minmax(0, 1fr);
+            gap: 13px;
+        }
+
+        .cart-item-image {
+            width: 105px;
+            height: 115px;
+        }
+
+        .cart-item-subtotal {
+            grid-column: 2;
+            padding-top: 0;
+        }
+
+        .cart-item-info h3 {
+            font-size: 21px;
+        }
+
+        .cart-item-actions {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="cart-page">
+
+    <header class="cart-heading">
+        <span>Tu selección Salomé</span>
+        <h1>Mi carrito de compras</h1>
+        <p>
+            Revisa los muebles y complementos que has seleccionado
+            para transformar tus espacios.
+        </p>
+    </header>
+
+    <div class="cart-layout">
+
+        <section class="cart-items" id="cartItems" aria-live="polite">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🛋️</div>
+                <h2>Tu carrito está esperando</h2>
+                <p>Descubre nuestros muebles y encuentra las piezas ideales para tu hogar.</p>
+                <a href="{{ url_for('catalogo') }}" class="cart-continue">
+                    Explorar colección
+                </a>
+            </div>
+        </section>
+
+        <aside class="cart-summary">
+
+            <h2>Resumen de compra</h2>
+
+            <div class="cart-summary-line">
+                <span>Artículos</span>
+                <strong id="cartItemCount">0</strong>
+            </div>
+
+            <div class="cart-summary-line">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">$0</strong>
+            </div>
+
+            <div class="cart-summary-line">
+                <span>Envío</span>
+                <span>Por calcular</span>
+            </div>
+
+            <div class="cart-summary-line cart-summary-total">
+                <span>Total parcial</span>
+                <strong id="cartTotal">$0</strong>
+            </div>
+
+            <button type="button" class="cart-checkout" id="cartCheckout" disabled>
+                CONTINUAR CON LA COMPRA
+            </button>
+
+            <p class="cart-security-note">
+                Los valores mostrados son una estimación del carrito.
+                El precio, disponibilidad, envío y total definitivo
+                deberán verificarse en el servidor antes de confirmar
+                un pedido o recibir un pago.
+            </p>
+
+            <a href="{{ url_for('catalogo') }}" class="cart-continue">
+                ← Seguir explorando
+            </a>
+
+            <button type="button" class="cart-clear" id="emptyCart">
+                Vaciar carrito
+            </button>
+
+        </aside>
+
+    </div>
+
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+{% endblock %}

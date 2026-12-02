@@ -1,0 +1,366 @@
+{% extends "base.html" %}
+
+{% block title %}Mi mundo Salomé | Salomé Muebles{% endblock %}
+
+{% block content %}
+
+<style>
+    .salome-account {
+        --gold: #b99a65;
+        --gold-light: #d8c49c;
+        --ink: #29251f;
+        --muted: #81796e;
+        --cream: #f8f5ef;
+        max-width: 1180px;
+        margin: 45px auto 75px;
+        padding: 0 24px;
+        color: var(--ink);
+    }
+
+    .account-hero {
+        position: relative;
+        min-height: 330px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        padding: 55px;
+        background:
+            linear-gradient(90deg, rgba(25, 22, 18, .94), rgba(25, 22, 18, .58)),
+            url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85") center/cover;
+        border-radius: 4px;
+        color: #fff;
+    }
+
+    .account-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 590px;
+    }
+
+    .account-eyebrow {
+        color: var(--gold-light);
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .account-hero h1 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(36px, 5vw, 58px);
+        line-height: 1.12;
+        margin: 0 0 18px;
+    }
+
+    .account-hero p {
+        color: #ded8ce;
+        font-size: 15px;
+        line-height: 1.9;
+        margin: 0;
+    }
+
+    .account-decoration {
+        position: absolute;
+        right: 55px;
+        bottom: 35px;
+        color: rgba(255, 255, 255, .12);
+        font-family: Georgia, serif;
+        font-size: 110px;
+        line-height: 1;
+    }
+
+    .account-intro {
+        text-align: center;
+        margin: 55px 0 30px;
+    }
+
+    .account-intro span {
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+    }
+
+    .account-intro h2 {
+        font-family: Georgia, serif;
+        font-size: 32px;
+        font-weight: 400;
+        margin: 12px 0;
+    }
+
+    .account-intro p {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .account-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .account-tile {
+        min-height: 190px;
+        padding: 27px;
+        background: #fff;
+        border: 1px solid #eae4d9;
+        text-decoration: none;
+        color: var(--ink);
+        transition: .3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .account-tile:hover {
+        border-color: var(--gold);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(50, 40, 25, .07);
+    }
+
+    .account-tile .tile-number {
+        color: var(--gold);
+        font-family: Georgia, serif;
+        font-size: 27px;
+    }
+
+    .account-tile h3 {
+        font-family: Georgia, serif;
+        font-size: 21px;
+        font-weight: 400;
+        margin: 17px 0 8px;
+    }
+
+    .account-tile p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .account-tile .tile-link {
+        color: #9b7b49;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-top: 20px;
+    }
+
+    .account-feature {
+        margin-top: 35px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: var(--cream);
+        overflow: hidden;
+    }
+
+    .account-feature-image {
+        min-height: 300px;
+        background:
+            url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1100&q=85") center/cover;
+    }
+
+    .account-feature-content {
+        padding: 45px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .account-feature-content span {
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    .account-feature-content h2 {
+        font-family: Georgia, serif;
+        font-size: 30px;
+        line-height: 1.25;
+        font-weight: 400;
+        margin: 15px 0;
+    }
+
+    .account-feature-content p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .account-feature-content a {
+        display: inline-block;
+        align-self: flex-start;
+        margin-top: 15px;
+        padding: 13px 23px;
+        background: #29251f;
+        color: #fff;
+        text-decoration: none;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        transition: .3s;
+    }
+
+    .account-feature-content a:hover {
+        background: #9b7b49;
+    }
+
+    .account-footer {
+        text-align: center;
+        padding: 45px 15px 10px;
+    }
+
+    .account-footer p {
+        color: var(--muted);
+        font-family: Georgia, serif;
+        font-size: 19px;
+        font-style: italic;
+    }
+
+    .account-footer span {
+        display: block;
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: 3px;
+        margin-top: 12px;
+        text-transform: uppercase;
+    }
+
+    @media (max-width: 760px) {
+        .salome-account {
+            margin-top: 25px;
+            padding: 0 14px;
+        }
+
+        .account-hero {
+            min-height: 300px;
+            padding: 30px;
+        }
+
+        .account-decoration {
+            right: 15px;
+            font-size: 75px;
+        }
+
+        .account-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .account-feature {
+            grid-template-columns: 1fr;
+        }
+
+        .account-feature-image {
+            min-height: 220px;
+        }
+
+        .account-feature-content {
+            padding: 30px;
+        }
+    }
+</style>
+
+<div class="salome-account">
+
+    <section class="account-hero">
+        <div class="account-hero-content">
+            <div class="account-eyebrow">Salomé Muebles · Experiencia exclusiva</div>
+            <h1>Tu espacio.<br>Tu estilo. Tu mundo.</h1>
+            <p>
+                Bienvenido a tu espacio personal Salomé. Un lugar creado para
+                acompañarte, inspirarte y hacer que cada detalle de tu hogar
+                refleje lo que eres.
+            </p>
+        </div>
+        <div class="account-decoration">S.</div>
+    </section>
+
+    <section class="account-intro">
+        <span>Un espacio pensado para ti</span>
+        <h2>Mi mundo Salomé</h2>
+        <p>Todo lo que necesitas para vivir una experiencia especial con nosotros.</p>
+    </section>
+
+    <section class="account-grid">
+
+        <a href="{{ url_for('perfil_cliente') }}" class="account-tile">
+            <div>
+                <div class="tile-number">01</div>
+                <h3>Mis datos personales</h3>
+                <p>Tu información y los detalles de tu cuenta en un solo lugar.</p>
+            </div>
+            <div class="tile-link">Mi información →</div>
+        </a>
+
+        <a href="{{ url_for('perfil_cliente') }}" class="account-tile">
+            <div>
+                <div class="tile-number">02</div>
+                <h3>Mis compras</h3>
+                <p>Consulta tus compras y mantente al tanto de tus pedidos.</p>
+            </div>
+            <div class="tile-link">Ver mis compras →</div>
+        </a>
+
+        <a href="{{ url_for('perfil_cliente') }}" class="account-tile">
+            <div>
+                <div class="tile-number">03</div>
+                <h3>Mis direcciones</h3>
+                <p>Ten presentes tus datos de entrega para tus próximas compras.</p>
+            </div>
+            <div class="tile-link">Mis direcciones →</div>
+        </a>
+
+        <a href="{{ url_for('catalogo') }}" class="account-tile">
+            <div>
+                <div class="tile-number">04</div>
+                <h3>Mis favoritos</h3>
+                <p>Conserva la inspiración y encuentra tus muebles preferidos.</p>
+            </div>
+            <div class="tile-link">Descubrir muebles →</div>
+        </a>
+
+        <a href="{{ url_for('catalogo') }}" class="account-tile">
+            <div>
+                <div class="tile-number">05</div>
+                <h3>Inspiración para tu hogar</h3>
+                <p>Explora ambientes, estilos y nuevas ideas para tus espacios.</p>
+            </div>
+            <div class="tile-link">Explorar colección →</div>
+        </a>
+
+        <a href="{{ url_for('catalogo') }}" class="account-tile">
+            <div>
+                <div class="tile-number">06</div>
+                <h3>Novedades Salomé</h3>
+                <p>Descubre nuevas colecciones y propuestas de diseño.</p>
+            </div>
+            <div class="tile-link">Ver novedades →</div>
+        </a>
+
+    </section>
+
+    <section class="account-feature">
+        <div class="account-feature-image"></div>
+
+        <div class="account-feature-content">
+            <span>Más que muebles, experiencias</span>
+            <h2>Un hogar extraordinario comienza con una idea.</h2>
+            <p>
+                Inspírate con nuestros ambientes y descubre piezas que transforman
+                los espacios en lugares únicos. En Salomé creemos que cada hogar
+                merece contar su propia historia.
+            </p>
+            <a href="{{ url_for('catalogo') }}">Descubrir colección</a>
+        </div>
+    </section>
+
+    <section class="account-footer">
+        <p>“Los espacios más hermosos cuentan historias personales.”</p>
+        <span>Salomé Muebles · Diseño para vivir</span>
+    </section>
+
+</div>
+
+{% endblock %}
