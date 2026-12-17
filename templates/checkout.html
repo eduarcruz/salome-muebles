@@ -1,0 +1,711 @@
+{% extends "base.html" %}
+
+{% block title %}Finalizar compra | Salomé Muebles{% endblock %}
+
+{% block content %}
+
+<style>
+    .checkout-page {
+        background: #f8f6f2;
+        color: #29251f;
+        min-height: 80vh;
+        padding: 55px 20px 85px;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .checkout-container {
+        max-width: 1180px;
+        margin: auto;
+    }
+
+    .checkout-heading {
+        text-align: center;
+        margin-bottom: 42px;
+    }
+
+    .checkout-heading span {
+        color: #a58a69;
+        letter-spacing: 4px;
+        font-size: 11px;
+        text-transform: uppercase;
+    }
+
+    .checkout-heading h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(38px, 5vw, 58px);
+        font-weight: 500;
+        margin: 12px 0;
+    }
+
+    .checkout-heading p {
+        color: #77716a;
+        font-size: 13px;
+    }
+
+    .checkout-flash {
+        padding: 14px 18px;
+        margin-bottom: 22px;
+        background: #f9e9e6;
+        border: 1px solid #ecc6bf;
+        color: #8d3027;
+        font-size: 13px;
+    }
+
+    .checkout-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr);
+        gap: 30px;
+        align-items: start;
+    }
+
+    .checkout-card {
+        background: #fff;
+        padding: 30px;
+        border: 1px solid #e8e1d8;
+        margin-bottom: 22px;
+    }
+
+    .checkout-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+    }
+
+    .checkout-card h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 27px;
+        font-weight: 500;
+        margin: 0 0 24px;
+    }
+
+    .checkout-card-header h2 {
+        margin: 0;
+    }
+
+    .checkout-copy-btn {
+        background: #faf7f2;
+        border: 1px solid #d8ccb9;
+        color: #6e583b;
+        padding: 7px 12px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .checkout-copy-btn:hover {
+        background: #b69a78;
+        border-color: #b69a78;
+        color: #29251f;
+    }
+
+    .checkout-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .checkout-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .checkout-field.full {
+        grid-column: 1 / -1;
+    }
+
+    .checkout-field label {
+        font-size: 10px;
+        letter-spacing: 1px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #655d54;
+    }
+
+    .checkout-field input,
+    .checkout-field select,
+    .checkout-field textarea {
+        width: 100%;
+        border: 1px solid #ddd5ca;
+        background: #fdfcfb;
+        padding: 13px 14px;
+        color: #29251f;
+        font-family: inherit;
+        font-size: 13px;
+        border-radius: 0;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    .checkout-field input:focus,
+    .checkout-field select:focus,
+    .checkout-field textarea:focus {
+        border-color: #b69a78;
+        box-shadow: 0 0 0 2px rgba(182, 154, 120, .12);
+    }
+
+    .checkout-field textarea {
+        resize: vertical;
+        min-height: 85px;
+    }
+
+    .checkout-payment {
+        display: grid;
+        gap: 12px;
+    }
+
+    .payment-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid #e4ddd3;
+        padding: 17px;
+        cursor: pointer;
+        transition: border-color .2s, background .2s;
+    }
+
+    .payment-option:has(input:checked) {
+        border-color: #b69a78;
+        background: #faf7f2;
+    }
+
+    .payment-option input {
+        accent-color: #a58a69;
+    }
+
+    .payment-option strong {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    .payment-option small {
+        color: #77716a;
+        font-size: 11px;
+    }
+
+    .checkout-summary {
+        background: #29251f;
+        color: #f8f6f2;
+        padding: 30px;
+        position: sticky;
+        top: 25px;
+    }
+
+    .checkout-summary h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 29px;
+        font-weight: 500;
+        margin: 0 0 25px;
+    }
+
+    .checkout-products {
+        display: grid;
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .checkout-product {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        font-size: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, .13);
+        padding-bottom: 14px;
+    }
+
+    .checkout-product-name {
+        line-height: 1.6;
+    }
+
+    .checkout-product-price {
+        white-space: nowrap;
+    }
+
+    .checkout-total-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 15px 0;
+        font-size: 12px;
+        color: #d5cabe;
+    }
+
+    .checkout-grand-total {
+        border-top: 1px solid rgba(255, 255, 255, .2);
+        padding-top: 20px;
+        margin-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .checkout-grand-total strong {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 27px;
+        color: #d0b18b;
+    }
+
+    .checkout-submit {
+        width: 100%;
+        border: 1px solid #b69a78;
+        background: #b69a78;
+        color: #29251f;
+        padding: 17px 15px;
+        margin-top: 25px;
+        font-size: 10px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .checkout-submit:hover {
+        background: transparent;
+        color: #d0b18b;
+    }
+
+    .checkout-submit:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+    }
+
+    .checkout-security {
+        text-align: center;
+        font-size: 10px;
+        line-height: 1.7;
+        color: #bcb2a6;
+        margin-top: 18px;
+    }
+
+    .checkout-back {
+        display: inline-block;
+        color: #8d7457;
+        text-decoration: none;
+        font-size: 11px;
+        margin-bottom: 25px;
+    }
+
+    .checkout-error {
+        display: none;
+        padding: 13px;
+        margin-bottom: 18px;
+        background: #f9e9e6;
+        color: #8d3027;
+        font-size: 12px;
+    }
+
+    .checkout-empty {
+        display: none;
+        padding: 35px 20px;
+        background: #fff;
+        border: 1px solid #e8e1d8;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .checkout-empty a {
+        display: inline-block;
+        margin-left: 8px;
+        color: #8d7457;
+        font-weight: 700;
+    }
+
+    @media(max-width: 850px) {
+        .checkout-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .checkout-summary {
+            position: static;
+        }
+    }
+
+    @media(max-width: 540px) {
+        .checkout-page {
+            padding: 35px 14px 55px;
+        }
+
+        .checkout-card,
+        .checkout-summary {
+            padding: 22px 18px;
+        }
+
+        .checkout-fields {
+            grid-template-columns: 1fr;
+        }
+
+        .checkout-field.full {
+            grid-column: auto;
+        }
+    }
+</style>
+
+<section class="checkout-page">
+    <div class="checkout-container">
+
+        <a href="{{ url_for('carrito') }}" class="checkout-back">
+            ← VOLVER AL CARRITO
+        </a>
+
+        <header class="checkout-heading">
+            <span>Una experiencia Salomé</span>
+            <h1>Finalizar compra</h1>
+            <p>Estamos preparando el camino para que tu nuevo espacio cobre vida.</p>
+        </header>
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+        {% for categoria, mensaje in mensajes %}
+        <div class="checkout-flash" role="alert">{{ mensaje }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div id="checkoutEmpty" class="checkout-empty">
+            Tu carrito está vacío.
+            <a href="{{ url_for('catalogo') }}">Explorar colección →</a>
+        </div>
+
+        <form id="checkoutForm" method="POST" action="{{ url_for('procesar_compra') }}">
+            <input type="hidden" name="csrf_token" id="checkoutCsrfToken"
+                value="{{ csrf_token if csrf_token is defined and csrf_token is string else '' }}">
+
+            <div class="checkout-layout">
+                <div class="checkout-main">
+
+                    <section class="checkout-card">
+                        <h2>01. Información de contacto</h2>
+                        <div class="checkout-fields">
+                            <div class="checkout-field full">
+                                <label for="correo">Correo electrónico *</label>
+                                <input type="email" id="correo" name="correo"
+                                    value="{{ g.usuario.correo if g.usuario and g.usuario.correo else session.get('user_email', '') }}"
+                                    required autocomplete="email">
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="nombre_cliente">Nombre completo *</label>
+                                <input type="text" id="nombre_cliente" name="nombre_cliente"
+                                    value="{{ g.usuario.nombre_completo if g.usuario and g.usuario.nombre_completo else '' }}"
+                                    required maxlength="100" autocomplete="name">
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="telefono_cliente">Teléfono *</label>
+                                <input type="tel" id="telefono_cliente" name="telefono_cliente" required maxlength="30"
+                                    autocomplete="tel" placeholder="Ej. 300 123 4567">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="checkout-card">
+                        <div class="checkout-card-header">
+                            <h2>02. Dirección de entrega</h2>
+                            <button type="button" id="copiarDatosContacto" class="checkout-copy-btn">
+                                Usar mis datos de contacto
+                            </button>
+                        </div>
+
+                        <div class="checkout-fields">
+
+                            <div class="checkout-field full">
+                                <label for="nombre_destinatario">Nombre de quien recibe *</label>
+                                <input type="text" id="nombre_destinatario" name="nombre_destinatario" required
+                                    maxlength="100" autocomplete="shipping name">
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="telefono_destinatario">Teléfono de quien recibe *</label>
+                                <input type="tel" id="telefono_destinatario" name="telefono_destinatario" required
+                                    maxlength="30" autocomplete="shipping tel">
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="departamento">Departamento *</label>
+                                <input type="text" id="departamento" name="departamento" required maxlength="100"
+                                    autocomplete="shipping address-level1" placeholder="Ej. Valle del Cauca">
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="ciudad">Ciudad *</label>
+                                <input type="text" id="ciudad" name="ciudad" required maxlength="100"
+                                    autocomplete="shipping address-level2" placeholder="Ej. Santiago de Cali">
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="barrio">Barrio</label>
+                                <input type="text" id="barrio" name="barrio" maxlength="120"
+                                    autocomplete="shipping address-level3">
+                            </div>
+
+                            <div class="checkout-field full">
+                                <label for="direccion">Dirección completa *</label>
+                                <input type="text" id="direccion" name="direccion" required maxlength="250"
+                                    autocomplete="shipping street-address"
+                                    placeholder="Calle, carrera, número y demás datos">
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="complemento">Complemento</label>
+                                <input type="text" id="complemento" name="complemento" maxlength="250"
+                                    placeholder="Apartamento, interior, torre...">
+                            </div>
+
+                            <div class="checkout-field">
+                                <label for="codigo_postal">Código postal</label>
+                                <input type="text" id="codigo_postal" name="codigo_postal" maxlength="20"
+                                    autocomplete="shipping postal-code">
+                            </div>
+
+                            <div class="checkout-field full">
+                                <label for="indicaciones">Indicaciones de entrega</label>
+                                <textarea id="indicaciones" name="indicaciones" maxlength="500"
+                                    placeholder="Cuéntanos si hay alguna indicación especial para la entrega..."></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="checkout-card">
+                        <h2>03. Método de pago</h2>
+                        <div class="checkout-payment">
+
+                            <label class="payment-option">
+                                <input type="radio" name="metodo_pago" value="transferencia" required>
+                                <span>
+                                    <strong>Transferencia bancaria</strong>
+                                    <small>Recibirás las instrucciones para realizar el pago.</small>
+                                </span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="metodo_pago" value="contraentrega">
+                                <span>
+                                    <strong>Pago contraentrega</strong>
+                                    <small>Sujeto a confirmación y cobertura del servicio.</small>
+                                </span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="metodo_pago" value="pasarela">
+                                <span>
+                                    <strong>Pago mediante pasarela</strong>
+                                    <small>Disponible cuando se encuentre configurada la integración.</small>
+                                </span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="checkout-card">
+                        <h2>04. Observaciones</h2>
+                        <div class="checkout-field">
+                            <label for="observaciones">Comentarios adicionales</label>
+                            <textarea id="observaciones" name="observaciones" maxlength="1000"
+                                placeholder="¿Hay algo más que debamos saber sobre tu pedido?"></textarea>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="checkout-summary">
+                    <h2>Resumen de compra</h2>
+                    <div id="checkoutError" class="checkout-error" role="alert"></div>
+                    <div id="checkoutProducts" class="checkout-products">
+                        <p>Consultando tu carrito...</p>
+                    </div>
+
+                    <div class="checkout-total-line">
+                        <span>Subtotal</span>
+                        <span id="checkoutSubtotal">$0</span>
+                    </div>
+
+                    <div class="checkout-total-line">
+                        <span>Envío</span>
+                        <span id="checkoutShipping">Por calcular</span>
+                    </div>
+
+                    <div class="checkout-grand-total">
+                        <span>Total estimado</span>
+                        <strong id="checkoutTotal">$0</strong>
+                    </div>
+
+                    <button type="submit" class="checkout-submit" id="checkoutSubmit" disabled>
+                        CONFIRMAR PEDIDO
+                    </button>
+
+                    <p class="checkout-security">
+                        Tu pedido será registrado para su confirmación.
+                        El pago no se considerará aprobado hasta recibir
+                        la confirmación correspondiente.
+                    </p>
+                </aside>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    (function () {
+        "use strict";
+
+        const API_CARRITO = "/api/carrito";
+        const form = document.getElementById("checkoutForm");
+        const productsContainer = document.getElementById("checkoutProducts");
+        const subtotalElement = document.getElementById("checkoutSubtotal");
+        const shippingElement = document.getElementById("checkoutShipping");
+        const totalElement = document.getElementById("checkoutTotal");
+        const submitButton = document.getElementById("checkoutSubmit");
+        const errorElement = document.getElementById("checkoutError");
+        const emptyElement = document.getElementById("checkoutEmpty");
+        const csrfInput = document.getElementById("checkoutCsrfToken");
+        const btnCopiar = document.getElementById("copiarDatosContacto");
+
+        let carritoValido = false;
+        let tokenCSRF = csrfInput.value || "";
+
+        if (btnCopiar) {
+            btnCopiar.addEventListener("click", function () {
+                const nomCli = document.getElementById("nombre_cliente");
+                const telCli = document.getElementById("telefono_cliente");
+                const nomDes = document.getElementById("nombre_destinatario");
+                const telDes = document.getElementById("telefono_destinatario");
+                if (nomCli && nomDes) nomDes.value = nomCli.value;
+                if (telCli && telDes) telDes.value = telCli.value;
+            });
+        }
+
+        function formatoCOP(valor) {
+            return new Intl.NumberFormat("es-CO", {
+                style: "currency",
+                currency: "COP",
+                maximumFractionDigits: 0
+            }).format(Number(valor) || 0);
+        }
+
+        function escaparHTML(valor) {
+            return String(valor ?? "").replace(/[&<>"']/g, function (caracter) {
+                return {
+                    "&": "&", "<": "<", ">": ">",
+                    '"': """, "'": "'"
+                }[caracter];
+            });
+        }
+
+        function mostrarError(mensaje) {
+            errorElement.textContent = mensaje;
+            errorElement.style.display = "block";
+        }
+
+        async function cargarCarrito() {
+            try {
+                const respuesta = await fetch(API_CARRITO, {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: { "Accept": "application/json" }
+                });
+
+                if (!respuesta.ok) {
+                    throw new Error("No fue posible consultar el carrito.");
+                }
+
+                const datos = await respuesta.json();
+
+                if (datos.csrf_token) {
+                    tokenCSRF = String(datos.csrf_token);
+                    csrfInput.value = tokenCSRF;
+                }
+
+                const items = Array.isArray(datos)
+                    ? datos
+                    : (datos.items || datos.carrito || []);
+
+                if (!items.length) {
+                    productsContainer.innerHTML = "<p>Tu carrito está vacío.</p>";
+                    emptyElement.style.display = "block";
+                    form.style.display = "none";
+                    return;
+                }
+
+                let subtotal = 0;
+
+                productsContainer.innerHTML = items.map(function (item) {
+                    const cantidad = Number(item.cantidad || 1);
+                    const precio = Number(
+                        item.precio ??
+                        item.precio_unitario ??
+                        item.producto?.precio ??
+                        0
+                    );
+
+                    const nombre = item.nombre ||
+                        item.nombre_producto ||
+                        item.producto?.nombre ||
+                        "Producto Salomé";
+
+                    const detalles = [item.acabado, item.material, item.color].filter(Boolean);
+                    const totalItem = precio * cantidad;
+                    subtotal += totalItem;
+
+                    return `
+                    <div class="checkout-product">
+                        <div class="checkout-product-name">
+                            ${escaparHTML(nombre)}
+                            ${detalles.length ? `<br><small>${escaparHTML(detalles.join(" · "))}</small>` : ""}
+                            <br>
+                            <small>Cantidad: ${cantidad}</small>
+                        </div>
+                        <div class="checkout-product-price">
+                            ${formatoCOP(totalItem)}
+                        </div>
+                    </div>
+                `;
+                }).join("");
+
+                subtotalElement.textContent = formatoCOP(subtotal);
+                shippingElement.textContent = "Por calcular";
+                totalElement.textContent = formatoCOP(subtotal);
+
+                carritoValido = true;
+                submitButton.disabled = false;
+
+            } catch (error) {
+                mostrarError("No pudimos cargar tu carrito. Actualiza la página o vuelve a intentarlo.");
+                console.error("Error al cargar checkout:", error);
+            }
+        }
+
+        form.addEventListener("submit", function (evento) {
+            if (!carritoValido) {
+                evento.preventDefault();
+                mostrarError("No podemos continuar sin validar los productos de tu carrito.");
+                return;
+            }
+
+            if (!tokenCSRF) {
+                evento.preventDefault();
+                mostrarError("No se pudo validar la seguridad del formulario. Actualiza la página e inténtalo de nuevo.");
+                return;
+            }
+
+            csrfInput.value = tokenCSRF;
+
+            const metodo = form.querySelector('input[name="metodo_pago"]:checked');
+            if (!metodo) {
+                evento.preventDefault();
+                mostrarError("Selecciona un método de pago.");
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = "PROCESANDO PEDIDO...";
+        });
+
+        cargarCarrito();
+    })();
+</script>
+
+{% endblock %}

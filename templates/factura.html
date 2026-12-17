@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+
+{% block title %}Pedido {{ orden_id }} | Salomé Muebles{% endblock %}
+
+{% block description %}Consulta el resumen y estado de tu pedido en Salomé Muebles.{% endblock %}
+
+{% block extra_css %}
+<style>
+    .factura-page {
+        min-height: 75vh;
+        padding: 56px 20px 80px;
+        background: #f8f6f2;
+        color: #29251f;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .factura-container {
+        width: min(100%, 980px);
+        margin: 0 auto;
+    }
+
+    .factura-header {
+        text-align: center;
+        margin-bottom: 34px;
+    }
+
+    .factura-kicker {
+        color: #a58a69;
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+    }
+
+    .factura-header h1 {
+        margin: 10px 0;
+        font: 500 clamp(38px, 5vw, 58px)/1.1 'Cormorant Garamond', serif;
+    }
+
+    .factura-header p {
+        color: #716b64;
+        font-size: 13px;
+    }
+
+    .factura-card {
+        background: #fff;
+        border: 1px solid #e8e1d8;
+        padding: clamp(20px, 4vw, 36px);
+        margin-bottom: 20px;
+    }
+
+    .factura-card h2 {
+        margin: 0 0 20px;
+        font: 500 28px 'Cormorant Garamond', serif;
+    }
+
+    .factura-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 24px;
+    }
+
+    .factura-label {
+        display: block;
+        color: #8b8177;
+        font-size: 10px;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .factura-value {
+        color: #29251f;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .factura-status {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 30px;
+        background: #f5ead8;
+        color: #765a32;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .factura-table-wrap {
+        overflow-x: auto;
+    }
+
+    .factura-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 520px;
+    }
+
+    .factura-table th,
+    .factura-table td {
+        padding: 13px 10px;
+        border-bottom: 1px solid #eee8e0;
+        text-align: left;
+        font-size: 12px;
+    }
+
+    .factura-table th {
+        color: #8b8177;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .factura-table .numeric {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .factura-item-sub {
+        display: block;
+        color: #8b8177;
+        font-size: 11px;
+        margin-top: 3px;
+    }
+
+    .factura-totales {
+        width: min(100%, 360px);
+        margin: 20px 0 0 auto;
+    }
+
+    .factura-total-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 8px 0;
+        font-size: 12px;
+    }
+
+    .factura-total-final {
+        border-top: 1px solid #d9cbbb;
+        margin-top: 8px;
+        padding-top: 15px;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .factura-nota {
+        background: #fbf6ed;
+        border-left: 3px solid #b69a78;
+        padding: 14px 16px;
+        color: #665a4c;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-top: 20px;
+    }
+
+    .factura-obs {
+        margin-top: 18px;
+    }
+
+    .factura-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 26px;
+    }
+
+    .factura-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 44px;
+        padding: 12px 20px;
+        border: 1px solid #29251f;
+        background: #29251f;
+        color: #fff;
+        text-decoration: none;
+        font-size: 11px;
+        letter-spacing: 1px;
+        cursor: pointer;
+    }
+
+    .factura-btn.secondary {
+        background: transparent;
+        color: #29251f;
+    }
+
+    @media (max-width: 600px) {
+        .factura-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .factura-page {
+            padding: 35px 14px 55px;
+        }
+    }
+
+    @media print {
+
+        header,
+        footer,
+        nav,
+        .factura-actions,
+        .flash-messages {
+            display: none !important;
+        }
+
+        .factura-page {
+            padding: 0;
+            background: #fff;
+        }
+
+        .factura-card {
+            break-inside: avoid;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="factura-page">
+    <div class="factura-container">
+        <header class="factura-header">
+            <span class="factura-kicker">Salomé Muebles</span>
+            <h1>Resumen de tu pedido</h1>
+            <p>Conserva esta información como comprobante de registro de tu pedido.</p>
+        </header>
+
+        <section class="factura-card" aria-labelledby="factura-datos-titulo">
+            <h2 id="factura-datos-titulo">Información del pedido</h2>
+            <div class="factura-grid">
+                <div><span class="factura-label">Número de pedido</span><span class="factura-value">{{
+                        pedido.get('numero_pedido', orden_id) }}</span></div>
+                <div><span class="factura-label">Estado</span><span class="factura-status">{{ (pedido.get('estado') or
+                        'Pendiente de confirmación')|replace('_', ' ')|title }}</span></div>
+                <div><span class="factura-label">Fecha de registro</span><span class="factura-value">{{
+                        pedido.get('creado_en') or pedido.get('created_at') or 'No disponible' }}</span></div>
+                <div><span class="factura-label">Moneda</span><span class="factura-value">{{ pedido.get('moneda') or
+                        'COP' }}</span></div>
+                <div><span class="factura-label">Cliente</span><span class="factura-value">{{
+                        pedido.get('nombre_cliente') or 'No disponible' }}</span></div>
+                <div><span class="factura-label">Correo</span><span class="factura-value">{{
+                        pedido.get('correo_cliente') or 'No disponible' }}</span></div>
+                <div><span class="factura-label">Teléfono</span><span class="factura-value">{{
+                        pedido.get('telefono_cliente') or 'No disponible' }}</span></div>
+                <div><span class="factura-label">Método de pago</span><span class="factura-value">{{
+                        pago.get('metodo_pago')|capitalize if pago and pago.get('metodo_pago') else 'Pendiente'
+                        }}</span></div>
+            </div>
+        </section>
+
+        <section class="factura-card" aria-labelledby="factura-entrega-titulo">
+            <h2 id="factura-entrega-titulo">Datos de entrega</h2>
+            <div class="factura-grid">
+                <div><span class="factura-label">Destinatario</span><span class="factura-value">{{
+                        pedido.get('nombre_destinatario') or pedido.get('nombre_cliente') or 'No disponible' }}</span>
+                </div>
+                <div><span class="factura-label">Teléfono de contacto</span><span class="factura-value">{{
+                        pedido.get('telefono_destinatario') or pedido.get('telefono_cliente') or 'No disponible'
+                        }}</span></div>
+                <div><span class="factura-label">Dirección</span><span class="factura-value">{{
+                        pedido.get('direccion_entrega') or 'No disponible' }}</span></div>
+                <div><span class="factura-label">Complemento / barrio</span><span class="factura-value">{{
+                        pedido.get('complemento_entrega') or '' }}{% if pedido.get('barrio_entrega') %}{% if
+                        pedido.get('complemento_entrega') %} · {% endif %}{{ pedido.get('barrio_entrega') }}{% endif
+                        %}</span></div>
+                <div><span class="factura-label">Ciudad y departamento</span><span class="factura-value">{{
+                        pedido.get('ciudad_entrega') or '' }}{% if pedido.get('departamento_entrega') %}{% if
+                        pedido.get('ciudad_entrega') %}, {% endif %}{{ pedido.get('departamento_entrega') }}{% endif
+                        %}</span></div>
+                <div><span class="factura-label">Indicaciones</span><span class="factura-value">{{
+                        pedido.get('indicaciones_entrega') or 'Sin indicaciones adicionales' }}</span></div>
+            </div>
+        </section>
+
+        <section class="factura-card" aria-labelledby="factura-items-titulo">
+            <h2 id="factura-items-titulo">Productos del pedido</h2>
+            {% if items %}
+            <div class="factura-table-wrap">
+                <table class="factura-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th class="numeric">Cantidad</th>
+                            <th class="numeric">Precio unitario</th>
+                            <th class="numeric">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        {% set cantidad = item.get('cantidad') or 0 %}
+                        {% set precio = item.get('precio_unitario') or item.get('precio') or 0 %}
+                        {% set total_item = item.get('subtotal_item') if item.get('subtotal_item') is not none else
+                        (item.get('subtotal') if item.get('subtotal') is not none else item.get('total')) %}
+                        {% set opciones = [item.get('acabado'), item.get('material'), item.get('color')] | select | list
+                        %}
+                        <tr>
+                            <td>
+                                {{ item.get('nombre_producto') or item.get('nombre') or item.get('producto_nombre') or
+                                'Producto' }}
+                                {% if opciones %}
+                                <span class="factura-item-sub">{{ opciones | join(' · ') }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="numeric">{{ cantidad }}</td>
+                            <td class="numeric">${{ '{:,.0f}'.format(precio|float) }} COP</td>
+                            <td class="numeric">
+                                {% if total_item is not none %}
+                                ${{ '{:,.0f}'.format(total_item|float) }} COP
+                                {% else %}
+                                ${{ '{:,.0f}'.format((cantidad|float) * (precio|float)) }} COP
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p>No hay productos disponibles para mostrar en este resumen.</p>
+            {% endif %}
+
+            <div class="factura-totales">
+                <div class="factura-total-line"><span>Subtotal</span><strong>${{
+                        '{:,.0f}'.format((pedido.get('subtotal') or 0)|float) }} COP</strong></div>
+                <div class="factura-total-line"><span>Descuento</span><strong>${{
+                        '{:,.0f}'.format((pedido.get('descuento') or 0)|float) }} COP</strong></div>
+                <div class="factura-total-line"><span>Envío</span><strong>${{
+                        '{:,.0f}'.format((pedido.get('costo_envio') or 0)|float) }} COP</strong></div>
+                <div class="factura-total-line factura-total-final"><span>Total registrado</span><strong>${{
+                        '{:,.0f}'.format((pedido.get('total') or 0)|float) }} COP</strong></div>
+            </div>
+
+            <div class="factura-nota">
+                <strong>Importante:</strong> este documento confirma el registro del pedido, no la recepción del pago.
+                El estado actual del pago es <strong>{{ (pago.get('estado') if pago and pago.get('estado') else
+                    'pendiente')|replace('_', ' ')|title }}</strong>. El costo de envío está pendiente de cotización y
+                confirmación; no debe realizarse el cobro definitivo hasta comunicarte el valor correspondiente.
+            </div>
+
+            {% if pedido.get('observaciones_cliente') %}
+            <p class="factura-obs"><span class="factura-label">Tus observaciones</span>{{
+                pedido.get('observaciones_cliente') }}</p>
+            {% endif %}
+        </section>
+
+        <div class="factura-actions">
+            <button class="factura-btn" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+            <a class="factura-btn secondary" href="{{ url_for('pedidos_cliente') }}">Mis pedidos</a>
+            <a class="factura-btn secondary" href="{{ url_for('index') }}">Volver al inicio</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

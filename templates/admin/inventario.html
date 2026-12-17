@@ -1,30 +1,1116 @@
 {% extends "base.html" %}
-{% block title %}Gestión de Inventario - Admin{% endblock %}
+
+{% block title %}Gestión de Catálogo y Inventario | Salomé Muebles{% endblock %}
+
+{% block extra_css %}
+<style>
+    @keyframes invFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .salome-inv-wrap {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+        color: #f6f2ea;
+        font-family: 'Montserrat', sans-serif;
+        animation: invFadeUp .45s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .salome-inv-panel {
+        background: #1a1713;
+        border: 1px solid rgba(215, 183, 126, 0.28);
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 0 22px 55px rgba(0, 0, 0, 0.35);
+    }
+
+    .salome-inv-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(215, 183, 126, 0.18);
+    }
+
+    .salome-inv-eyebrow {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #d7b77e;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 6px;
+    }
+
+    .salome-inv-title {
+        margin: 0;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(32px, 4vw, 46px);
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.05;
+    }
+
+    .salome-inv-sub {
+        margin: 8px 0 0;
+        color: #b7ad9d;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .salome-inv-actions-top {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .inv-svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+    }
+
+    .salome-btn-gold {
+        background: #d7b77e;
+        color: #17130e;
+        border: 1px solid #d7b77e;
+        border-radius: 8px;
+        padding: 11px 18px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .salome-btn-gold:hover {
+        background: #e7cb98;
+        transform: translateY(-2px);
+    }
+
+    .salome-btn-outline {
+        background: transparent;
+        color: #e9dec8;
+        border: 1px solid rgba(215, 183, 126, 0.42);
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .salome-btn-outline:hover {
+        background: rgba(215, 183, 126, 0.14);
+        color: #f7deb0;
+        transform: translateY(-1px);
+    }
+
+    .salome-flash-list {
+        margin: 18px 0 0;
+        display: grid;
+        gap: 10px;
+    }
+
+    .salome-flash-item {
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        background: rgba(215, 183, 126, 0.12);
+        border: 1px solid rgba(215, 183, 126, 0.35);
+        color: #f7e6c4;
+    }
+
+    .salome-flash-item.error {
+        background: rgba(185, 62, 52, 0.18);
+        border-color: rgba(235, 118, 106, 0.45);
+        color: #ffd0ca;
+    }
+
+    .salome-kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        margin: 22px 0;
+    }
+
+    .salome-kpi {
+        background: #221e19;
+        border: 1px solid rgba(215, 183, 126, 0.2);
+        border-radius: 10px;
+        padding: 16px 18px;
+        transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .salome-kpi:hover {
+        transform: translateY(-4px);
+        border-color: rgba(215, 183, 126, 0.5);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .salome-kpi-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .salome-kpi span {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: #c7b89d;
+    }
+
+    .salome-kpi-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: rgba(215, 183, 126, 0.14);
+        color: #f5d89e;
+    }
+
+    .salome-kpi strong {
+        display: block;
+        margin-top: 8px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 30px;
+        color: #f5d89e;
+    }
+
+    .salome-stock-pulse {
+        background: #221e19;
+        border: 1px solid rgba(215, 183, 126, 0.22);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin-bottom: 20px;
+    }
+
+    .salome-stock-pulse-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+        font-size: 12px;
+    }
+
+    .salome-stock-pulse-head strong {
+        color: #f6f2ea;
+    }
+
+    .salome-stock-pulse-head span {
+        color: #e5cfa4;
+        font-weight: 600;
+    }
+
+    .salome-stock-bar {
+        width: 100%;
+        height: 9px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .salome-stock-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #b89457, #ebd09c);
+        border-radius: 999px;
+        transition: width 0.6s ease;
+    }
+
+    .salome-tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 22px 0 18px;
+    }
+
+    .salome-tab-btn {
+        background: #231f1a;
+        color: #dfd6c7;
+        border: 1px solid rgba(215, 183, 126, 0.25);
+        border-radius: 8px;
+        padding: 11px 16px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .salome-tab-btn:hover {
+        border-color: rgba(215, 183, 126, 0.5);
+        color: #fff;
+    }
+
+    .salome-tab-btn.is-active {
+        background: #d7b77e;
+        color: #17130e;
+        border-color: #d7b77e;
+    }
+
+    .salome-section-box {
+        display: none;
+        background: #211d18;
+        border: 1px solid rgba(215, 183, 126, 0.22);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 24px;
+        animation: invFadeUp .3s ease both;
+    }
+
+    .salome-section-box.is-visible {
+        display: block;
+    }
+
+    .salome-section-box h3 {
+        margin: 0 0 16px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 28px;
+        color: #fff;
+    }
+
+    .salome-form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+    }
+
+    .salome-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .salome-field.full {
+        grid-column: 1 / -1;
+    }
+
+    .salome-field label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: #dec088;
+    }
+
+    .salome-field input,
+    .salome-field select,
+    .salome-field textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(215, 183, 126, 0.3);
+        background: #161310;
+        color: #f6f2ea;
+        font-family: inherit;
+        font-size: 13px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .salome-field input:focus,
+    .salome-field select:focus,
+    .salome-field textarea:focus {
+        outline: none;
+        border-color: #d7b77e;
+        box-shadow: 0 0 0 3px rgba(215, 183, 126, 0.14);
+    }
+
+    .salome-field textarea {
+        min-height: 76px;
+        resize: vertical;
+    }
+
+    .salome-check-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-top: 8px;
+    }
+
+    .salome-check-row input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #d7b77e;
+    }
+
+    .salome-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 12px;
+        background: #171411;
+        border: 1px solid rgba(215, 183, 126, 0.18);
+        border-radius: 10px;
+    }
+
+    .salome-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 13px;
+    }
+
+    .salome-table th {
+        padding: 13px 12px;
+        color: #d7b77e;
+        font-size: 11px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        border-bottom: 1px solid rgba(215, 183, 126, 0.25);
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    .salome-table td {
+        padding: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        color: #ece6da;
+        vertical-align: middle;
+        transition: background 0.18s ease;
+    }
+
+    .salome-table tbody tr:hover td {
+        background: rgba(215, 183, 126, 0.05);
+    }
+
+    .salome-thumb-mini {
+        width: 54px;
+        height: 54px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid rgba(215, 183, 126, 0.35);
+        background: #14120f;
+        display: block;
+    }
+
+    .salome-badge {
+        display: inline-block;
+        padding: 4px 9px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+    }
+
+    .salome-badge.pub {
+        background: rgba(82, 168, 114, 0.18);
+        color: #9be3b4;
+    }
+
+    .salome-badge.draft {
+        background: rgba(215, 183, 126, 0.16);
+        color: #ebd09c;
+    }
+
+    .salome-badge.low {
+        background: rgba(208, 92, 74, 0.2);
+        color: #ffaba0;
+    }
+
+    .salome-media-pills {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+    }
+
+    .salome-media-pill {
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        background: rgba(215, 183, 126, 0.14);
+        color: #e8cb92;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="card">
-    <h2>Control de Inventario y Stock</h2>
-    <p style="color: #aaa;">Monitoreo en tiempo real de unidades disponibles y precios.</p>
-    <table style="width: 100%; margin-top: 1.5rem; border-collapse: collapse; text-align: left;">
-        <thead>
-            <tr style="border-bottom: 1px solid #444; color: #2ecc71;">
-                <th style="padding: 0.75rem;">Mueble</th>
-                <th style="padding: 0.75rem;">Categoría</th>
-                <th style="padding: 0.75rem;">Stock Actual</th>
-                <th style="padding: 0.75rem;">Precio (COP)</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr style="border-bottom: 1px solid #222;">
-                <td style="padding: 0.75rem;">Sofá Modular Elegance</td>
-                <td style="padding: 0.75rem;">Salas</td>
-                <td style="padding: 0.75rem;">8 unidades</td>
-                <td style="padding: 0.75rem;">$2,400,000</td>
-            </tr>
-        </tbody>
-    </table>
-    <div style="margin-top: 2rem;">
-        <a href="{{ url_for('admin_dashboard') }}" style="color: #2ecc71; text-decoration: none;">← Volver al
-            Dashboard</a>
-    </div>
-</div>
+{% set categorias_map = {} %}
+{% for cat in categorias %}
+{% set _ = categorias_map.update({cat.id|string: cat.nombre}) %}
+{% endfor %}
+{% set total_prods = productos|length %}
+{% set pub_prods = productos | selectattr('publicado') | list | length %}
+{% set bajo_prods = bajo_inventario|length %}
+{% set pct_disponible = (((total_prods - bajo_prods) / total_prods) * 100)|round(0, 'floor')|int if total_prods > 0 else
+100 %}
+
+<main class="salome-inv-wrap">
+    <section class="salome-inv-panel">
+        <div class="salome-inv-top">
+            <div>
+                <span class="salome-inv-eyebrow">
+                    <svg class="inv-svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m7.5 4.27 9 5.15"></path>
+                        <path
+                            d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
+                        </path>
+                        <path d="M12 22V12"></path>
+                    </svg>
+                    Salomé Muebles · Área de Catálogo y Multimedia
+                </span>
+                <h1 class="salome-inv-title">Gestión de Productos, Fichas y Medios</h1>
+                <p class="salome-inv-sub">
+                    Crea nuevos muebles, edita fichas técnicas y carga fotografías, videos o animaciones para el
+                    showroom.
+                </p>
+            </div>
+
+            <div class="salome-inv-actions-top">
+                <a href="{{ url_for('catalogo') }}" class="salome-btn-outline">Ver catálogo público ↗</a>
+                {% if g.rol in ('propietario', 'administrador') %}
+                <a href="{{ url_for('admin_dashboard') }}" class="salome-btn-outline">← Dashboard</a>
+                {% else %}
+                <a href="{{ url_for('oficina_empleado') }}" class="salome-btn-outline">← Mi oficina</a>
+                {% endif %}
+            </div>
+        </div>
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+        <div class="salome-flash-list">
+            {% for categoria_msg, texto_msg in mensajes %}
+            <div class="salome-flash-item {% if categoria_msg == 'error' %}error{% endif %}">
+                {{ texto_msg }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <div class="salome-kpis">
+            <div class="salome-kpi">
+                <div class="salome-kpi-top">
+                    <span>Productos en sistema</span>
+                    <span class="salome-kpi-icon">
+                        <svg class="inv-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m7.5 4.27 9 5.15"></path>
+                            <path
+                                d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
+                            </path>
+                        </svg>
+                    </span>
+                </div>
+                <strong>{{ total_prods }}</strong>
+            </div>
+
+            <div class="salome-kpi">
+                <div class="salome-kpi-top">
+                    <span>Publicados en tienda</span>
+                    <span class="salome-kpi-icon">
+                        <svg class="inv-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </span>
+                </div>
+                <strong>{{ pub_prods }}</strong>
+            </div>
+
+            <div class="salome-kpi">
+                <div class="salome-kpi-top">
+                    <span>Stock bajo (≤ 5)</span>
+                    <span class="salome-kpi-icon">
+                        <svg class="inv-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </span>
+                </div>
+                <strong>{{ bajo_prods }}</strong>
+            </div>
+
+            <div class="salome-kpi">
+                <div class="salome-kpi-top">
+                    <span>Movimientos recientes</span>
+                    <span class="salome-kpi-icon">
+                        <svg class="inv-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                            <polyline points="16 7 22 7 22 13"></polyline>
+                        </svg>
+                    </span>
+                </div>
+                <strong>{{ movimientos|length }}</strong>
+            </div>
+        </div>
+
+        <div class="salome-stock-pulse">
+            <div class="salome-stock-pulse-head">
+                <strong>Cobertura de inventario sin alerta crítica</strong>
+                <span>{{ pct_disponible }}% saludable · {{ bajo_prods }} con stock ≤ 5</span>
+            </div>
+            <div class="salome-stock-bar" aria-hidden="true">
+                <div class="salome-stock-fill" style="width: {{ pct_disponible }}%;"></div>
+            </div>
+        </div>
+
+        <div class="salome-tabs" role="tablist">
+            <button type="button" class="salome-tab-btn is-active" data-tab="tab-crear">
+                <svg class="inv-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Nuevo producto y multimedia
+            </button>
+            <button type="button" class="salome-tab-btn" data-tab="tab-editar">
+                <svg class="inv-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+                Editar producto / ficha / medios
+            </button>
+            <button type="button" class="salome-tab-btn" data-tab="tab-stock">
+                <svg class="inv-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                Movimientos de stock
+            </button>
+        </div>
+
+        <!-- TAB 1: CREAR PRODUCTO -->
+        <div class="salome-section-box is-visible" id="tab-crear">
+            <h3>Crear nuevo producto con ficha técnica y multimedia</h3>
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="accion_inventario" value="registrar_producto">
+
+                <div class="salome-form-grid">
+                    <div class="salome-field">
+                        <label for="crear_nombre">Nombre del mueble *</label>
+                        <input id="crear_nombre" name="nombre" type="text" required
+                            placeholder="Ej. Comedor Imperial Roble">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_referencia">Referencia</label>
+                        <input id="crear_referencia" name="referencia" type="text" placeholder="Ej. SAL-COM-014">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_categoria">Categoría</label>
+                        <select id="crear_categoria" name="categoria_id">
+                            <option value="">Selecciona categoría</option>
+                            {% for cat in categorias %}
+                            <option value="{{ cat.id }}">{{ cat.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_precio">Precio (COP) *</label>
+                        <input id="crear_precio" name="precio" type="number" step="0.01" min="0" required
+                            placeholder="2850000">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_stock">Stock inicial *</label>
+                        <input id="crear_stock" name="stock" type="number" min="0" value="1" required>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_imagen_url">URL Foto principal</label>
+                        <input id="crear_imagen_url" name="imagen_url" type="url" placeholder="https://...">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_imagen_archivo">O subir foto principal</label>
+                        <input id="crear_imagen_archivo" name="imagen_archivo" type="file" accept="image/*">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_video_url">URL Video del mueble</label>
+                        <input id="crear_video_url" name="video_url" type="url" placeholder="https://...mp4">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_video_archivo">O subir video</label>
+                        <input id="crear_video_archivo" name="video_archivo" type="file" accept="video/*">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_animacion_url">URL Animación / recorrido (GIF/MP4/WebM)</label>
+                        <input id="crear_animacion_url" name="animacion_url" type="url" placeholder="https://...">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_animacion_archivo">O subir animación</label>
+                        <input id="crear_animacion_archivo" name="animacion_archivo" type="file"
+                            accept="image/gif,video/*">
+                    </div>
+
+                    <div class="salome-field full">
+                        <label for="crear_galeria_urls">URLs de galería adicional (una por línea o separadas por
+                            coma)</label>
+                        <textarea id="crear_galeria_urls" name="galeria_urls" placeholder="https://foto-2.jpg
+https://foto-3.jpg"></textarea>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_acabados">Acabados disponibles (separados por coma)</label>
+                        <input id="crear_acabados" name="acabados_texto" type="text"
+                            placeholder="Mate natural, Satinado champagne, Nogal">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_materiales">Materiales disponibles (separados por coma)</label>
+                        <input id="crear_materiales" name="materiales_texto" type="text"
+                            placeholder="Madera maciza, Roble, Lino">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_alto">Alto</label>
+                        <input id="crear_alto" name="alto" type="text" placeholder="Ej. 78 cm">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_ancho">Ancho</label>
+                        <input id="crear_ancho" name="ancho" type="text" placeholder="Ej. 220 cm">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_profundidad">Profundidad</label>
+                        <input id="crear_profundidad" name="profundidad" type="text" placeholder="Ej. 105 cm">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_peso">Peso</label>
+                        <input id="crear_peso" name="peso" type="text" placeholder="Ej. 64 kg">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_estructura">Estructura</label>
+                        <input id="crear_estructura" name="estructura" type="text"
+                            placeholder="Ej. Ensamble reforzado en madera seca">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_garantia">Garantía</label>
+                        <input id="crear_garantia" name="garantia" type="text"
+                            placeholder="Ej. 3 años por defectos estructurales">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="crear_cuidados">Cuidados</label>
+                        <input id="crear_cuidados" name="cuidados" type="text"
+                            placeholder="Ej. Limpiar con paño seco y suave">
+                    </div>
+
+                    <div class="salome-field full">
+                        <label for="crear_desc">Descripción corta / editorial</label>
+                        <textarea id="crear_desc" name="descripcion_corta"
+                            placeholder="Describe el diseño, confort y presencia del mueble..."></textarea>
+                    </div>
+
+                    <div class="salome-field full">
+                        <div class="salome-check-row">
+                            <input id="crear_publicado" name="publicado" type="checkbox" checked>
+                            <label for="crear_publicado"
+                                style="margin:0; text-transform:none; letter-spacing:0;">Publicar inmediatamente en el
+                                catálogo visible</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 18px;">
+                    <button type="submit" class="salome-btn-gold">Guardar nuevo producto</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- TAB 2: EDITAR PRODUCTO EXISTENTE -->
+        <div class="salome-section-box" id="tab-editar">
+            <h3>Editar producto, ficha técnica, fotos, videos y animaciones</h3>
+            <form method="POST" enctype="multipart/form-data" id="formEditarProducto">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="accion_inventario" value="editar_producto">
+
+                <div class="salome-form-grid">
+                    <div class="salome-field full">
+                        <label for="editar_selector_producto">Selecciona el producto a editar</label>
+                        <select id="editar_selector_producto" name="producto_id" required>
+                            <option value="">-- Elige un mueble de la lista --</option>
+                            {% for p in productos %}
+                            <option value="{{ p.id }}">#{{ p.id }} · {{ p.nombre }} ({{ p.referencia or 'Sin ref' }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_nombre">Nombre del mueble *</label>
+                        <input id="editar_nombre" name="nombre" type="text" required>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_referencia">Referencia</label>
+                        <input id="editar_referencia" name="referencia" type="text">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_categoria">Categoría</label>
+                        <select id="editar_categoria" name="categoria_id">
+                            <option value="">Selecciona categoría</option>
+                            {% for cat in categorias %}
+                            <option value="{{ cat.id }}">{{ cat.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_precio">Precio (COP) *</label>
+                        <input id="editar_precio" name="precio" type="number" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_stock">Stock *</label>
+                        <input id="editar_stock" name="stock" type="number" min="0" required>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_imagen_url">URL Foto principal</label>
+                        <input id="editar_imagen_url" name="imagen_url" type="url">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_imagen_archivo">O subir nueva foto principal</label>
+                        <input id="editar_imagen_archivo" name="imagen_archivo" type="file" accept="image/*">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_video_url">URL Video del mueble</label>
+                        <input id="editar_video_url" name="video_url" type="url">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_video_archivo">O subir video</label>
+                        <input id="editar_video_archivo" name="video_archivo" type="file" accept="video/*">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_animacion_url">URL Animación / recorrido</label>
+                        <input id="editar_animacion_url" name="animacion_url" type="url">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_animacion_archivo">O subir animación</label>
+                        <input id="editar_animacion_archivo" name="animacion_archivo" type="file"
+                            accept="image/gif,video/*">
+                    </div>
+
+                    <div class="salome-field full">
+                        <label for="editar_galeria_urls">URLs de galería (una por línea o separadas por coma)</label>
+                        <textarea id="editar_galeria_urls" name="galeria_urls"></textarea>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_acabados">Acabados (separados por coma)</label>
+                        <input id="editar_acabados" name="acabados_texto" type="text">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_materiales">Materiales (separados por coma)</label>
+                        <input id="editar_materiales" name="materiales_texto" type="text">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_alto">Alto</label>
+                        <input id="editar_alto" name="alto" type="text">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_ancho">Ancho</label>
+                        <input id="editar_ancho" name="ancho" type="text">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_profundidad">Profundidad</label>
+                        <input id="editar_profundidad" name="profundidad" type="text">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_peso">Peso</label>
+                        <input id="editar_peso" name="peso" type="text">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_estructura">Estructura</label>
+                        <input id="editar_estructura" name="estructura" type="text">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_garantia">Garantía</label>
+                        <input id="editar_garantia" name="garantia" type="text">
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="editar_cuidados">Cuidados</label>
+                        <input id="editar_cuidados" name="cuidados" type="text">
+                    </div>
+
+                    <div class="salome-field full">
+                        <label for="editar_desc">Descripción corta</label>
+                        <textarea id="editar_desc" name="descripcion_corta"></textarea>
+                    </div>
+
+                    <div class="salome-field full">
+                        <div class="salome-check-row">
+                            <input id="editar_publicado" name="publicado" type="checkbox">
+                            <label for="editar_publicado"
+                                style="margin:0; text-transform:none; letter-spacing:0;">Publicado en el
+                                catálogo</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 18px;">
+                    <button type="submit" class="salome-btn-gold">Guardar cambios del producto</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- TAB 3: MOVIMIENTOS DE STOCK -->
+        <div class="salome-section-box" id="tab-stock">
+            <h3>Registrar entrada, salida o ajuste de stock</h3>
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="accion_inventario" value="registrar_movimiento">
+
+                <div class="salome-form-grid">
+                    <div class="salome-field">
+                        <label for="mov_producto">Producto</label>
+                        <select id="mov_producto" name="producto_id" required>
+                            {% for p in productos %}
+                            <option value="{{ p.id }}">{{ p.nombre }} (Stock: {{ p.stock|default(0) }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="mov_tipo">Tipo de movimiento</label>
+                        <select id="mov_tipo" name="tipo_movimiento" required>
+                            <option value="entrada">Entrada (+)</option>
+                            <option value="salida">Salida (-)</option>
+                            <option value="ajuste">Ajuste directo</option>
+                        </select>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="mov_cantidad">Cantidad</label>
+                        <input id="mov_cantidad" name="cantidad" type="number" min="1" required>
+                    </div>
+
+                    <div class="salome-field">
+                        <label for="mov_motivo">Motivo / observación</label>
+                        <input id="mov_motivo" name="motivo" type="text" placeholder="Ej. Producción lote #4">
+                    </div>
+                </div>
+
+                <div style="margin-top: 16px;">
+                    <button type="submit" class="salome-btn-gold">Aplicar movimiento</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- TABLA GENERAL DE PRODUCTOS -->
+        <div class="salome-table-wrap">
+            <table class="salome-table">
+                <thead>
+                    <tr>
+                        <th>Foto</th>
+                        <th>Mueble</th>
+                        <th>Categoría</th>
+                        <th>Multimedia</th>
+                        <th>Stock</th>
+                        <th>Precio (COP)</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in productos %}
+                    {% set stock_actual = p.stock|default(0, true)|int %}
+                    {% set cat_nombre = categorias_map.get(p.categoria_id|string, 'Colección Salomé') %}
+                    <tr>
+                        <td>
+                            <img class="salome-thumb-mini" src="{{ p.imagen_url or '' }}" alt="{{ p.nombre }}"
+                                onerror="this.style.opacity='0.25'">
+                        </td>
+                        <td>
+                            <strong>{{ p.nombre }}</strong><br>
+                            <small style="color:#a99e8e;">Ref: {{ p.referencia or 'Sin referencia' }}</small>
+                        </td>
+                        <td>{{ cat_nombre }}</td>
+                        <td>
+                            <div class="salome-media-pills">
+                                {% if p.imagen_url %}<span class="salome-media-pill">Foto</span>{% endif %}
+                                {% if p.video_url %}<span class="salome-media-pill">Video</span>{% endif %}
+                                {% if p.animacion_url %}<span class="salome-media-pill">Animación</span>{% endif %}
+                                {% if not p.imagen_url and not p.video_url and not p.animacion_url %}
+                                <span style="color:#8d8375; font-size:11px;">Pendiente</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td>
+                            {% if stock_actual <= 5 %} <span class="salome-badge low">{{ stock_actual }} uds</span>
+                                {% else %}
+                                {{ stock_actual }} uds
+                                {% endif %}
+                        </td>
+                        <td>${{ "{:,.0f}".format((p.precio or 0)|float) }}</td>
+                        <td>
+                            {% if p.publicado %}
+                            <span class="salome-badge pub">Publicado</span>
+                            {% else %}
+                            <span class="salome-badge draft">Borrador</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button type="button" class="salome-btn-outline btn-cargar-edicion"
+                                data-prod-id="{{ p.id }}">
+                                Editar
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" style="text-align:center; padding:26px; color:#b7ad9d;">
+                            Aún no hay productos registrados en el catálogo.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const productosData = {{ productos | tojson
+    }};
+    const tabBtns = document.querySelectorAll(".salome-tab-btn");
+    const sections = document.querySelectorAll(".salome-section-box");
+
+    function activarTab(tabId) {
+        tabBtns.forEach(function (btn) {
+            btn.classList.toggle("is-active", btn.dataset.tab === tabId);
+        });
+        sections.forEach(function (sec) {
+            sec.classList.toggle("is-visible", sec.id === tabId);
+        });
+    }
+
+    tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            activarTab(btn.dataset.tab);
+        });
+    });
+
+    const selectorEditar = document.getElementById("editar_selector_producto");
+
+    function llenarFormularioEdicion(prodId) {
+        const prod = productosData.find(function (item) {
+            return String(item.id) === String(prodId);
+        });
+        if (!prod) return;
+
+        activarTab("tab-editar");
+        if (selectorEditar) selectorEditar.value = String(prod.id);
+
+        document.getElementById("editar_nombre").value = prod.nombre || "";
+        document.getElementById("editar_referencia").value = prod.referencia || "";
+        document.getElementById("editar_categoria").value = prod.categoria_id ? String(prod.categoria_id) : "";
+        document.getElementById("editar_precio").value = prod.precio || "0";
+        document.getElementById("editar_stock").value = prod.stock != null ? prod.stock : 0;
+        document.getElementById("editar_imagen_url").value = prod.imagen_url || "";
+        document.getElementById("editar_video_url").value = prod.video_url || "";
+        document.getElementById("editar_animacion_url").value = prod.animacion_url || "";
+        document.getElementById("editar_desc").value = prod.descripcion_corta || "";
+        document.getElementById("editar_publicado").checked = Boolean(prod.publicado);
+
+        const gal = Array.isArray(prod.galeria) ? prod.galeria : [];
+        const galUrls = gal.map(function (gItem) {
+            if (typeof gItem === "string") return gItem;
+            return (gItem && (gItem.url || gItem.imagen_url)) || "";
+        }).filter(Boolean);
+        document.getElementById("editar_galeria_urls").value = galUrls.join("\n");
+
+        const acab = Array.isArray(prod.acabados) ? prod.acabados : (prod.acabados ? [prod.acabados] : []);
+        document.getElementById("editar_acabados").value = acab.join(", ");
+
+        const mat = Array.isArray(prod.materiales) ? prod.materiales : (prod.materiales ? [prod.materiales] : []);
+        document.getElementById("editar_materiales").value = mat.join(", ");
+
+        const medidas = (prod.medidas && typeof prod.medidas === "object") ? prod.medidas : {};
+        document.getElementById("editar_alto").value = medidas.alto || medidas.altura || "";
+        document.getElementById("editar_ancho").value = medidas.ancho || "";
+        document.getElementById("editar_profundidad").value = medidas.profundidad || medidas.fondo || "";
+        document.getElementById("editar_peso").value = prod.peso || "";
+
+        const carac = (prod.caracteristicas && typeof prod.caracteristicas === "object" && !Array.isArray(prod.caracteristicas)) ? prod.caracteristicas : {};
+        document.getElementById("editar_estructura").value = carac.estructura || "";
+        document.getElementById("editar_garantia").value = carac.garantia || carac["garantía"] || "";
+        document.getElementById("editar_cuidados").value = carac.cuidados || carac.cuidado || "";
+
+        document.getElementById("tab-editar").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    if (selectorEditar) {
+        selectorEditar.addEventListener("change", function () {
+            if (this.value) llenarFormularioEdicion(this.value);
+        });
+    }
+
+    document.querySelectorAll(".btn-cargar-edicion").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            llenarFormularioEdicion(btn.dataset.prodId);
+        });
+    });
+    });
+</script>
 {% endblock %}

@@ -1,0 +1,505 @@
+{% extends "base.html" %}
+
+{% block title %}Mis Favoritos | Salomé Muebles{% endblock %}
+
+{% block description %}
+Consulta los muebles que has guardado en tu lista de favoritos de Salomé Muebles.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .favorites-page {
+        background: #faf9f6;
+        color: #29251f;
+        min-height: 70vh;
+        padding: 65px 24px 85px;
+    }
+
+    .favorites-container {
+        max-width: 1250px;
+        margin: 0 auto;
+    }
+
+    .favorites-header {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+    .favorites-eyebrow {
+        color: #b18b45;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    .favorites-header h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(40px, 6vw, 62px);
+        font-weight: 600;
+        margin: 14px 0;
+    }
+
+    .favorites-header p {
+        max-width: 650px;
+        margin: 0 auto;
+        color: #777168;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .favorites-count {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 9px 18px;
+        border: 1px solid #e1d8ca;
+        border-radius: 30px;
+        color: #655c50;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .favorites-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .favorite-card {
+        background: #fff;
+        border: 1px solid #eeeae4;
+        border-radius: 6px;
+        overflow: hidden;
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .favorite-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .07);
+    }
+
+    .favorite-image {
+        height: 270px;
+        position: relative;
+        overflow: hidden;
+        background: #eeeae4;
+    }
+
+    .favorite-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform .4s ease;
+    }
+
+    .favorite-card:hover .favorite-image img {
+        transform: scale(1.04);
+    }
+
+    .favorite-heart {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #b69a78;
+        border-radius: 50%;
+        background: #29251f;
+        color: #d7b66f;
+        font-size: 22px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
+    }
+
+    .favorite-content {
+        padding: 22px;
+    }
+
+    .favorite-category {
+        color: #b18b45;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+
+    .favorite-content h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 27px;
+        margin: 9px 0;
+    }
+
+    .favorite-description {
+        min-height: 44px;
+        color: #777168;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .favorite-price {
+        border-top: 1px solid #eeeae4;
+        padding-top: 17px;
+        margin-top: 18px;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .favorite-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .favorite-detail-link {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 10px 15px;
+        background: #29251f;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        font-size: 11px;
+        border-radius: 3px;
+        transition: background .2s ease;
+    }
+
+    .favorite-detail-link:hover {
+        background: #514637;
+    }
+
+    .favorite-remove-form {
+        flex: 1;
+        margin: 0;
+    }
+
+    .favorite-remove-button {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 12px;
+        border: 1px solid #d8c8b3;
+        border-radius: 3px;
+        background: transparent;
+        color: #78634b;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background .2s ease, color .2s ease;
+    }
+
+    .favorite-remove-button:hover {
+        background: #29251f;
+        color: white;
+    }
+
+    .favorite-remove-button:focus-visible,
+    .favorite-detail-link:focus-visible,
+    .favorites-back-link:focus-visible {
+        outline: 3px solid #b69a78;
+        outline-offset: 4px;
+    }
+
+    .favorites-empty {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 65px 25px;
+        background: #fff;
+        border: 1px solid #eeeae4;
+        text-align: center;
+    }
+
+    .favorites-empty-icon {
+        color: #b69a78;
+        font-size: 48px;
+        line-height: 1;
+    }
+
+    .favorites-empty h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 34px;
+        margin: 18px 0 10px;
+    }
+
+    .favorites-empty p {
+        color: #777168;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0 auto 25px;
+    }
+
+    .favorites-back-link {
+        display: inline-block;
+        padding: 13px 25px;
+        background: #29251f;
+        color: white;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        transition: background .2s ease;
+    }
+
+    .favorites-back-link:hover {
+        background: #514637;
+    }
+
+    .favorites-footer {
+        margin-top: 45px;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        text-align: center;
+    }
+
+    .favorites-footer a {
+        color: #947447;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .favorites-footer a:hover {
+        text-decoration: underline;
+    }
+
+    @media(max-width: 900px) {
+        .favorites-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 600px) {
+        .favorites-page {
+            padding: 45px 16px 65px;
+        }
+
+        .favorites-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .favorite-image {
+            height: 250px;
+        }
+
+        .favorites-empty {
+            padding: 45px 18px;
+        }
+
+        .favorite-actions {
+            flex-direction: column;
+        }
+
+        .favorite-detail-link,
+        .favorite-remove-form {
+            width: 100%;
+            flex: auto;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% macro foto_favorito(producto) -%}
+{%- if producto.imagen -%}
+{{ producto.imagen }}
+{%- else -%}
+{%- set clave = ((producto.nombre or '') ~ ' ' ~ (producto.categoria or '') ~ ' ' ~ (producto.categoria_slug or
+''))|lower -%}
+{%- if 'cocina' in clave or 'alacena' in clave or 'isla' in clave or 'gabinete' in clave -%}
+https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85
+{%- elif 'cama' in clave or 'cabecero' in clave or 'alcoba' in clave or 'habitacion' in clave or 'habitación' in clave
+or 'nocher' in clave -%}
+https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85
+{%- elif 'closet' in clave or 'clóset' in clave or 'armario' in clave or 'ropero' in clave or 'vestier' in clave -%}
+https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=85
+{%- elif 'silla' in clave or 'poltrona' in clave or 'butaca' in clave or 'taburete' in clave -%}
+https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85
+{%- elif 'comedor' in clave or 'mesa' in clave or 'aparador' in clave or 'buffet' in clave -%}
+https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=900&q=85
+{%- elif 'escritorio' in clave or 'oficina' in clave or 'estudio' in clave or 'biblioteca' in clave or 'estante' in
+clave -%}
+https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=900&q=85
+{%- else -%}
+https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85
+{%- endif -%}
+{%- endif -%}
+{%- endmacro %}
+
+<div class="favorites-page">
+
+    <main class="favorites-container">
+
+        <header class="favorites-header">
+
+            <span class="favorites-eyebrow">
+                Salomé Muebles · Tu selección personal
+            </span>
+
+            <h1>Mis favoritos</h1>
+
+            <p>
+                Aquí encuentras los muebles y diseños que has guardado.
+                Conserva tus piezas favoritas y vuelve a ellas cuando quieras.
+            </p>
+
+            <span class="favorites-count">
+                {{ productos|length }} producto(s) guardado(s)
+            </span>
+
+        </header>
+
+        {% if productos %}
+
+        <section class="favorites-grid" aria-label="Productos favoritos">
+
+            {% for producto in productos %}
+            {% set clave_fav = ((producto.nombre or '') ~ ' ' ~ (producto.categoria or '') ~ ' ' ~
+            (producto.categoria_slug or ''))|lower %}
+
+            <article class="favorite-card">
+
+                <div class="favorite-image">
+
+                    <img src="{{ foto_favorito(producto) }}" alt="{{ producto.nombre|default('Mueble Salomé') }}"
+                        data-clave="{{ clave_fav }}" loading="lazy">
+
+                    <span class="favorite-heart" aria-label="Producto guardado en favoritos">
+                        ♥
+                    </span>
+
+                </div>
+
+                <div class="favorite-content">
+
+                    <span class="favorite-category">
+                        {{ producto.categoria|default('Colección Salomé') }}
+                    </span>
+
+                    <h2>{{ producto.nombre }}</h2>
+
+                    <p class="favorite-description">
+                        {{ producto.descripcion|default('Descubre los detalles de este diseño.') }}
+                    </p>
+
+                    <div class="favorite-price">
+
+                        {% if producto.precio is defined and producto.precio is not none %}
+                        ${{ "{:,.0f}".format(producto.precio|float) }} COP
+                        {% else %}
+                        Consultar precio
+                        {% endif %}
+
+                    </div>
+
+                    <div class="favorite-actions">
+
+                        <a class="favorite-detail-link" href="{{ url_for('producto', id=producto.id) }}">
+                            Ver producto →
+                        </a>
+
+                        <form class="favorite-remove-form"
+                            action="{{ url_for('eliminar_favorito', producto_id=producto.id) }}" method="POST">
+
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                            <input type="hidden" name="origen" value="favoritos">
+
+                            <button type="submit" class="favorite-remove-button">
+                                Quitar de favoritos
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </section>
+
+        {% else %}
+
+        <section class="favorites-empty">
+
+            <div class="favorites-empty-icon" aria-hidden="true">
+                ♡
+            </div>
+
+            <h2>Aún no tienes favoritos</h2>
+
+            <p>
+                Explora nuestra colección y guarda los muebles que más te gusten.
+                Podrás encontrarlos aquí cuando vuelvas.
+            </p>
+
+            <a class="favorites-back-link" href="{{ url_for('catalogo') }}">
+                Explorar colección
+            </a>
+
+        </section>
+
+        {% endif %}
+
+        <div class="favorites-footer">
+
+            <a href="{{ url_for('catalogo') }}">
+                ← Volver a la colección
+            </a>
+
+            <a href="{{ url_for('perfil_cliente') }}">
+                Ir a Mi mundo Salomé →
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        function respaldoFav(clave) {
+            const c = (clave || "").toLowerCase();
+            if (c.includes("cocina") || c.includes("alacena") || c.includes("isla") || c.includes("gabinete")) {
+                return "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85";
+            }
+            if (c.includes("cama") || c.includes("cabecero") || c.includes("alcoba") || c.includes("habitacion") || c.includes("habitación") || c.includes("nocher")) {
+                return "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85";
+            }
+            if (c.includes("closet") || c.includes("clóset") || c.includes("armario") || c.includes("ropero") || c.includes("vestier")) {
+                return "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=85";
+            }
+            if (c.includes("silla") || c.includes("poltrona") || c.includes("butaca") || c.includes("taburete")) {
+                return "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85";
+            }
+            if (c.includes("comedor") || c.includes("mesa") || c.includes("aparador") || c.includes("buffet")) {
+                return "https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=900&q=85";
+            }
+            if (c.includes("escritorio") || c.includes("oficina") || c.includes("estudio") || c.includes("biblioteca") || c.includes("estante")) {
+                return "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=900&q=85";
+            }
+            return "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85";
+        }
+
+        document.querySelectorAll(".favorite-image img").forEach(function (img) {
+            img.addEventListener("error", function () {
+                if (this.dataset.fallbackDone === "1") return;
+                this.dataset.fallbackDone = "1";
+                this.src = respaldoFav(this.dataset.clave);
+            });
+        });
+    });
+</script>
+{% endblock %}

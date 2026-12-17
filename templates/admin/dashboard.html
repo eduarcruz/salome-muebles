@@ -5,8 +5,20 @@
 {% block extra_css %}
 <style>
     /* =====================================================
-   SALOMÉ MUEBLES - CENTRO EJECUTIVO
+   SALOMÉ MUEBLES - CENTRO EJECUTIVO V2
 ===================================================== */
+
+    @keyframes execFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 
     .admin-shell {
         --admin-bg: #10100f;
@@ -23,18 +35,30 @@
         background: var(--admin-bg);
         color: var(--admin-text);
         margin: 0;
-        font-family: Arial, sans-serif;
+        font-family: 'Montserrat', Arial, sans-serif;
+        animation: execFadeUp .45s cubic-bezier(.22, 1, .36, 1) both;
     }
 
     .admin-shell * {
         box-sizing: border-box;
     }
 
+    .exec-svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+    }
+
     /* SIDEBAR */
 
     .admin-sidebar {
-        width: 255px;
-        min-width: 255px;
+        width: 258px;
+        min-width: 258px;
         background: #171715;
         border-right: 1px solid var(--admin-border);
         padding: 28px 17px;
@@ -43,17 +67,18 @@
     }
 
     .admin-brand {
-        padding: 5px 13px 30px;
+        padding: 5px 13px 28px;
         border-bottom: 1px solid var(--admin-border);
-        margin-bottom: 25px;
+        margin-bottom: 22px;
     }
 
     .admin-brand h2 {
-        font-size: 23px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 25px;
         letter-spacing: 5px;
         margin: 0;
         color: var(--admin-gold-light);
-        font-weight: 500;
+        font-weight: 600;
     }
 
     .admin-brand span {
@@ -70,7 +95,7 @@
         color: #77746d;
         padding: 0 13px;
         margin: 18px 0 10px;
-        font-weight: bold;
+        font-weight: 700;
     }
 
     .admin-nav {
@@ -83,30 +108,26 @@
     .admin-nav .nav-disabled {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 11px;
         text-decoration: none;
-        padding: 12px 13px;
-        border-radius: 7px;
+        padding: 11px 13px;
+        border-radius: 8px;
         color: #b9b5aa;
-        font-size: 13px;
-        transition: .2s;
+        font-size: 12px;
+        transition: transform .2s ease, color .2s ease, background .2s ease;
     }
 
     .admin-nav a:hover {
         color: var(--admin-gold-light);
-        background: rgba(199, 168, 121, .09);
+        background: rgba(199, 168, 121, .1);
+        transform: translateX(3px);
     }
 
     .admin-nav a.active {
-        background: rgba(199, 168, 121, .13);
+        background: rgba(199, 168, 121, .14);
         color: var(--admin-gold-light);
         border-left: 3px solid var(--admin-gold);
-    }
-
-    .admin-nav .nav-icon {
-        width: 21px;
-        text-align: center;
-        font-size: 16px;
+        font-weight: 600;
     }
 
     .nav-disabled {
@@ -132,10 +153,12 @@
         height: 38px;
         background: #3b3328;
         color: var(--admin-gold-light);
+        border: 1px solid rgba(199, 168, 121, .35);
         display: grid;
         place-items: center;
         border-radius: 50%;
-        font-weight: bold;
+        font-weight: 700;
+        flex-shrink: 0;
     }
 
     .admin-user-mini strong {
@@ -177,13 +200,14 @@
 
     .admin-breadcrumb strong {
         color: var(--admin-gold-light);
-        font-weight: 500;
+        font-weight: 600;
     }
 
     .admin-top-actions {
         display: flex;
         align-items: center;
-        gap: 17px;
+        gap: 12px;
+        flex-wrap: wrap;
     }
 
     .admin-system-status {
@@ -192,6 +216,10 @@
         gap: 7px;
         color: #bcb8ae;
         font-size: 11px;
+        background: rgba(104, 185, 135, .08);
+        border: 1px solid rgba(104, 185, 135, .25);
+        padding: 7px 11px;
+        border-radius: 999px;
     }
 
     .status-dot {
@@ -199,21 +227,39 @@
         height: 7px;
         background: #68b987;
         border-radius: 50%;
-        box-shadow: 0 0 8px rgba(104, 185, 135, .5);
+        box-shadow: 0 0 8px rgba(104, 185, 135, .7);
+    }
+
+    .admin-link-btn {
+        color: var(--admin-gold-light);
+        border: 1px solid rgba(199, 168, 121, .35);
+        padding: 9px 13px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 600;
+        transition: transform .2s ease, background .2s ease;
+    }
+
+    .admin-link-btn:hover {
+        background: rgba(199, 168, 121, .14);
+        transform: translateY(-2px);
     }
 
     .admin-logout {
         color: #e6b3aa;
         border: 1px solid rgba(220, 100, 90, .3);
         padding: 9px 14px;
-        border-radius: 6px;
+        border-radius: 7px;
         text-decoration: none;
         font-size: 11px;
-        transition: .2s;
+        font-weight: 600;
+        transition: transform .2s ease, background .2s ease;
     }
 
     .admin-logout:hover {
-        background: rgba(220, 100, 90, .1);
+        background: rgba(220, 100, 90, .12);
+        transform: translateY(-2px);
     }
 
     /* WELCOME */
@@ -230,13 +276,14 @@
         font-size: 10px;
         letter-spacing: 3px;
         color: var(--admin-gold);
-        font-weight: bold;
+        font-weight: 700;
     }
 
     .admin-welcome h1 {
-        font-size: clamp(25px, 3vw, 35px);
-        font-weight: 500;
-        margin: 12px 0 9px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(28px, 3.4vw, 40px);
+        font-weight: 600;
+        margin: 10px 0 9px;
         color: #f1ede5;
     }
 
@@ -251,12 +298,16 @@
         color: #aaa398;
         font-size: 12px;
         text-align: right;
+        background: var(--admin-panel);
+        border: 1px solid var(--admin-border);
+        padding: 12px 16px;
+        border-radius: 9px;
     }
 
     /* SECTION */
 
     .admin-section {
-        margin-top: 36px;
+        margin-top: 34px;
     }
 
     .admin-section-heading {
@@ -270,7 +321,7 @@
     .admin-section-heading h2 {
         color: #eee9df;
         font-size: 16px;
-        font-weight: 500;
+        font-weight: 600;
         margin: 0;
     }
 
@@ -291,9 +342,16 @@
     .admin-kpi {
         background: var(--admin-panel);
         border: 1px solid var(--admin-border);
-        border-radius: 9px;
+        border-radius: 10px;
         padding: 20px;
-        min-height: 140px;
+        min-height: 144px;
+        transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .admin-kpi:hover {
+        transform: translateY(-4px);
+        border-color: rgba(199, 168, 121, .45);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
     }
 
     .kpi-top {
@@ -306,15 +364,16 @@
     .kpi-title {
         color: #aaa69b;
         font-size: 11px;
+        font-weight: 600;
     }
 
     .kpi-icon {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
         display: grid;
         place-items: center;
-        border-radius: 7px;
-        background: rgba(199, 168, 121, .12);
+        border-radius: 8px;
+        background: rgba(199, 168, 121, .14);
         color: var(--admin-gold-light);
     }
 
@@ -323,7 +382,7 @@
         color: #f1ede5;
         font-size: 22px;
         margin-top: 16px;
-        font-weight: 500;
+        font-weight: 600;
     }
 
     .kpi-note {
@@ -333,11 +392,133 @@
         margin-top: 7px;
     }
 
+    /* FINANZAS Y PULSO OPERATIVO AL DÍA (INSPIRADO EN VIDEO) */
+
+    .finance-pulse-grid {
+        display: grid;
+        grid-template-columns: 1.25fr .75fr;
+        gap: 16px;
+    }
+
+    .finance-card {
+        background: var(--admin-panel);
+        border: 1px solid var(--admin-border);
+        border-radius: 10px;
+        padding: 22px;
+        transition: border-color .25s ease;
+    }
+
+    .finance-card:hover {
+        border-color: rgba(199, 168, 121, .35);
+    }
+
+    .finance-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .finance-card-top h3 {
+        margin: 0;
+        font-size: 15px;
+        color: #f1ede5;
+    }
+
+    .finance-badge {
+        font-size: 10px;
+        font-weight: 700;
+        color: #79c49a;
+        background: rgba(121, 196, 154, .12);
+        border: 1px solid rgba(121, 196, 154, .28);
+        padding: 4px 10px;
+        border-radius: 999px;
+    }
+
+    .finance-big-amount {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 36px;
+        font-weight: 600;
+        color: var(--admin-gold-light);
+        margin: 6px 0 12px;
+    }
+
+    .finance-bar-track {
+        width: 100%;
+        height: 10px;
+        background: rgba(255, 255, 255, .07);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-bottom: 12px;
+    }
+
+    .finance-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #b6925a, #e5cfa4);
+        border-radius: 999px;
+        transition: width .7s ease;
+    }
+
+    .finance-mini-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .finance-mini-box {
+        background: var(--admin-card);
+        border: 1px solid var(--admin-border);
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+    .finance-mini-box span {
+        display: block;
+        font-size: 10px;
+        color: var(--admin-muted);
+    }
+
+    .finance-mini-box strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 14px;
+        color: #f3f0e9;
+    }
+
+    .finance-quick-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .finance-action-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: var(--admin-card);
+        border: 1px solid var(--admin-border);
+        color: #f3f0e9;
+        text-decoration: none;
+        font-size: 12px;
+        transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .finance-action-row:hover {
+        transform: translateX(3px);
+        border-color: rgba(199, 168, 121, .45);
+        color: var(--admin-gold-light);
+    }
+
     /* EXECUTIVE BANNER */
 
     .admin-executive-banner {
         background: linear-gradient(115deg, #29251f, #1d1b18 65%, #272219);
-        border: 1px solid rgba(199, 168, 121, .22);
+        border: 1px solid rgba(199, 168, 121, .26);
         border-radius: 10px;
         padding: 25px 27px;
         display: flex;
@@ -349,7 +530,7 @@
     .admin-executive-banner h3 {
         color: #e8d5b5;
         font-size: 17px;
-        font-weight: 500;
+        font-weight: 600;
         margin: 0 0 8px;
     }
 
@@ -363,7 +544,7 @@
     .admin-banner-mark {
         font-size: 37px;
         color: var(--admin-gold);
-        opacity: .8;
+        opacity: .85;
     }
 
     /* DEPARTMENTS */
@@ -379,17 +560,18 @@
         text-decoration: none;
         background: var(--admin-panel);
         border: 1px solid var(--admin-border);
-        border-radius: 9px;
+        border-radius: 10px;
         padding: 21px;
-        transition: .25s;
+        transition: transform .24s ease, border-color .24s ease, background .24s ease, box-shadow .24s ease;
         min-height: 185px;
         position: relative;
     }
 
     .admin-department:hover {
-        transform: translateY(-3px);
-        border-color: rgba(199, 168, 121, .5);
+        transform: translateY(-4px);
+        border-color: rgba(199, 168, 121, .52);
         background: #201f1b;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
     }
 
     .department-icon {
@@ -398,15 +580,20 @@
         display: grid;
         place-items: center;
         border-radius: 8px;
-        background: rgba(199, 168, 121, .12);
-        font-size: 19px;
+        background: rgba(199, 168, 121, .13);
+        color: var(--admin-gold-light);
         margin-bottom: 18px;
+        transition: transform .24s ease;
+    }
+
+    .admin-department:hover .department-icon {
+        transform: scale(1.08);
     }
 
     .admin-department h3 {
         color: #eee9df;
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 600;
         margin: 0 0 8px;
     }
 
@@ -422,7 +609,8 @@
         right: 19px;
         bottom: 17px;
         color: var(--admin-gold);
-        font-size: 17px;
+        font-size: 12px;
+        font-weight: 600;
     }
 
     /* BOTTOM PANELS */
@@ -436,13 +624,13 @@
     .admin-panel {
         background: var(--admin-panel);
         border: 1px solid var(--admin-border);
-        border-radius: 9px;
+        border-radius: 10px;
         padding: 22px;
     }
 
     .admin-panel h3 {
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 600;
         margin: 0 0 8px;
         color: #eee9df;
     }
@@ -463,7 +651,7 @@
     .admin-audit-table th {
         color: #a99b82;
         font-size: 10px;
-        font-weight: 500;
+        font-weight: 600;
         padding: 12px 9px;
         border-bottom: 1px solid var(--admin-border);
     }
@@ -471,12 +659,13 @@
     .admin-audit-table td {
         color: #c9c4b9;
         font-size: 11px;
-        padding: 15px 9px;
+        padding: 14px 9px;
         border-bottom: 1px solid rgba(255, 255, 255, .045);
     }
 
     .session-active {
         color: #79c49a !important;
+        font-weight: 600;
     }
 
     .admin-alert-item {
@@ -492,20 +681,21 @@
     }
 
     .alert-icon {
-        width: 30px;
-        height: 30px;
-        border-radius: 7px;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
         display: grid;
         place-items: center;
-        background: rgba(199, 168, 121, .1);
+        background: rgba(199, 168, 121, .12);
         color: var(--admin-gold-light);
+        flex-shrink: 0;
     }
 
     .admin-alert-item strong {
         display: block;
         color: #d9d4ca;
         font-size: 11px;
-        font-weight: 500;
+        font-weight: 600;
     }
 
     .admin-alert-item small {
@@ -536,8 +726,9 @@
             grid-template-columns: repeat(2, 1fr);
         }
 
-        .admin-departments {
-            grid-template-columns: repeat(2, 1fr);
+        .admin-departments,
+        .finance-pulse-grid {
+            grid-template-columns: 1fr;
         }
     }
 
@@ -589,7 +780,8 @@
 
         .admin-kpi-grid,
         .admin-departments,
-        .admin-bottom-grid {
+        .admin-bottom-grid,
+        .finance-mini-stats {
             grid-template-columns: 1fr;
         }
 
@@ -614,6 +806,20 @@
 
 {% block content %}
 
+{% set ventas_val = (metricas.ventas_cop|float) if metricas is defined and metricas.ventas_cop is defined else 0.0 %}
+{% set pedidos_val = (metricas.pedidos_total|int) if metricas is defined and metricas.pedidos_total is defined else 0 %}
+{% set prod_val = (metricas.productos_activos|int) if metricas is defined and metricas.productos_activos is defined else
+0 %}
+{% set bajo_val = (metricas.bajo_stock|int) if metricas is defined and metricas.bajo_stock is defined else 0 %}
+{% set emp_val = (metricas.empleados_activos|int) if metricas is defined and metricas.empleados_activos is defined else
+0 %}
+{% set ofi_val = (metricas.oficinas_activas|int) if metricas is defined and metricas.oficinas_activas is defined else 0
+%}
+{% set areas_val = (metricas.areas_activas|int) if metricas is defined and metricas.areas_activas is defined else 0 %}
+{% set proc_val = (metricas.procesos_activos|int) if metricas is defined and metricas.procesos_activos is defined else 0
+%}
+{% set salud_stock_pct = (((prod_val - bajo_val) / prod_val) * 100)|round(0, 'floor')|int if prod_val > 0 else 100 %}
+
 <div class="admin-shell">
 
     <!-- NAVEGACIÓN LATERAL -->
@@ -629,22 +835,78 @@
         <nav class="admin-nav">
 
             <a href="{{ url_for('admin_dashboard') }}" class="active">
-                <span class="nav-icon">▦</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
                 Resumen ejecutivo
             </a>
 
+            <a href="{{ url_for('admin_centro_personal') }}">
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Centro de personal
+            </a>
+
+            <a href="{{ url_for('admin_usuarios') }}">
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                Usuarios y empleados
+            </a>
+
+            <a href="{{ url_for('admin_estructura_organizacional') }}">
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path>
+                </svg>
+                Estructura (24 oficinas)
+            </a>
+
+            <a href="{{ url_for('oficina_empleado') }}">
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                Mi oficina virtual
+            </a>
+
+            <a href="#finanzas-dia">
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                </svg>
+                Finanzas al día
+            </a>
+
             <a href="#departamentos">
-                <span class="nav-icon">▤</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 10l9-6 9 6"></path>
+                    <path d="M5 10v10h14V10"></path>
+                </svg>
                 Departamentos
             </a>
 
             <a href="#auditoria">
-                <span class="nav-icon">◉</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                </svg>
                 Seguridad y auditoría
             </a>
 
             <a href="#alertas">
-                <span class="nav-icon">♢</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
                 Centro de alertas
             </a>
 
@@ -655,48 +917,76 @@
         <nav class="admin-nav">
 
             <a href="{{ url_for('admin_inventario') }}">
-                <span class="nav-icon">▣</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m7.5 4.27 9 5.15"></path>
+                    <path
+                        d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
+                    </path>
+                    <path d="m3.3 7 8.7 5 8.7-5"></path>
+                    <path d="M12 22V12"></path>
+                </svg>
                 Inventario
             </a>
 
             <a href="{{ url_for('admin_contabilidad') }}">
-                <span class="nav-icon">▤</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
                 Contabilidad
             </a>
 
             <a href="{{ url_for('admin_nomina') }}">
-                <span class="nav-icon">♙</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="M7 15h0M2 9.5h20"></path>
+                </svg>
                 Nómina
             </a>
 
             <a href="{{ url_for('admin_promociones') }}">
-                <span class="nav-icon">◇</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m3 11 18-5v12L3 14v-3z"></path>
+                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                </svg>
                 Marketing
             </a>
 
         </nav>
 
-        <div class="admin-nav-label">PRÓXIMAMENTE</div>
+        <div class="admin-nav-label">OPERACIÓN Y EXPANSIÓN</div>
 
         <nav class="admin-nav">
+            <a href="{{ url_for('catalogo') }}">
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                Ver tienda pública
+            </a>
+
             <span class="nav-disabled">
-                <span class="nav-icon">▧</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                </svg>
                 Compras y proveedores
             </span>
 
             <span class="nav-disabled">
-                <span class="nav-icon">▥</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <path d="M7 8h10M7 12h10M7 16h6"></path>
+                </svg>
                 Ventas y facturación
             </span>
 
             <span class="nav-disabled">
-                <span class="nav-icon">◎</span>
+                <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
                 Clientes y fidelización
-            </span>
-
-            <span class="nav-disabled">
-                <span class="nav-icon">⌂</span>
-                Sedes y ciudades
             </span>
 
         </nav>
@@ -704,10 +994,12 @@
         <div class="admin-sidebar-bottom">
 
             <div class="admin-user-mini">
-                <div class="admin-avatar">A</div>
+                <div class="admin-avatar">
+                    {{ (g.usuario.nombre_completo[0] if g.usuario and g.usuario.nombre_completo else 'A')|upper }}
+                </div>
 
                 <div>
-                    <strong>Propietario</strong>
+                    <strong>{{ (g.rol or 'Propietario')|capitalize }}</strong>
                     <small>{{ session.get('user_email', 'Usuario administrador') }}</small>
                 </div>
             </div>
@@ -722,7 +1014,7 @@
         <header class="admin-topbar">
 
             <div class="admin-breadcrumb">
-                SALOMÉ MUEBLES &nbsp; / &nbsp;
+                SALOMÉ MUEBLES  / 
                 <strong>Centro ejecutivo</strong>
             </div>
 
@@ -730,8 +1022,16 @@
 
                 <div class="admin-system-status">
                     <span class="status-dot"></span>
-                    Sistema conectado
+                    Conectado a Supabase
                 </div>
+
+                <a href="{{ url_for('catalogo') }}" class="admin-link-btn">
+                    Tienda pública ↗
+                </a>
+
+                <a href="{{ url_for('oficina_empleado') }}" class="admin-link-btn">
+                    Oficina virtual ↗
+                </a>
 
                 <a href="{{ url_for('logout') }}" class="admin-logout">
                     Cerrar sesión ↗
@@ -746,15 +1046,14 @@
 
             <div>
                 <span class="admin-eyebrow">
-                    ADMINISTRACIÓN GENERAL
+                    ADMINISTRACIÓN GENERAL · {{ (g.rol or 'ADMIN')|upper }}
                 </span>
 
                 <h1>Centro de control ejecutivo</h1>
 
                 <p>
-                    Bienvenido al sistema corporativo de Salomé Muebles.
-                    Supervisa las operaciones, administra los departamentos
-                    y controla el funcionamiento de la organización.
+                    Bienvenido {{ g.usuario.nombre_completo if g.usuario and g.usuario.nombre_completo else '' }}.
+                    Supervisa finanzas al día, oficinas, inventario y el funcionamiento de Salomé Muebles.
                 </p>
             </div>
 
@@ -772,9 +1071,11 @@
                 <h3>Una visión integral de toda la organización.</h3>
 
                 <p>
-                    Este espacio centraliza la administración de Salomé Muebles.
-                    Cada departamento tendrá sus propios procesos, indicadores,
-                    registros, controles y reportes.
+                    Oficinas activas: <strong>{{ ofi_val }}</strong> ·
+                    Áreas activas: <strong>{{ areas_val }}</strong> ·
+                    Procesos activos: <strong>{{ proc_val }}</strong> ·
+                    Permisos activos en sesión: <strong>{{ permisos_usuario|length if permisos_usuario is defined else 0
+                        }}</strong>.
                 </p>
             </div>
 
@@ -782,13 +1083,13 @@
 
         </section>
 
-        <!-- INDICADORES -->
+        <!-- INDICADORES REALES -->
         <section class="admin-section">
 
             <div class="admin-section-heading">
                 <div>
                     <h2>Indicadores generales</h2>
-                    <p>Estado de los componentes principales del sistema.</p>
+                    <p>Cifras consultadas directamente desde Supabase.</p>
                 </div>
             </div>
 
@@ -797,42 +1098,161 @@
                 <article class="admin-kpi">
                     <div class="kpi-top">
                         <span class="kpi-title">Ventas corporativas</span>
-                        <span class="kpi-icon">↗</span>
+                        <span class="kpi-icon">
+                            <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                                <polyline points="16 7 22 7 22 13"></polyline>
+                            </svg>
+                        </span>
                     </div>
 
-                    <strong class="kpi-value">Pendiente</strong>
-                    <span class="kpi-note">A la espera de conexión con ventas.</span>
+                    <strong class="kpi-value">
+                        ${{ "{:,.2f}".format(ventas_val) }} COP
+                    </strong>
+                    <span class="kpi-note">
+                        {{ pedidos_val }} pedidos registrados
+                    </span>
                 </article>
 
                 <article class="admin-kpi">
                     <div class="kpi-top">
                         <span class="kpi-title">Inventario total</span>
-                        <span class="kpi-icon">▣</span>
+                        <span class="kpi-icon">
+                            <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m7.5 4.27 9 5.15"></path>
+                                <path
+                                    d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
+                                </path>
+                                <path d="M12 22V12"></path>
+                            </svg>
+                        </span>
                     </div>
 
-                    <strong class="kpi-value">Pendiente</strong>
-                    <span class="kpi-note">A la espera de conexión con inventario.</span>
+                    <strong class="kpi-value">
+                        {{ prod_val }} productos
+                    </strong>
+                    <span class="kpi-note">
+                        {{ bajo_val }} con bajo inventario (stock ≤ 5)
+                    </span>
                 </article>
 
                 <article class="admin-kpi">
                     <div class="kpi-top">
                         <span class="kpi-title">Personal activo</span>
-                        <span class="kpi-icon">♙</span>
+                        <span class="kpi-icon">
+                            <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                            </svg>
+                        </span>
                     </div>
 
-                    <strong class="kpi-value">Pendiente</strong>
-                    <span class="kpi-note">A la espera de conexión con empleados.</span>
+                    <strong class="kpi-value">
+                        {{ emp_val }} usuarios
+                    </strong>
+                    <span class="kpi-note">
+                        {{ ofi_val }} oficinas · {{ areas_val }} áreas
+                    </span>
                 </article>
 
                 <article class="admin-kpi">
                     <div class="kpi-top">
-                        <span class="kpi-title">Resultado financiero</span>
-                        <span class="kpi-icon">◈</span>
+                        <span class="kpi-title">Procesos y operación</span>
+                        <span class="kpi-icon">
+                            <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path
+                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                                </path>
+                            </svg>
+                        </span>
                     </div>
 
-                    <strong class="kpi-value">Pendiente</strong>
-                    <span class="kpi-note">A la espera de conexión contable.</span>
+                    <strong class="kpi-value">
+                        {{ proc_val }} procesos
+                    </strong>
+                    <span class="kpi-note">
+                        {{ asignaciones_oficina|length if asignaciones_oficina is defined else 0 }} asignaciones de
+                        oficina en sesión
+                    </span>
                 </article>
+
+            </div>
+
+        </section>
+
+        <!-- FINANZAS Y PULSO OPERATIVO AL DÍA -->
+        <section class="admin-section" id="finanzas-dia">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Finanzas y estado de la empresa al día</h2>
+                    <p>Resumen financiero y operativo actualizado desde tu base de datos.</p>
+                </div>
+            </div>
+
+            <div class="finance-pulse-grid">
+
+                <div class="finance-card">
+                    <div class="finance-card-top">
+                        <h3>Ingresos acumulados registrados</h3>
+                        <span class="finance-badge">● Al día</span>
+                    </div>
+
+                    <div class="finance-big-amount">
+                        ${{ "{:,.2f}".format(ventas_val) }} COP
+                    </div>
+
+                    <div class="finance-bar-track" aria-hidden="true">
+                        <div class="finance-bar-fill" style="width: {{ salud_stock_pct }}%;"></div>
+                    </div>
+
+                    <small style="color:#a6a297;font-size:11px;">
+                        Disponibilidad sana de catálogo: <strong>{{ salud_stock_pct }}%</strong> de productos activos
+                        por encima del umbral de stock bajo.
+                    </small>
+
+                    <div class="finance-mini-stats">
+                        <div class="finance-mini-box">
+                            <span>Pedidos totales</span>
+                            <strong>{{ pedidos_val }}</strong>
+                        </div>
+                        <div class="finance-mini-box">
+                            <span>Oficinas activas</span>
+                            <strong>{{ ofi_val }}</strong>
+                        </div>
+                        <div class="finance-mini-box">
+                            <span>Equipo activo</span>
+                            <strong>{{ emp_val }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="finance-card">
+                    <div class="finance-card-top">
+                        <h3>Accesos financieros y de oficina</h3>
+                        <span class="finance-badge"
+                            style="color:#e0c9a5;background:rgba(199,168,121,.12);border-color:rgba(199,168,121,.3);">Gestión</span>
+                    </div>
+                    <p style="margin:0 0 12px;color:#99958b;font-size:12px;line-height:1.6;">
+                        Entra directo a revisar movimientos, pagos, liquidaciones de nómina y operación por oficina.
+                    </p>
+                    <div class="finance-quick-links">
+                        <a href="{{ url_for('admin_contabilidad') }}" class="finance-action-row">
+                            <span>📊 Ver Contabilidad y Pagos</span>
+                            <strong>Abrir →</strong>
+                        </a>
+                        <a href="{{ url_for('admin_nomina') }}" class="finance-action-row">
+                            <span>💳 Gestionar Nómina y Periodos</span>
+                            <strong>Abrir →</strong>
+                        </a>
+                        <a href="{{ url_for('oficina_empleado') }}" class="finance-action-row">
+                            <span>🏢 Ir a Oficinas y Tareas</span>
+                            <strong>Abrir →</strong>
+                        </a>
+                    </div>
+                </div>
 
             </div>
 
@@ -843,147 +1263,153 @@
 
             <div class="admin-section-heading">
                 <div>
-                    <h2>Dirección de departamentos</h2>
-                    <p>Accede a las áreas operativas y administrativas.</p>
+                    <h2>Dirección de departamentos y organización</h2>
+                    <p>Accede a los módulos operativos y de control organizacional.</p>
                 </div>
             </div>
 
             <div class="admin-departments">
 
-                <a href="{{ url_for('admin_inventario') }}" class="admin-department">
-
-                    <div class="department-icon">📦</div>
-
-                    <h3>Inventario y almacenes</h3>
-
+                <a href="{{ url_for('admin_centro_personal') }}" class="admin-department">
+                    <div class="department-icon">
+                        <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        </svg>
+                    </div>
+                    <h3>Centro de personal y equipos</h3>
                     <p>
-                        Productos, existencias, bodegas, movimientos,
-                        materias primas, costos y control de stock.
+                        Asigna roles, oficinas, áreas, cargos, permisos y estado
+                        de vinculación; crea equipos de trabajo y líderes.
                     </p>
+                    <span class="department-arrow">Gestionar ↗</span>
+                </a>
 
-                    <span class="department-arrow">↗</span>
+                <a href="{{ url_for('admin_estructura_organizacional') }}" class="admin-department">
+                    <div class="department-icon">
+                        <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+                            <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+                            <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path>
+                        </svg>
+                    </div>
+                    <h3>Estructura organizacional (24 oficinas)</h3>
+                    <p>
+                        Consulta jerarquías, niveles, oficinas superiores,
+                        cargos configurados y responsables de cada sede.
+                    </p>
+                    <span class="department-arrow">Ver estructura ↗</span>
+                </a>
 
+                <a href="{{ url_for('admin_usuarios') }}" class="admin-department">
+                    <div class="department-icon">
+                        <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <h3>Gestión de usuarios y empleados</h3>
+                    <p>
+                        Registra empleados en Auth y perfiles, asigna oficina,
+                        área y cargo, y controla estados de vinculación.
+                    </p>
+                    <span class="department-arrow">Administrar ↗</span>
+                </a>
+
+                <a href="{{ url_for('admin_inventario') }}" class="admin-department">
+                    <div class="department-icon">
+                        <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m7.5 4.27 9 5.15"></path>
+                            <path
+                                d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
+                            </path>
+                            <path d="M12 22V12"></path>
+                        </svg>
+                    </div>
+                    <h3>Inventario y almacenes</h3>
+                    <p>
+                        Productos, existencias reales, entradas, salidas,
+                        ajustes, movimientos, bajo stock e historial.
+                    </p>
+                    <span class="department-arrow">Abrir módulo ↗</span>
                 </a>
 
                 <a href="{{ url_for('admin_contabilidad') }}" class="admin-department">
-
-                    <div class="department-icon">💰</div>
-
+                    <div class="department-icon">
+                        <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
                     <h3>Contabilidad y finanzas</h3>
-
                     <p>
-                        Contabilidad, gastos, arriendos, impuestos,
-                        cuentas por pagar y estados financieros.
+                        Consulta pedidos, pagos registrados y seguimiento
+                        financiero conectado con Supabase.
                     </p>
-
-                    <span class="department-arrow">↗</span>
-
+                    <span class="department-arrow">Abrir módulo ↗</span>
                 </a>
 
                 <a href="{{ url_for('admin_nomina') }}" class="admin-department">
-
-                    <div class="department-icon">👥</div>
-
+                    <div class="department-icon">
+                        <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="M7 15h0M2 9.5h20"></path>
+                        </svg>
+                    </div>
                     <h3>Nómina y talento humano</h3>
-
                     <p>
-                        Empleados, contratos, salarios, prestaciones,
-                        novedades, comisiones y liquidaciones.
+                        Gestiona periodos, novedades, devengados,
+                        deducciones, liquidaciones y comprobantes.
                     </p>
-
-                    <span class="department-arrow">↗</span>
-
+                    <span class="department-arrow">Abrir módulo ↗</span>
                 </a>
 
                 <a href="{{ url_for('admin_promociones') }}" class="admin-department">
-
-                    <div class="department-icon">📢</div>
-
+                    <div class="department-icon">
+                        <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m3 11 18-5v12L3 14v-3z"></path>
+                            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                        </svg>
+                    </div>
                     <h3>Marketing y promociones</h3>
-
                     <p>
-                        Campañas, descuentos, ofertas, fidelización,
-                        publicidad y comportamiento comercial.
+                        Campañas, promoción del día, ofertas y estrategia
+                        comercial de Salomé Muebles.
                     </p>
-
-                    <span class="department-arrow">↗</span>
-
+                    <span class="department-arrow">Abrir módulo ↗</span>
                 </a>
 
-                <div class="admin-department">
-
-                    <div class="department-icon">🛒</div>
-
-                    <h3>Ventas y facturación</h3>
-
+                <a href="{{ url_for('oficina_empleado') }}" class="admin-department">
+                    <div class="department-icon">
+                        <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <h3>Oficinas virtuales y tareas</h3>
                     <p>
-                        Pedidos, cotizaciones, facturas, pagos,
-                        devoluciones y seguimiento comercial.
+                        Consulta procesos, etapas, registra operaciones,
+                        completa tareas y revisa auditoría por oficina.
                     </p>
+                    <span class="department-arrow">Ir a oficinas ↗</span>
+                </a>
 
-                    <span class="department-arrow">En desarrollo</span>
-
-                </div>
-
-                <div class="admin-department">
-
-                    <div class="department-icon">🚚</div>
-
-                    <h3>Compras y proveedores</h3>
-
+                <a href="{{ url_for('catalogo') }}" class="admin-department">
+                    <div class="department-icon">
+                        <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </div>
+                    <h3>Tienda pública y catálogo</h3>
                     <p>
-                        Proveedores, solicitudes, órdenes de compra,
-                        recepción de mercancía y costos.
+                        Navega el catálogo público y el flujo de compra
+                        manteniendo activa tu sesión administrativa.
                     </p>
-
-                    <span class="department-arrow">En desarrollo</span>
-
-                </div>
-
-                <div class="admin-department">
-
-                    <div class="department-icon">🏢</div>
-
-                    <h3>Sedes y operaciones</h3>
-
-                    <p>
-                        Sucursales, ciudades, responsables,
-                        rendimiento y administración territorial.
-                    </p>
-
-                    <span class="department-arrow">En desarrollo</span>
-
-                </div>
-
-                <div class="admin-department">
-
-                    <div class="department-icon">👤</div>
-
-                    <h3>Clientes y Club Salomé</h3>
-
-                    <p>
-                        Clientes, historial de compras, beneficios,
-                        fidelización y experiencia del consumidor.
-                    </p>
-
-                    <span class="department-arrow">En desarrollo</span>
-
-                </div>
-
-                <div class="admin-department">
-
-                    <div class="department-icon">📊</div>
-
-                    <h3>Inteligencia empresarial</h3>
-
-                    <p>
-                        Indicadores, análisis, comparaciones,
-                        reportes gerenciales e integración con Power BI.
-                    </p>
-
-                    <span class="department-arrow">En desarrollo</span>
-
-                </div>
+                    <span class="department-arrow">Ver tienda ↗</span>
+                </a>
 
             </div>
 
@@ -996,41 +1422,58 @@
 
                 <div class="admin-panel" id="auditoria">
 
-                    <h3>Seguridad y auditoría de sesiones</h3>
+                    <h3>Seguridad y actividad reciente</h3>
 
                     <p class="admin-panel-description">
-                        Información de la sesión autenticada actualmente.
-                        La auditoría histórica y el monitoreo de otros usuarios
-                        se conectarán a los registros de seguridad.
+                        Sesión actual y últimos eventos registrados en
+                        <code>auditoria_sistema</code>.
                     </p>
 
                     <table class="admin-audit-table">
 
                         <thead>
                             <tr>
-                                <th>Usuario / correo</th>
-                                <th>Rol</th>
-                                <th>Ingreso</th>
+                                <th>Módulo / Acción</th>
+                                <th>Detalle</th>
+                                <th>Fecha</th>
                                 <th>Estado</th>
                             </tr>
                         </thead>
 
                         <tbody>
+                            {% if actividad_reciente is defined and actividad_reciente %}
+                            {% for item in actividad_reciente %}
+                            <tr>
+                                <td>
+                                    <strong>{{ item.modulo or 'sistema' }}</strong> · {{ item.accion or 'evento' }}
+                                </td>
+                                <td>
+                                    {{ item.descripcion or 'Registro de actividad' }}
+                                </td>
+                                <td>
+                                    {{ item.creado_en or 'Reciente' }}
+                                </td>
+                                <td class="session-active">
+                                    ● Registrado
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
                             <tr>
                                 <td>
                                     {{ session.get('user_email', 'No disponible') }}
                                 </td>
-
-                                <td>Propietario</td>
-
                                 <td>
-                                    {{ session.get('login_time', 'No registrado') }}
+                                    Rol: {{ (g.rol or 'propietario')|capitalize }}
                                 </td>
-
+                                <td>
+                                    {{ session.get('login_time', 'Sesión activa') }}
+                                </td>
                                 <td class="session-active">
                                     ● Autenticada
                                 </td>
                             </tr>
+                            {% endif %}
                         </tbody>
 
                     </table>
@@ -1042,19 +1485,22 @@
                     <h3>Centro de alertas</h3>
 
                     <p class="admin-panel-description">
-                        Aquí se centralizarán las novedades de los diferentes
-                        departamentos.
+                        Estado operativo de los módulos y alertas reales.
                     </p>
 
                     <div class="admin-alert-item">
 
-                        <div class="alert-icon">✓</div>
+                        <div class="alert-icon">
+                            <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
 
                         <div>
-                            <strong>Autenticación disponible</strong>
+                            <strong>Autenticación y RBAC activos</strong>
                             <small>
-                                La conexión de inicio de sesión con Supabase
-                                está funcionando.
+                                Sesión conectada como {{ session.get('user_email', 'usuario') }}
+                                con rol {{ g.rol or 'propietario' }}.
                             </small>
                         </div>
 
@@ -1062,13 +1508,20 @@
 
                     <div class="admin-alert-item">
 
-                        <div class="alert-icon">◈</div>
+                        <div class="alert-icon">
+                            <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m7.5 4.27 9 5.15"></path>
+                                <path
+                                    d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
+                                </path>
+                            </svg>
+                        </div>
 
                         <div>
-                            <strong>Integración de indicadores</strong>
+                            <strong>Control de inventario</strong>
                             <small>
-                                Pendiente conectar las cifras reales de los
-                                departamentos.
+                                {{ bajo_val }} productos con stock igual o menor a 5 unidades
+                                sobre {{ prod_val }} activos.
                             </small>
                         </div>
 
@@ -1076,13 +1529,17 @@
 
                     <div class="admin-alert-item">
 
-                        <div class="alert-icon">▣</div>
+                        <div class="alert-icon">
+                            <svg class="exec-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+                            </svg>
+                        </div>
 
                         <div>
-                            <strong>Auditoría avanzada</strong>
+                            <strong>Estructura organizacional y nómina</strong>
                             <small>
-                                Pendiente implementar el historial completo
-                                de accesos y movimientos.
+                                {{ ofi_val }} oficinas activas y
+                                {{ emp_val }} usuarios activos en perfiles.
                             </small>
                         </div>
 
@@ -1100,7 +1557,7 @@
 
             <span>Centro ejecutivo · Administración corporativa</span>
 
-            <span>Acceso de propietario</span>
+            <span>Rol: {{ (g.rol or 'Propietario')|capitalize }}</span>
 
         </footer>
 

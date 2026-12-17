@@ -5,22 +5,78 @@
 nuestra colección.' %}
 {% set referencia = producto.referencia if producto is defined and producto else 'Por asignar' %}
 {% set precio = producto.precio if producto is defined and producto and producto.precio is defined else none %}
+{% set stock_prod = producto.stock|default(0, true)|int if producto is defined and producto else 0 %}
 {% set imagenes = producto.imagenes if producto is defined and producto and producto.imagenes is defined else [] %}
-{% set acabados = producto.acabados if producto is defined and producto and producto.acabados is defined else [] %}
-{% set materiales = producto.materiales if producto is defined and producto and producto.materiales is defined else []
-%}
+{% set acabados_raw = producto.acabados if producto is defined and producto and producto.acabados is defined else [] %}
+{% set materiales_raw = producto.materiales if producto is defined and producto and producto.materiales is defined else
+[] %}
+{% set acabados = acabados_raw if acabados_raw is iterable and acabados_raw is not string else ([acabados_raw] if
+acabados_raw else []) %}
+{% set materiales = materiales_raw if materiales_raw is iterable and materiales_raw is not string else ([materiales_raw]
+if materiales_raw else []) %}
 {% set producto_id_actual = producto.id if producto is defined and producto and producto.id is defined else
 producto_id|default('') %}
+{% set clave_mueble = (nombre ~ ' ' ~ (producto.categoria if producto is defined and producto and producto.categoria is
+defined else '') ~ ' ' ~ (producto.categoria_slug if producto is defined and producto and producto.categoria_slug is
+defined else ''))|lower %}
+
+{% macro foto_ficha_mueble(clave) -%}
+{%- if 'cocina' in clave or 'alacena' in clave or 'isla' in clave or 'gabinete' in clave -%}
+https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=88
+{%- elif 'cama' in clave or 'cabecero' in clave or 'alcoba' in clave or 'habitacion' in clave or 'habitación' in clave
+or 'nocher' in clave -%}
+https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=88
+{%- elif 'closet' in clave or 'clóset' in clave or 'armario' in clave or 'ropero' in clave or 'vestier' in clave -%}
+https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1400&q=88
+{%- elif 'silla' in clave or 'poltrona' in clave or 'butaca' in clave or 'taburete' in clave -%}
+https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1400&q=88
+{%- elif 'comedor' in clave or 'mesa' in clave or 'aparador' in clave or 'buffet' in clave -%}
+https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=1400&q=88
+{%- elif 'escritorio' in clave or 'oficina' in clave or 'estudio' in clave or 'biblioteca' in clave or 'estante' in
+clave -%}
+https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=1400&q=88
+{%- elif 'tv' in clave or 'centro de entretenimiento' in clave or 'consola' in clave or 'rack' in clave -%}
+https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=1400&q=88
+{%- else -%}
+https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1400&q=88
+{%- endif -%}
+{%- endmacro %}
 
 {% block title %}{{ nombre }} | Salomé Muebles{% endblock %}
 
 {% block extra_css %}
 <style>
+    @keyframes salomeStageIn {
+        from {
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes salomeGlowPulse {
+
+        0%,
+        100% {
+            box-shadow: 0 22px 50px rgba(41, 37, 31, 0.14), 0 0 0 1px rgba(177, 139, 69, 0.25);
+        }
+
+        50% {
+            box-shadow: 0 26px 60px rgba(177, 139, 69, 0.22), 0 0 0 1px rgba(177, 139, 69, 0.48);
+        }
+    }
+
     .product-page {
-        max-width: 1250px;
+        max-width: 1260px;
         margin: auto;
         padding: 45px 24px 80px;
         color: #29251f;
+        overflow-x: clip;
+        animation: salomeStageIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .product-breadcrumb {
@@ -34,6 +90,11 @@ producto_id|default('') %}
         text-decoration: none;
     }
 
+    .product-breadcrumb a:hover {
+        color: #ad884b;
+        text-decoration: underline;
+    }
+
     .product-layout {
         display: grid;
         grid-template-columns: 1.15fr .85fr;
@@ -42,16 +103,85 @@ producto_id|default('') %}
     }
 
     .product-gallery-main {
+        position: relative;
         width: 100%;
-        height: 540px;
+        height: 550px;
         background: #f0ede8;
+        border-radius: 10px;
         overflow: hidden;
+        cursor: zoom-in;
+        animation: salomeGlowPulse 5s ease-in-out infinite;
+    }
+
+    .product-gallery-main.is-zooming {
+        cursor: zoom-out;
     }
 
     .product-gallery-main img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        display: block;
+        transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+        transform: scale(var(--zoom-scale, 1));
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .product-gallery-main.is-zooming img {
+        filter: contrast(1.04) saturate(1.06);
+    }
+
+    .product-gallery-toolbar {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 5;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .product-tool-btn {
+        background: rgba(255, 255, 255, 0.92);
+        color: #29251f;
+        border: 1px solid rgba(177, 139, 69, 0.45);
+        border-radius: 999px;
+        padding: 8px 13px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .product-tool-btn:hover,
+    .product-tool-btn.active {
+        background: #29251f;
+        color: #e7c996;
+        transform: translateY(-1px);
+    }
+
+    .product-lens-hud {
+        position: absolute;
+        left: 16px;
+        bottom: 16px;
+        z-index: 4;
+        pointer-events: none;
+    }
+
+    .product-lens-chip {
+        display: inline-block;
+        background: rgba(27, 24, 20, 0.84);
+        color: #f5ebd6;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(215, 183, 126, 0.42);
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
     }
 
     .product-thumbnails {
@@ -63,11 +193,17 @@ producto_id|default('') %}
 
     .product-thumbnail {
         height: 90px;
-        border: 1px solid transparent;
+        border: 2px solid transparent;
+        border-radius: 6px;
         padding: 0;
         cursor: pointer;
         background: #f0ede8;
         overflow: hidden;
+        transition: border-color .2s ease, transform .25s ease;
+    }
+
+    .product-thumbnail:hover {
+        transform: translateY(-2px);
     }
 
     .product-thumbnail.active {
@@ -78,10 +214,102 @@ producto_id|default('') %}
         width: 100%;
         height: 100%;
         object-fit: cover;
+        display: block;
+    }
+
+    .product-media-extras {
+        margin-top: 18px;
+        display: grid;
+        gap: 14px;
+    }
+
+    .product-media-card {
+        background: #faf8f4;
+        border: 1px solid #e7e0d4;
+        border-radius: 8px;
+        padding: 14px;
+    }
+
+    .product-media-label {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #ad884b;
+        margin-bottom: 8px;
+    }
+
+    .product-media-card video,
+    .product-media-card img {
+        width: 100%;
+        max-height: 340px;
+        border-radius: 6px;
+        background: #171512;
+        display: block;
+    }
+
+    .product-media-card img {
+        object-fit: cover;
+    }
+
+    .salome-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 6000;
+        background: rgba(12, 10, 8, 0.92);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+    }
+
+    .salome-lightbox.is-open {
+        display: flex;
+    }
+
+    .salome-lightbox-box {
+        position: relative;
+        max-width: min(1100px, 95vw);
+        max-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .salome-lightbox-box img {
+        max-width: 100%;
+        max-height: 78vh;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .salome-lightbox-caption {
+        color: #ead6b0;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .salome-lightbox-close {
+        position: fixed;
+        top: 22px;
+        right: 26px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(215, 183, 126, 0.5);
+        background: rgba(27, 24, 20, 0.9);
+        color: #fff;
+        font-size: 22px;
+        cursor: pointer;
     }
 
     .product-info {
-        padding-top: 15px;
+        padding-top: 8px;
     }
 
     .product-category {
@@ -97,7 +325,7 @@ producto_id|default('') %}
         font-size: 48px;
         font-weight: 600;
         line-height: 1.1;
-        margin: 13px 0;
+        margin: 12px 0;
     }
 
     .product-reference {
@@ -106,42 +334,107 @@ producto_id|default('') %}
         letter-spacing: 1px;
     }
 
+    .product-favorite-form {
+        margin: 16px 0 0;
+    }
+
+    .product-favorite-button,
+    .product-favorite-login {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 15px;
+        border: 1px solid #d8cfc2;
+        border-radius: 6px;
+        background: #fff;
+        color: #29251f;
+        text-decoration: none;
+        cursor: pointer;
+        font: inherit;
+        font-size: 12px;
+        transition: .2s ease;
+    }
+
+    .product-favorite-button:hover,
+    .product-favorite-login:hover {
+        border-color: #b69a78;
+        color: #8a6337;
+    }
+
+    .product-favorite-button .favorite-heart {
+        color: #9b6d55;
+        font-size: 19px;
+        line-height: 1;
+    }
+
+    .product-favorite-button.is-favorite .favorite-heart {
+        color: #a33f48;
+    }
+
     .product-description {
         color: #777168;
         line-height: 1.8;
         font-size: 14px;
-        margin: 25px 0;
+        margin: 22px 0;
+    }
+
+    .product-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin: 18px 0 12px;
     }
 
     .product-price {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 34px;
-        margin: 20px 0;
+        font-size: 36px;
+        font-weight: 600;
+        color: #29251f;
+    }
+
+    .product-old-price {
+        font-size: 14px;
+        color: #9b9286;
+        text-decoration: line-through;
     }
 
     .product-availability {
         display: inline-block;
         background: #edf2e9;
-        color: #526b47;
-        padding: 8px 12px;
+        color: #426137;
+        padding: 7px 12px;
+        border-radius: 4px;
         font-size: 11px;
+        font-weight: 600;
+    }
+
+    .product-availability.low {
+        background: #fdf4e4;
+        color: #8e5f18;
+    }
+
+    .product-availability.none {
+        background: #fcebea;
+        color: #9c352d;
     }
 
     .product-option {
-        margin: 25px 0;
+        margin: 22px 0;
     }
 
     .product-option label {
         display: block;
         font-size: 12px;
         font-weight: 700;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
     }
 
     .product-option select {
         width: 100%;
         padding: 13px;
         border: 1px solid #ddd7ce;
+        border-radius: 6px;
         background: white;
         color: #29251f;
         font-family: inherit;
@@ -151,13 +444,20 @@ producto_id|default('') %}
         display: flex;
         align-items: center;
         gap: 15px;
-        margin: 25px 0;
+        margin: 22px 0;
+    }
+
+    .product-quantity label {
+        font-size: 12px;
+        font-weight: 700;
     }
 
     .product-quantity input {
-        width: 75px;
+        width: 82px;
         padding: 12px;
         border: 1px solid #ddd7ce;
+        border-radius: 6px;
+        font-family: inherit;
     }
 
     .product-add {
@@ -166,19 +466,78 @@ producto_id|default('') %}
         background: #29251f;
         color: white;
         border: 0;
+        border-radius: 6px;
         cursor: pointer;
         font-family: inherit;
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 1.5px;
+        transition: background .2s ease, transform .2s ease;
     }
 
-    .product-add:hover {
+    .product-add:hover:not(:disabled) {
         background: #80643b;
+        transform: translateY(-1px);
+    }
+
+    .product-add:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+    }
+
+    .product-feedback {
+        margin-top: 12px;
+        font-size: 12px;
+        line-height: 1.5;
+        min-height: 18px;
+    }
+
+    .product-feedback.ok {
+        color: #3d6b45;
+    }
+
+    .product-feedback.err {
+        color: #9c352d;
+    }
+
+    /* BLOQUES INSPIRADOS EN EL VIDEO */
+    .pdp-metrics-row {
+        margin-top: 46px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .pdp-metric-card {
+        background: #191612;
+        color: #f7f3ec;
+        border: 1px solid rgba(215, 183, 126, .34);
+        border-radius: 8px;
+        padding: 18px 20px;
+        text-align: center;
+        transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .pdp-metric-card:hover {
+        transform: translateY(-3px);
+        border-color: #d7b66f;
+    }
+
+    .pdp-metric-card strong {
+        display: block;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 28px;
+        color: #e5cfa4;
+        margin-bottom: 4px;
+    }
+
+    .pdp-metric-card span {
+        font-size: 11px;
+        color: #d3cbc0;
     }
 
     .product-technical {
-        margin-top: 65px;
+        margin-top: 56px;
         border-top: 1px solid #eae5dd;
         padding-top: 35px;
     }
@@ -186,6 +545,7 @@ producto_id|default('') %}
     .product-technical h2 {
         font-family: 'Cormorant Garamond', serif;
         font-size: 35px;
+        margin: 0;
     }
 
     .product-technical-grid {
@@ -200,6 +560,11 @@ producto_id|default('') %}
     .technical-item {
         padding: 20px;
         background: #fff;
+        transition: background 0.2s ease;
+    }
+
+    .technical-item:hover {
+        background: #fcfaf6;
     }
 
     .technical-item span {
@@ -217,18 +582,198 @@ producto_id|default('') %}
     }
 
     .product-placeholder-note {
+        grid-column: 1 / -1;
         color: #8a6b37;
         background: #f7f2e8;
-        padding: 12px;
+        padding: 12px 14px;
+        border-radius: 6px;
         font-size: 11px;
         line-height: 1.6;
-        margin-top: 15px;
+        margin-top: 12px;
+    }
+
+    .pdp-split-banner {
+        margin-top: 54px;
+        background: #191612;
+        color: #fff;
+        border-radius: 10px;
+        padding: 32px;
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        gap: 24px;
+        align-items: center;
+    }
+
+    .pdp-split-banner span {
+        color: #e5cfa4;
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .pdp-split-banner h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(30px, 3.8vw, 44px);
+        margin: 0 0 10px;
+        line-height: 1.08;
+    }
+
+    .pdp-split-banner p {
+        color: #d6cfc2;
+        font-size: 13px;
+        line-height: 1.75;
+        margin: 0 0 18px;
+    }
+
+    .pdp-split-cta {
+        display: inline-block;
+        background: #c5a46b;
+        color: #1c1813;
+        text-decoration: none;
+        padding: 11px 20px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .pdp-split-img {
+        border-radius: 8px;
+        overflow: hidden;
+        max-height: 250px;
+    }
+
+    .pdp-split-img img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+        transition: transform .5s ease;
+    }
+
+    .pdp-split-banner:hover .pdp-split-img img {
+        transform: scale(1.04);
+    }
+
+    .pdp-giant-scroll {
+        margin-top: 22px;
+        overflow: hidden;
+    }
+
+    .pdp-giant-text {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(42px, 7.5vw, 84px);
+        font-weight: 700;
+        line-height: .95;
+        text-transform: uppercase;
+        color: #29251f;
+        transform: translate3d(0, 0, 0);
+        transition: transform .12s linear;
+        will-change: transform;
+    }
+
+    .pdp-giant-text em {
+        font-style: normal;
+        color: #b18b45;
+    }
+
+    .pdp-depth-section {
+        margin-top: 46px;
+        background: #f1ede5;
+        border: 1px solid #e6dfd3;
+        border-radius: 10px;
+        padding: 28px;
+    }
+
+    .pdp-depth-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        align-items: center;
+        perspective: 900px;
+        margin-top: 16px;
+    }
+
+    .pdp-depth-card {
+        background: #fff;
+        border: 1px solid #e2dbd0;
+        border-radius: 8px;
+        overflow: hidden;
+        opacity: .75;
+        transform: scale(.95) rotateY(3deg);
+        transition: transform .4s ease, opacity .4s ease, box-shadow .4s ease;
+    }
+
+    .pdp-depth-card.is-active {
+        opacity: 1;
+        transform: scale(1.02) rotateY(0deg);
+        border-color: #c5a46b;
+        box-shadow: 0 14px 28px rgba(41, 37, 31, .12);
+    }
+
+    .pdp-depth-card img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .pdp-depth-card-body {
+        padding: 14px;
+    }
+
+    .pdp-depth-card-body h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 22px;
+        margin: 0 0 6px;
+    }
+
+    .pdp-depth-card-body a {
+        color: #29251f;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: 1px solid #c5a46b;
+    }
+
+    .pdp-depth-nav {
+        margin-top: 14px;
+        display: flex;
+        gap: 8px;
+    }
+
+    .pdp-depth-btn {
+        background: #29251f;
+        color: #fff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-size: 11px;
+        cursor: pointer;
+    }
+
+    .pdp-reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity .55s ease, transform .55s ease;
+    }
+
+    .pdp-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
     }
 
     @media(max-width: 850px) {
-        .product-layout {
+
+        .product-layout,
+        .pdp-split-banner,
+        .pdp-metrics-row,
+        .pdp-depth-grid {
             grid-template-columns: 1fr;
-            gap: 30px;
+            gap: 24px;
         }
 
         .product-gallery-main {
@@ -275,15 +820,27 @@ producto_id|default('') %}
 
         <div class="product-gallery">
 
-            <div class="product-gallery-main">
+            <div class="product-gallery-main" id="galleryZoomBox">
+                <div class="product-gallery-toolbar">
+                    <button type="button" class="product-tool-btn active" id="toggleLensBtn">
+                        🔍 Acercar 1.8x
+                    </button>
+                    <button type="button" class="product-tool-btn" id="openLightboxBtn">
+                        ⛶ Pantalla completa
+                    </button>
+                </div>
+
                 {% if imagenes and imagenes|length > 0 %}
                 {% set primera_imagen = imagenes[0].url if imagenes[0] is mapping else imagenes[0] %}
-                <img id="imagenPrincipal" src="{{ primera_imagen }}" alt="{{ nombre }}">
+                <img id="imagenPrincipal" src="{{ primera_imagen }}" alt="{{ nombre }}" data-clave="{{ clave_mueble }}">
                 {% else %}
-                <img id="imagenPrincipal"
-                    src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=85"
-                    alt="Imagen ilustrativa de mobiliario">
+                <img id="imagenPrincipal" src="{{ foto_ficha_mueble(clave_mueble)|trim }}" alt="{{ nombre }}"
+                    data-clave="{{ clave_mueble }}">
                 {% endif %}
+
+                <div class="product-lens-hud">
+                    <span class="product-lens-chip" id="zoomStatusLabel">Mueve el cursor para acercar</span>
+                </div>
             </div>
 
             <div class="product-thumbnails">
@@ -292,16 +849,39 @@ producto_id|default('') %}
                 {% set imagen_url = imagen.url if imagen is mapping else imagen %}
                 <button type="button" class="product-thumbnail {% if loop.first %}active{% endif %}"
                     data-image="{{ imagen_url }}" aria-label="Ver fotografía {{ loop.index }}">
-                    <img src="{{ imagen_url }}" alt="{{ nombre }} - fotografía {{ loop.index }}">
+                    <img src="{{ imagen_url }}" alt="{{ nombre }} - fotografía {{ loop.index }}"
+                        data-clave="{{ clave_mueble }}">
                 </button>
                 {% endfor %}
                 {% else %}
                 <div class="product-placeholder-note">
-                    Imagen ilustrativa temporal. Las fotografías reales deberán
-                    cargarse en la galería de la referencia correspondiente.
+                    Fotografía de referencia acorde al tipo de mueble. Puedes cargar fotografías propias del producto
+                    desde el inventario o catálogo.
                 </div>
                 {% endif %}
             </div>
+
+            {% if producto is defined and producto and (producto.video_url or producto.animacion_url) %}
+            <div class="product-media-extras">
+                {% if producto.video_url %}
+                <div class="product-media-card">
+                    <span class="product-media-label">Video del mueble</span>
+                    <video src="{{ producto.video_url }}" controls playsinline preload="metadata"></video>
+                </div>
+                {% endif %}
+
+                {% if producto.animacion_url %}
+                <div class="product-media-card">
+                    <span class="product-media-label">Animación / recorrido visual</span>
+                    {% if producto.animacion_url.lower().endswith(('.mp4', '.webm', '.mov')) %}
+                    <video src="{{ producto.animacion_url }}" autoplay loop muted playsinline></video>
+                    {% else %}
+                    <img src="{{ producto.animacion_url }}" alt="Animación de {{ nombre }}">
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
 
         </div>
 
@@ -318,11 +898,40 @@ producto_id|default('') %}
                 REFERENCIA: {{ referencia }}
             </span>
 
+            {% if g.usuario and g.rol == 'cliente' %}
+            <form class="product-favorite-form" method="POST"
+                action="{{ url_for('eliminar_favorito' if es_favorito else 'agregar_favorito', producto_id=producto.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="origen" value="producto">
+                <input type="hidden" name="producto_id" value="{{ producto.id }}">
+                <button type="submit" class="product-favorite-button {% if es_favorito %}is-favorite{% endif %}"
+                    aria-label="{% if es_favorito %}Quitar de favoritos{% else %}Agregar a favoritos{% endif %}">
+                    <span class="favorite-heart" aria-hidden="true">{% if es_favorito %}♥{% else %}♡{% endif %}</span>
+                    {% if es_favorito %}Guardado en favoritos{% else %}Agregar a favoritos{% endif %}
+                </button>
+            </form>
+            {% elif not g.usuario %}
+            <div class="product-favorite-form">
+                <a class="product-favorite-login" href="{{ url_for('login') }}">
+                    <span class="favorite-heart" aria-hidden="true">♡</span>
+                    Inicia sesión para guardar en favoritos
+                </a>
+            </div>
+            {% endif %}
+
             <p class="product-description">{{ descripcion }}</p>
 
             {% if precio is not none %}
-            <div class="product-price">
-                ${{ "{:,.0f}".format(precio|float) }} COP
+            <div class="product-price-row">
+                <div class="product-price">
+                    ${{ "{:,.0f}".format(precio|float) }} COP
+                </div>
+                {% if producto is defined and producto and producto.precio_anterior and (producto.precio_anterior|float
+                > precio|float) %}
+                <span class="product-old-price">
+                    ${{ "{:,.0f}".format(producto.precio_anterior|float) }} COP
+                </span>
+                {% endif %}
             </div>
             {% else %}
             <div class="product-placeholder-note">
@@ -330,9 +939,13 @@ producto_id|default('') %}
             </div>
             {% endif %}
 
-            <div class="product-availability">
-                Disponibilidad pendiente de confirmación
+            {% if stock_prod <= 0 %} <div class="product-availability none">Agotado temporalmente
+        </div>
+        {% elif stock_prod <= 5 %} <div class="product-availability low">Últimas {{ stock_prod }} unidades disponibles
             </div>
+            {% else %}
+            <div class="product-availability">Disponible en inventario ({{ stock_prod }} unidades)</div>
+            {% endif %}
 
             {% if acabados %}
             <div class="product-option">
@@ -358,20 +971,40 @@ producto_id|default('') %}
 
             <div class="product-quantity">
                 <label for="cantidadProducto">Cantidad</label>
-                <input type="number" id="cantidadProducto" value="1" min="1" max="99">
+                <input type="number" id="cantidadProducto" value="1" min="1"
+                    max="{{ stock_prod if stock_prod > 0 else 99 }}" {% if stock_prod <=0 %}disabled{% endif %}>
             </div>
 
             <button type="button" class="product-add" id="agregarProducto" data-product-id="{{ producto_id_actual }}"
                 data-product-name="{{ nombre }}" data-product-reference="{{ referencia }}"
-                data-product-price="{{ precio if precio is not none else '' }}">
-                AGREGAR AL CARRITO
-            </button>
+                data-product-price="{{ precio if precio is not none else '' }}"
+                data-cliente-autenticado="{{ '1' if (g.usuario and g.rol == 'cliente') else '0' }}" {% if stock_prod <=0
+                or precio is none %}disabled{% endif %}>
+                {% if stock_prod <= 0 %}AGOTADO{% else %}AGREGAR AL CARRITO{% endif %} </button>
 
-        </div>
+                    <div id="productFeedback" class="product-feedback" aria-live="polite"></div>
+
+                    </div>
 
     </section>
 
-    <section class="product-technical">
+    <section class="pdp-metrics-row pdp-reveal" aria-label="Detalles de respaldo del mueble">
+        <div class="pdp-metric-card">
+            <strong>Diseño</strong>
+            <span>Proporción pensada para tu espacio</span>
+        </div>
+        <div class="pdp-metric-card">
+            <strong>A Medida</strong>
+            <span>Consulta ajustes en {{ url_for('personalizar') and 'personalización' }}</span>
+        </div>
+        <div class="pdp-metric-card">
+            <strong>Respaldo</strong>
+            <span>{{ producto.garantia if producto is defined and producto and producto.garantia is defined else
+                'Calidad Salomé Muebles' }}</span>
+        </div>
+    </section>
+
+    <section class="product-technical pdp-reveal">
 
         <h2>Ficha técnica del producto</h2>
 
@@ -439,7 +1072,80 @@ producto_id|default('') %}
         </div>
     </section>
 
+    <section class="pdp-reveal">
+        <div class="pdp-split-banner">
+            <div>
+                <span>Ajustes y medidas especiales</span>
+                <h2>¿Necesitas este diseño en otro tamaño?</h2>
+                <p>
+                    Cuéntanos las dimensiones de tu espacio y el acabado que buscas para orientar
+                    una propuesta a la medida de tu hogar.
+                </p>
+                <a href="{{ url_for('personalizar') }}" class="pdp-split-cta">Ir a personalizar →</a>
+            </div>
+            <div class="pdp-split-img">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Espacios personalizados Salomé Muebles" loading="lazy">
+            </div>
+        </div>
+
+        <div class="pdp-giant-scroll">
+            <div class="pdp-giant-text" id="pdpGiantText">
+                DETALLE QUE <em>TRANSFORMA</em><br>TU ESPACIO
+            </div>
+        </div>
+    </section>
+
+    <section class="pdp-depth-section pdp-reveal" aria-label="Explora más ambientes">
+        <div class="product-category">Sigue explorando</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:34px;margin:4px 0 0;">Ambientes de Salomé Muebles
+        </h2>
+
+        <div class="pdp-depth-grid" id="pdpDepthGrid">
+            <article class="pdp-depth-card">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=85"
+                    alt="Habitaciones" loading="lazy">
+                <div class="pdp-depth-card-body">
+                    <h3>Habitaciones</h3>
+                    <a href="{{ url_for('catalogo') }}">Ver colección →</a>
+                </div>
+            </article>
+
+            <article class="pdp-depth-card is-active">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85"
+                    alt="Salas" loading="lazy">
+                <div class="pdp-depth-card-body">
+                    <h3>Salas</h3>
+                    <a href="{{ url_for('catalogo') }}">Ver colección →</a>
+                </div>
+            </article>
+
+            <article class="pdp-depth-card">
+                <img src="https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=800&q=85"
+                    alt="Comedores" loading="lazy">
+                <div class="pdp-depth-card-body">
+                    <h3>Comedores</h3>
+                    <a href="{{ url_for('catalogo') }}">Ver colección →</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="pdp-depth-nav">
+            <button type="button" class="pdp-depth-btn" id="pdpDepthPrev">← Anterior</button>
+            <button type="button" class="pdp-depth-btn" id="pdpDepthNext">Siguiente →</button>
+        </div>
+    </section>
+
 </main>
+
+<div class="salome-lightbox" id="salomeLightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del mueble">
+    <button type="button" class="salome-lightbox-close" id="closeLightboxBtn"
+        aria-label="Cerrar vista ampliada">×</button>
+    <div class="salome-lightbox-box">
+        <img id="lightboxImg" src="" alt="{{ nombre }}">
+        <div class="salome-lightbox-caption">{{ nombre }} · {{ referencia }}</div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
@@ -448,14 +1154,137 @@ producto_id|default('') %}
 <script>
     document.addEventListener("DOMContentLoaded", function () {
 
+        function respaldoImagenMueble(clave) {
+            const c = (clave || "").toLowerCase();
+            if (c.includes("cocina") || c.includes("alacena") || c.includes("isla") || c.includes("gabinete")) {
+                return "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=88";
+            }
+            if (c.includes("cama") || c.includes("cabecero") || c.includes("alcoba") || c.includes("habitacion") || c.includes("habitación") || c.includes("nocher")) {
+                return "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=88";
+            }
+            if (c.includes("closet") || c.includes("clóset") || c.includes("armario") || c.includes("ropero") || c.includes("vestier")) {
+                return "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1400&q=88";
+            }
+            if (c.includes("silla") || c.includes("poltrona") || c.includes("butaca") || c.includes("taburete")) {
+                return "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1400&q=88";
+            }
+            if (c.includes("comedor") || c.includes("mesa") || c.includes("aparador") || c.includes("buffet")) {
+                return "https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=1400&q=88";
+            }
+            if (c.includes("escritorio") || c.includes("oficina") || c.includes("estudio") || c.includes("biblioteca") || c.includes("estante")) {
+                return "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=1400&q=88";
+            }
+            return "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1400&q=88";
+        }
+
+        document.querySelectorAll(".product-gallery img").forEach(function (img) {
+            img.addEventListener("error", function () {
+                if (this.dataset.fallbackDone === "1") return;
+                this.dataset.fallbackDone = "1";
+                this.src = respaldoImagenMueble(this.dataset.clave);
+            });
+        });
+
         const imagenPrincipal = document.getElementById("imagenPrincipal");
+        const zoomBox = document.getElementById("galleryZoomBox");
+        const toggleLensBtn = document.getElementById("toggleLensBtn");
+        const zoomStatusLabel = document.getElementById("zoomStatusLabel");
+        const openLightboxBtn = document.getElementById("openLightboxBtn");
+        const lightbox = document.getElementById("salomeLightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+
+        let zoomFijo = false;
+        let nivelZoom = 1.8;
+
+        function setZoom(scale, xPct, yPct) {
+            if (!imagenPrincipal) return;
+            imagenPrincipal.style.setProperty("--zoom-scale", String(scale));
+            if (xPct !== undefined && yPct !== undefined) {
+                imagenPrincipal.style.setProperty("--zoom-x", xPct + "%");
+                imagenPrincipal.style.setProperty("--zoom-y", yPct + "%");
+            }
+        }
+
+        if (zoomBox && imagenPrincipal) {
+            zoomBox.addEventListener("mousemove", function (e) {
+                const rect = zoomBox.getBoundingClientRect();
+                const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+                zoomBox.classList.add("is-zooming");
+                setZoom(nivelZoom, x.toFixed(1), y.toFixed(1));
+                if (zoomStatusLabel) {
+                    zoomStatusLabel.textContent = "Acercamiento " + nivelZoom.toFixed(1) + "x · Detalle en vivo";
+                }
+            });
+
+            zoomBox.addEventListener("mouseleave", function () {
+                if (zoomFijo) return;
+                zoomBox.classList.remove("is-zooming");
+                setZoom(1, 50, 50);
+                if (zoomStatusLabel) {
+                    zoomStatusLabel.textContent = "Mueve el cursor para acercar";
+                }
+            });
+
+            zoomBox.addEventListener("click", function (e) {
+                if (e.target.closest(".product-tool-btn")) return;
+                zoomFijo = !zoomFijo;
+                nivelZoom = zoomFijo ? 2.2 : 1.8;
+                zoomBox.classList.toggle("is-zooming", zoomFijo);
+                setZoom(zoomFijo ? nivelZoom : 1, 50, 50);
+                if (zoomStatusLabel) {
+                    zoomStatusLabel.textContent = zoomFijo ? "Zoom fijo 2.2x (clic para soltar)" : "Mueve el cursor para acercar";
+                }
+            });
+        }
+
+        if (toggleLensBtn) {
+            toggleLensBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                zoomFijo = !zoomFijo;
+                nivelZoom = zoomFijo ? 2.2 : 1.8;
+                this.classList.toggle("active", zoomFijo);
+                if (zoomBox) zoomBox.classList.toggle("is-zooming", zoomFijo);
+                setZoom(zoomFijo ? nivelZoom : 1, 50, 50);
+                if (zoomStatusLabel) {
+                    zoomStatusLabel.textContent = zoomFijo ? "Zoom fijo 2.2x activo" : "Mueve el cursor para acercar";
+                }
+            });
+        }
+
+        if (openLightboxBtn && lightbox && lightboxImg && imagenPrincipal) {
+            openLightboxBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                lightboxImg.src = imagenPrincipal.src;
+                lightbox.classList.add("is-open");
+            });
+        }
+
+        function cerrarLightbox() {
+            if (lightbox) lightbox.classList.remove("is-open");
+        }
+
+        if (closeLightboxBtn) closeLightboxBtn.addEventListener("click", cerrarLightbox);
+        if (lightbox) {
+            lightbox.addEventListener("click", function (e) {
+                if (e.target === lightbox) cerrarLightbox();
+            });
+        }
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") cerrarLightbox();
+        });
 
         document.querySelectorAll(".product-thumbnail").forEach(function (boton) {
             boton.addEventListener("click", function () {
                 const nuevaImagen = boton.dataset.image;
 
                 if (imagenPrincipal && nuevaImagen) {
+                    imagenPrincipal.dataset.fallbackDone = "";
                     imagenPrincipal.src = nuevaImagen;
+                    if (lightbox && lightbox.classList.contains("is-open") && lightboxImg) {
+                        lightboxImg.src = nuevaImagen;
+                    }
                 }
 
                 document.querySelectorAll(".product-thumbnail").forEach(function (elemento) {
@@ -466,11 +1295,64 @@ producto_id|default('') %}
             });
         });
 
+        const pdpGiant = document.getElementById("pdpGiantText");
+        if (pdpGiant) {
+            window.addEventListener("scroll", function () {
+                const rect = pdpGiant.getBoundingClientRect();
+                const ratio = Math.max(-1, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height) - 0.5));
+                pdpGiant.style.transform = "translate3d(" + (ratio * -36).toFixed(1) + "px, 0, 0)";
+            }, { passive: true });
+        }
+
+        const pdpCards = Array.from(document.querySelectorAll("#pdpDepthGrid .pdp-depth-card"));
+        const pdpPrev = document.getElementById("pdpDepthPrev");
+        const pdpNext = document.getElementById("pdpDepthNext");
+        let pdpIdx = 1;
+
+        function renderPdpDepth() {
+            pdpCards.forEach(function (c, i) {
+                c.classList.toggle("is-active", i === pdpIdx);
+            });
+        }
+
+        if (pdpPrev) pdpPrev.addEventListener("click", function () {
+            pdpIdx = (pdpIdx - 1 + pdpCards.length) % pdpCards.length;
+            renderPdpDepth();
+        });
+        if (pdpNext) pdpNext.addEventListener("click", function () {
+            pdpIdx = (pdpIdx + 1) % pdpCards.length;
+            renderPdpDepth();
+        });
+
+        const obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".pdp-reveal").forEach(function (el) {
+            obs.observe(el);
+        });
+
         const botonAgregar = document.getElementById("agregarProducto");
+        const feedback = document.getElementById("productFeedback");
+
+        function mostrarMensaje(texto, tipo) {
+            if (!feedback) return;
+            feedback.textContent = texto;
+            feedback.className = "product-feedback " + (tipo || "");
+        }
 
         if (!botonAgregar) return;
 
-        botonAgregar.addEventListener("click", function () {
+        botonAgregar.addEventListener("click", async function () {
+            if (botonAgregar.dataset.clienteAutenticado !== "1") {
+                window.location.href = "{{ url_for('login') }}";
+                return;
+            }
 
             const id = botonAgregar.dataset.productId;
             const nombreProducto = botonAgregar.dataset.productName;
@@ -482,26 +1364,54 @@ producto_id|default('') %}
             const materialElemento = document.getElementById("materialProducto");
 
             if (!id || precioProducto === "") {
-                alert("Este producto todavía no tiene precio e información comercial configurados.");
+                mostrarMensaje("Este producto todavía no tiene precio e información comercial configurados.", "err");
                 return;
             }
 
-            if (typeof window.agregarAlCarrito !== "function") {
-                alert("No se pudo cargar el carrito. Recarga la página e inténtalo nuevamente.");
+            const cantidadNum = parseInt(cantidadElemento ? cantidadElemento.value : "1", 10);
+            if (!cantidadNum || cantidadNum < 1) {
+                mostrarMensaje("Ingresa una cantidad válida.", "err");
                 return;
             }
 
-            window.agregarAlCarrito({
-                id: id,
-                nombre: nombreProducto,
-                referencia: referenciaProducto,
-                precio: Number(precioProducto),
-                cantidad: cantidadElemento.value,
-                acabado: acabadoElemento ? acabadoElemento.value : "",
-                material: materialElemento ? materialElemento.value : "",
-                imagen: imagenPrincipal ? imagenPrincipal.src : ""
-            });
+            if (typeof window.agregarAlCarrito === "function") {
+                window.agregarAlCarrito({
+                    id: id,
+                    nombre: nombreProducto,
+                    referencia: referenciaProducto,
+                    precio: Number(precioProducto),
+                    cantidad: cantidadNum,
+                    acabado: acabadoElemento ? acabadoElemento.value : "",
+                    material: materialElemento ? materialElemento.value : "",
+                    imagen: imagenPrincipal ? imagenPrincipal.src : ""
+                });
+                mostrarMensaje("✓ Producto agregado a tu carrito.", "ok");
+                return;
+            }
 
+            try {
+                const resp = await fetch("{{ url_for('api_agregar_item_carrito') }}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": "{{ csrf_token or '' }}"
+                    },
+                    body: JSON.stringify({
+                        producto_id: parseInt(id, 10),
+                        cantidad: cantidadNum,
+                        acabado: acabadoElemento ? acabadoElemento.value : "",
+                        material: materialElemento ? materialElemento.value : ""
+                    })
+                });
+                const data = await resp.json();
+                if (data.ok) {
+                    mostrarMensaje("✓ Producto agregado a tu carrito.", "ok");
+                } else {
+                    mostrarMensaje(data.error || "No fue posible agregar el producto al carrito.", "err");
+                }
+            } catch (e) {
+                mostrarMensaje("Error de conexión al agregar el producto.", "err");
+            }
         });
 
     });

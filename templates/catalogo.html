@@ -12,13 +12,14 @@ hogar.
     .catalog-page {
         color: #29251f;
         background: #faf9f6;
-        padding-bottom: 70px;
+        padding-bottom: 80px;
+        overflow-x: clip;
     }
 
     .catalog-hero {
         max-width: 1250px;
         margin: auto;
-        padding: 75px 24px 45px;
+        padding: 72px 24px 36px;
         text-align: center;
     }
 
@@ -44,6 +45,360 @@ hogar.
         color: #777168;
         font-size: 15px;
         line-height: 1.8;
+    }
+
+    /* CARRUSEL PRINCIPAL DE AMBIENTES */
+    .showcase-carousel {
+        max-width: 1250px;
+        margin: 0 auto 36px;
+        padding: 0 24px;
+    }
+
+    .showcase-stage {
+        position: relative;
+        min-height: 430px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #191612;
+        color: #fff;
+        box-shadow: 0 18px 45px rgba(41, 37, 31, .16);
+    }
+
+    .showcase-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: translateX(36px) scale(1.02);
+        transition: opacity .55s ease, transform .65s cubic-bezier(.22, .61, .36, 1);
+        pointer-events: none;
+    }
+
+    .showcase-slide.active {
+        position: relative;
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        pointer-events: auto;
+    }
+
+    .showcase-slide img {
+        width: 100%;
+        height: 430px;
+        object-fit: cover;
+        display: block;
+        filter: brightness(.72);
+    }
+
+    .showcase-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(17, 15, 12, .88) 0%, rgba(17, 15, 12, .45) 55%, rgba(17, 15, 12, .12) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 36px 44px;
+        max-width: 640px;
+    }
+
+    .showcase-overlay span {
+        font-size: 11px;
+        letter-spacing: 2.4px;
+        text-transform: uppercase;
+        color: #e5cfa4;
+        font-weight: 700;
+    }
+
+    .showcase-overlay h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(32px, 4.5vw, 50px);
+        line-height: 1.08;
+        margin: 10px 0 12px;
+        color: #fff;
+    }
+
+    .showcase-overlay p {
+        margin: 0 0 22px;
+        color: #ebe4d8;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .showcase-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .showcase-btn-gold {
+        background: #c5a46b;
+        color: #1f1b16;
+        text-decoration: none;
+        padding: 11px 20px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        transition: transform .2s ease, background .2s ease;
+    }
+
+    .showcase-btn-gold:hover {
+        background: #d7b87e;
+        transform: translateY(-2px);
+    }
+
+    .showcase-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 14px;
+    }
+
+    .showcase-nav-group {
+        display: flex;
+        gap: 8px;
+    }
+
+    .showcase-nav-btn {
+        background: #29251f;
+        color: #fff;
+        border: 1px solid #29251f;
+        padding: 9px 16px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background .2s ease, transform .2s ease;
+    }
+
+    .showcase-nav-btn:hover {
+        background: #4b4135;
+        transform: translateY(-1px);
+    }
+
+    .showcase-dots {
+        display: flex;
+        gap: 7px;
+    }
+
+    .showcase-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: none;
+        background: #cfc7ba;
+        cursor: pointer;
+        padding: 0;
+        transition: transform .25s ease, background .25s ease;
+    }
+
+    .showcase-dot.active {
+        background: #b18b45;
+        transform: scale(1.3);
+    }
+
+    /* MÉTRICAS OSCURAS EN FILA */
+    .catalog-metrics {
+        max-width: 1250px;
+        margin: 18px auto 34px;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .metric-box {
+        background: #1d1a16;
+        color: #f7f3ec;
+        border: 1px solid rgba(197, 164, 107, .35);
+        border-radius: 10px;
+        padding: 24px 22px;
+        text-align: center;
+        transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .metric-box:hover {
+        transform: translateY(-4px);
+        border-color: #d7b66f;
+    }
+
+    .metric-box strong {
+        display: block;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 38px;
+        color: #e5cfa4;
+        line-height: 1.05;
+        margin-bottom: 6px;
+    }
+
+    .metric-box span {
+        font-size: 12px;
+        color: #d2cabd;
+        letter-spacing: .5px;
+    }
+
+    /* SECCIÓN DIVIDIDA CON TIPOGRAFÍA MONUMENTAL + SCROLL */
+    .editorial-split {
+        max-width: 1250px;
+        margin: 26px auto 44px;
+        padding: 0 24px;
+    }
+
+    .editorial-card {
+        background: #191612;
+        color: #f6f2ea;
+        border-radius: 12px;
+        padding: 36px;
+        display: grid;
+        grid-template-columns: 1.05fr .95fr;
+        gap: 28px;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .editorial-copy span {
+        color: #e5cfa4;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+
+    .editorial-copy h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(32px, 4vw, 44px);
+        margin: 10px 0 12px;
+        line-height: 1.08;
+    }
+
+    .editorial-copy p {
+        color: #d6cfc2;
+        font-size: 14px;
+        line-height: 1.75;
+        margin: 0 0 20px;
+    }
+
+    .editorial-photo-wrap {
+        border-radius: 10px;
+        overflow: hidden;
+        max-height: 330px;
+    }
+
+    .editorial-photo-wrap img {
+        width: 100%;
+        height: 330px;
+        object-fit: cover;
+        display: block;
+        transition: transform .5s ease;
+    }
+
+    .editorial-card:hover .editorial-photo-wrap img {
+        transform: scale(1.04);
+    }
+
+    .giant-scroll-banner {
+        margin-top: 22px;
+        overflow: hidden;
+        padding: 6px 0;
+    }
+
+    .giant-scroll-text {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(44px, 8vw, 92px);
+        font-weight: 700;
+        line-height: .94;
+        text-transform: uppercase;
+        color: #29251f;
+        letter-spacing: -1px;
+        transform: translate3d(0, 0, 0);
+        transition: transform .12s linear;
+        will-change: transform;
+    }
+
+    .giant-scroll-text em {
+        font-style: normal;
+        color: #b18b45;
+    }
+
+    /* CARRUSEL CON PERSPECTIVA / PROFUNDIDAD */
+    .depth-carousel-wrap {
+        max-width: 1250px;
+        margin: 18px auto 42px;
+        padding: 34px 24px;
+        background: #f1ede5;
+        border-radius: 12px;
+        border: 1px solid #e6dfd3;
+    }
+
+    .depth-track {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        align-items: center;
+        perspective: 1000px;
+    }
+
+    .depth-card {
+        background: #fff;
+        border: 1px solid #e2dbd0;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform .45s cubic-bezier(.22, .61, .36, 1), opacity .45s ease, box-shadow .45s ease;
+        opacity: .72;
+        transform: scale(.94) rotateY(4deg);
+    }
+
+    .depth-card.is-center {
+        opacity: 1;
+        transform: scale(1.02) rotateY(0deg);
+        box-shadow: 0 18px 36px rgba(41, 37, 31, .14);
+        border-color: #c5a46b;
+        z-index: 2;
+    }
+
+    .depth-card img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .depth-card-body {
+        padding: 16px;
+    }
+
+    .depth-card-body small {
+        color: #b18b45;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+
+    .depth-card-body h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 24px;
+        margin: 5px 0 8px;
+    }
+
+    .depth-card-body a {
+        color: #29251f;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: 1px solid #c5a46b;
+        padding-bottom: 2px;
+    }
+
+    /* REVEAL AL HACER SCROLL */
+    .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity .6s ease, transform .6s cubic-bezier(.22, .61, .36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
     }
 
     .catalog-section {
@@ -87,11 +442,12 @@ hogar.
         position: relative;
         min-height: 390px;
         overflow: hidden;
-        border-radius: 5px;
+        border-radius: 8px;
         background: #e9e5de;
         color: white;
         text-decoration: none;
         isolation: isolate;
+        box-shadow: 0 8px 24px rgba(41, 37, 31, .08);
     }
 
     .ambient-card img {
@@ -101,7 +457,7 @@ hogar.
         position: absolute;
         inset: 0;
         object-fit: cover;
-        transition: transform .6s ease;
+        transition: transform .65s ease;
         z-index: -2;
     }
 
@@ -110,8 +466,8 @@ hogar.
         position: absolute;
         inset: 0;
         background: linear-gradient(to top,
-                rgba(0, 0, 0, .78),
-                rgba(0, 0, 0, .04) 75%);
+                rgba(18, 16, 13, .84),
+                rgba(18, 16, 13, .08) 72%);
         z-index: -1;
     }
 
@@ -130,6 +486,7 @@ hogar.
         font-size: 10px;
         letter-spacing: 2px;
         text-transform: uppercase;
+        color: #e5cfa4;
     }
 
     .ambient-info h3 {
@@ -142,6 +499,7 @@ hogar.
         font-size: 13px;
         line-height: 1.6;
         margin: 0 0 15px;
+        color: #f1ece4;
     }
 
     .ambient-link {
@@ -153,22 +511,32 @@ hogar.
         font-weight: 600;
     }
 
+    /* BARRA DE FILTROS Y BÚSQUEDA */
+    .catalog-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin: 24px 0 16px;
+    }
+
     .catalog-filters {
         display: flex;
-        gap: 10px;
+        gap: 9px;
         flex-wrap: wrap;
-        margin: 25px 0 30px;
     }
 
     .catalog-filter {
-        padding: 10px 19px;
+        padding: 10px 18px;
         border: 1px solid #ddd7ce;
-        background: transparent;
+        background: white;
         color: #625c53;
         border-radius: 30px;
         cursor: pointer;
         font-family: inherit;
         font-size: 12px;
+        font-weight: 600;
         transition: .2s;
     }
 
@@ -179,29 +547,96 @@ hogar.
         border-color: #29251f;
     }
 
+    .catalog-search-box {
+        position: relative;
+        width: 310px;
+        max-width: 100%;
+    }
+
+    .catalog-search-input {
+        width: 100%;
+        padding: 11px 16px 11px 38px;
+        border: 1px solid #ddd7ce;
+        border-radius: 30px;
+        background: white;
+        color: #29251f;
+        font-size: 13px;
+        outline: none;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .catalog-search-input:focus {
+        border-color: #b18b45;
+        box-shadow: 0 0 0 3px rgba(177, 139, 69, .12);
+    }
+
+    .catalog-search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #958b7d;
+        font-size: 14px;
+        pointer-events: none;
+    }
+
+    .catalog-status-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #ebe5dc;
+        font-size: 12px;
+        color: #777168;
+    }
+
+    .catalog-reset-btn {
+        background: none;
+        border: none;
+        color: #947447;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: underline;
+        padding: 0;
+    }
+
     .product-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 25px;
+        gap: 26px;
     }
 
     .product-card {
         background: white;
-        border: 1px solid #eeeae4;
+        border: 1px solid #ebe5dc;
+        border-radius: 8px;
         overflow: hidden;
-        transition: transform .25s, box-shadow .25s;
+        display: flex;
+        flex-direction: column;
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
 
     .product-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, .07);
+        transform: translateY(-5px);
+        box-shadow: 0 16px 36px rgba(41, 37, 31, .09);
+        border-color: #d8ccb9;
     }
 
     .product-image {
-        height: 270px;
+        height: 280px;
         position: relative;
         overflow: hidden;
-        background: #eeeae4;
+        background: #efeae2;
+    }
+
+    .product-image a.product-image-link {
+        display: block;
+        width: 100%;
+        height: 100%;
     }
 
     .product-image img {
@@ -209,26 +644,158 @@ hogar.
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform .4s ease;
+        transition: transform .5s ease;
     }
 
     .product-card:hover .product-image img {
-        transform: scale(1.04);
+        transform: scale(1.05);
     }
 
-    .product-image-empty {
-        height: 100%;
+    .product-badges {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 4;
         display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #958b7d;
-        font-size: 12px;
+        flex-direction: column;
+        gap: 6px;
+        pointer-events: none;
+    }
+
+    .product-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 700;
         letter-spacing: 1px;
         text-transform: uppercase;
     }
 
+    .product-badge.featured {
+        background: #29251f;
+        color: #e5cfa4;
+    }
+
+    .product-badge.offer {
+        background: #b18b45;
+        color: white;
+    }
+
+    .product-badge.soldout {
+        background: rgba(156, 53, 45, .92);
+        color: white;
+    }
+
+    .product-ref-tag {
+        position: absolute;
+        bottom: 12px;
+        left: 14px;
+        z-index: 4;
+        background: rgba(255, 255, 255, .9);
+        color: #5b5348;
+        font-size: 10px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        letter-spacing: .5px;
+    }
+
+    /* U-02 | FAVORITOS */
+    .favorite-form {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 5;
+        margin: 0;
+    }
+
+    .favorite-button {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, .75);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .94);
+        color: #655c50;
+        cursor: pointer;
+        font-size: 22px;
+        line-height: 1;
+        transition: background .2s ease, color .2s ease, transform .2s ease, border-color .2s ease;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
+    }
+
+    .favorite-button:hover {
+        transform: scale(1.09);
+        border-color: #b69a78;
+        color: #a17b45;
+    }
+
+    .favorite-button.is-favorite {
+        background: #29251f;
+        border-color: #b69a78;
+        color: #d7b66f;
+    }
+
+    .favorite-button:focus-visible {
+        outline: 3px solid #b69a78;
+        outline-offset: 4px;
+    }
+
+    .favorite-login-link {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 5;
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, .75);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .94);
+        color: #655c50;
+        text-decoration: none;
+        font-size: 22px;
+        line-height: 1;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
+        transition: transform .2s ease, color .2s ease;
+    }
+
+    .favorite-login-link:hover {
+        transform: scale(1.09);
+        color: #a17b45;
+    }
+
+    .favorite-heading-link {
+        display: inline-block;
+        margin-top: 10px;
+        color: #947447;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+    .favorite-heading-link:hover {
+        color: #29251f;
+        text-decoration: underline;
+    }
+
     .product-content {
         padding: 22px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .product-meta-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
     }
 
     .product-category {
@@ -239,46 +806,149 @@ hogar.
         font-weight: 700;
     }
 
+    .product-stock-pill {
+        font-size: 10px;
+        color: #4a7856;
+        background: #edf6ef;
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .product-stock-pill.low {
+        color: #9c6b21;
+        background: #fdf4e4;
+    }
+
+    .product-stock-pill.none {
+        color: #9c352d;
+        background: #fcebea;
+    }
+
     .product-content h3 {
         font-family: 'Cormorant Garamond', serif;
         font-size: 27px;
+        line-height: 1.15;
         margin: 9px 0;
+        color: #29251f;
+    }
+
+    .product-content h3 a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .product-content h3 a:hover {
+        color: #947447;
     }
 
     .product-description {
         color: #777168;
         font-size: 13px;
-        line-height: 1.7;
-        min-height: 44px;
+        line-height: 1.65;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 42px;
     }
 
     .product-bottom {
+        margin-top: auto;
+        border-top: 1px solid #eeeae4;
+        padding-top: 16px;
+        padding-bottom: 2px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
-        border-top: 1px solid #eeeae4;
-        padding-top: 17px;
-        margin-top: 18px;
+        gap: 10px;
+    }
+
+    .product-price-wrap {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-old-price {
+        font-size: 11px;
+        color: #9b9286;
+        text-decoration: line-through;
     }
 
     .product-price {
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 700;
+        color: #29251f;
+    }
+
+    .product-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .product-cart-btn {
+        background: #f3ede2;
+        color: #29251f;
+        border: 1px solid #d9cbb3;
+        padding: 10px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: .2s;
+    }
+
+    .product-cart-btn:hover:not(:disabled) {
+        background: #c5a46b;
+        border-color: #c5a46b;
+        color: #1f1c17;
+    }
+
+    .product-cart-btn:disabled {
+        opacity: .45;
+        cursor: not-allowed;
     }
 
     .product-detail-link {
         background: #29251f;
         color: white;
-        padding: 11px 15px;
+        padding: 10px 14px;
         text-decoration: none;
         font-size: 11px;
-        border-radius: 3px;
+        font-weight: 600;
+        border-radius: 4px;
         white-space: nowrap;
+        transition: background .2s;
     }
 
     .product-detail-link:hover {
         background: #514637;
+    }
+
+    .catalog-toast {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 999;
+        background: #29251f;
+        color: #f5f0e8;
+        border: 1px solid #c5a46b;
+        padding: 13px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .25);
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .catalog-toast.visible {
+        opacity: 1;
+        transform: translateY(0);
     }
 
     .empty-catalog {
@@ -287,6 +957,7 @@ hogar.
         text-align: center;
         background: white;
         border: 1px solid #eeeae4;
+        border-radius: 8px;
         color: #777168;
         line-height: 1.8;
     }
@@ -300,6 +971,7 @@ hogar.
         color: #9c352d;
         font-size: 13px;
         line-height: 1.6;
+        border-radius: 6px;
     }
 
     .catalog-cta {
@@ -309,6 +981,7 @@ hogar.
         text-align: center;
         background: #29251f;
         color: white;
+        border-radius: 8px;
     }
 
     .catalog-cta h2 {
@@ -332,13 +1005,20 @@ hogar.
         text-decoration: none;
         font-size: 12px;
         font-weight: 700;
+        border-radius: 4px;
     }
 
-    @media(max-width: 900px) {
+    @media(max-width: 960px) {
 
         .ambient-grid,
-        .product-grid {
+        .product-grid,
+        .catalog-metrics,
+        .depth-track {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .editorial-card {
+            grid-template-columns: 1fr;
         }
     }
 
@@ -348,13 +1028,19 @@ hogar.
         }
 
         .ambient-grid,
-        .product-grid {
+        .product-grid,
+        .catalog-metrics,
+        .depth-track {
             grid-template-columns: 1fr;
         }
 
         .ambient-card,
         .ambient-card img {
             min-height: 340px;
+        }
+
+        .showcase-overlay {
+            padding: 24px;
         }
 
         .catalog-section-heading h2 {
@@ -370,6 +1056,34 @@ hogar.
 {% endblock %}
 
 {% block content %}
+{% macro foto_mueble(producto) -%}
+{%- if producto.imagen -%}
+{{ producto.imagen }}
+{%- else -%}
+{%- set clave = ((producto.nombre or '') ~ ' ' ~ (producto.categoria or '') ~ ' ' ~ (producto.categoria_slug or
+''))|lower -%}
+{%- if 'cocina' in clave or 'alacena' in clave or 'isla' in clave or 'gabinete' in clave -%}
+https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85
+{%- elif 'cama' in clave or 'cabecero' in clave or 'alcoba' in clave or 'habitacion' in clave or 'habitación' in clave
+or 'nocher' in clave -%}
+https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85
+{%- elif 'closet' in clave or 'clóset' in clave or 'armario' in clave or 'ropero' in clave or 'vestier' in clave -%}
+https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=85
+{%- elif 'silla' in clave or 'poltrona' in clave or 'butaca' in clave or 'taburete' in clave -%}
+https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85
+{%- elif 'comedor' in clave or 'mesa' in clave or 'aparador' in clave or 'buffet' in clave -%}
+https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=900&q=85
+{%- elif 'escritorio' in clave or 'oficina' in clave or 'estudio' in clave or 'biblioteca' in clave or 'estante' in
+clave -%}
+https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=900&q=85
+{%- elif 'tv' in clave or 'centro de entretenimiento' in clave or 'consola' in clave or 'rack' in clave -%}
+https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=900&q=85
+{%- else -%}
+https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85
+{%- endif -%}
+{%- endif -%}
+{%- endmacro %}
+
 <div class="catalog-page">
 
     <section class="catalog-hero">
@@ -387,6 +1101,157 @@ hogar.
         </p>
     </section>
 
+    <!-- CARRUSEL ANIMADO DE AMBIENTES -->
+    <section class="showcase-carousel reveal-on-scroll" aria-label="Destacados de colección">
+        <div class="showcase-stage">
+            <article class="showcase-slide active">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+                    alt="Sala contemporánea Salomé">
+                <div class="showcase-overlay">
+                    <span>Colección Destacada · Salas</span>
+                    <h2>Confort cálido para recibir y compartir</h2>
+                    <p>Diseños modulares, telas suaves y maderas nobles pensadas para dar presencia y calidez a tu sala.
+                    </p>
+                    <div class="showcase-actions">
+                        <a href="#productos" class="showcase-btn-gold js-jump-category" data-category="sala">Ver muebles
+                            de sala →</a>
+                        <a href="{{ url_for('personalizar') }}" class="showcase-nav-btn">Pedir a medida</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="showcase-slide">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85"
+                    alt="Habitación principal Salomé">
+                <div class="showcase-overlay">
+                    <span>Colección Destacada · Habitaciones</span>
+                    <h2>Habitaciones serenas con acabados a medida</h2>
+                    <p>Camas, cabeceros y piezas de descanso equilibradas para transformar tu alcoba en un refugio.</p>
+                    <div class="showcase-actions">
+                        <a href="#productos" class="showcase-btn-gold js-jump-category" data-category="habitacion">Ver
+                            habitaciones →</a>
+                        <a href="{{ url_for('personalizar') }}" class="showcase-nav-btn">Pedir a medida</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="showcase-slide">
+                <img src="https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=1400&q=85"
+                    alt="Comedor moderno Salomé">
+                <div class="showcase-overlay">
+                    <span>Colección Destacada · Comedores</span>
+                    <h2>Mesas y sillas que unen cada encuentro</h2>
+                    <p>Proporciones firmes y detalles artesanales para comedores funcionales y elegantes.</p>
+                    <div class="showcase-actions">
+                        <a href="#productos" class="showcase-btn-gold js-jump-category" data-category="comedor">Ver
+                            comedores →</a>
+                        <a href="{{ url_for('personalizar') }}" class="showcase-nav-btn">Pedir a medida</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="showcase-controls">
+            <div class="showcase-nav-group">
+                <button type="button" class="showcase-nav-btn" id="heroPrev">← Anterior</button>
+                <button type="button" class="showcase-nav-btn" id="heroNext">Siguiente →</button>
+            </div>
+            <div class="showcase-dots" id="heroDots" aria-label="Indicadores del carrusel">
+                <button type="button" class="showcase-dot active" data-slide="0" aria-label="Diapositiva 1"></button>
+                <button type="button" class="showcase-dot" data-slide="1" aria-label="Diapositiva 2"></button>
+                <button type="button" class="showcase-dot" data-slide="2" aria-label="Diapositiva 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TARJETAS DE DESTACADOS EN FILA -->
+    <section class="catalog-metrics reveal-on-scroll" aria-label="Diferenciales de Salomé Muebles">
+        <div class="metric-box">
+            <strong>{{ productos|length }}+</strong>
+            <span>Diseños activos en colección</span>
+        </div>
+        <div class="metric-box">
+            <strong>A Medida</strong>
+            <span>Adaptación de medidas y acabados</span>
+        </div>
+        <div class="metric-box">
+            <strong>Calidad</strong>
+            <span>Selección cuidada para cada espacio</span>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DIVIDIDA + TIPOGRAFÍA MONUMENTAL CON SCROLL -->
+    <section class="editorial-split reveal-on-scroll">
+        <div class="editorial-card">
+            <div class="editorial-copy">
+                <span>Experiencia Salomé Muebles</span>
+                <h2>Haz crecer el estilo de tu hogar</h2>
+                <p>
+                    Cada ambiente combina estética, comodidad y funcionalidad para que elijas piezas listas
+                    o solicites ajustes pensados según tus espacios.
+                </p>
+                <a href="{{ url_for('personalizar') }}" class="showcase-btn-gold">Solicitar diseño personalizado →</a>
+            </div>
+            <div class="editorial-photo-wrap">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Iluminación y mobiliario interior Salomé" loading="lazy">
+            </div>
+        </div>
+
+        <div class="giant-scroll-banner">
+            <div class="giant-scroll-text" id="giantScrollText">
+                LLEVA TU <em>ESPACIO</em><br>AL SIGUIENTE NIVEL
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRUSEL DE PROFUNDIDAD / PERSPECTIVA -->
+    <section class="depth-carousel-wrap reveal-on-scroll" aria-label="Explora ambientes en profundidad">
+        <div class="catalog-section-heading" style="margin-bottom: 18px;">
+            <span>Vista en perspectiva</span>
+            <h2>Ambientes destacados del momento</h2>
+        </div>
+
+        <div class="depth-track" id="depthTrack">
+            <article class="depth-card" data-category="cocina">
+                <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85"
+                    alt="Cocinas" loading="lazy">
+                <div class="depth-card-body">
+                    <small>Espacio funcional</small>
+                    <h3>Cocinas</h3>
+                    <a href="#productos" class="js-jump-category" data-category="cocina">Filtrar colección →</a>
+                </div>
+            </article>
+
+            <article class="depth-card is-center" data-category="sala">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+                    alt="Salas" loading="lazy">
+                <div class="depth-card-body">
+                    <small>Espacio principal</small>
+                    <h3>Salas</h3>
+                    <a href="#productos" class="js-jump-category" data-category="sala">Filtrar colección →</a>
+                </div>
+            </article>
+
+            <article class="depth-card" data-category="oficina">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+                    alt="Estudios y oficinas" loading="lazy">
+                <div class="depth-card-body">
+                    <small>Espacio de enfoque</small>
+                    <h3>Estudios y oficinas</h3>
+                    <a href="#productos" class="js-jump-category" data-category="oficina">Filtrar colección →</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="showcase-controls" style="margin-top: 18px;">
+            <div class="showcase-nav-group">
+                <button type="button" class="showcase-nav-btn" id="depthPrev">← Anterior</button>
+                <button type="button" class="showcase-nav-btn" id="depthNext">Siguiente →</button>
+            </div>
+        </div>
+    </section>
+
     {% if error_catalogo %}
     <div class="catalog-error">
         En este momento no fue posible cargar los productos.
@@ -395,7 +1260,7 @@ hogar.
     {% endif %}
 
     <!-- AMBIENTES -->
-    <section class="catalog-section">
+    <section class="catalog-section reveal-on-scroll">
 
         <div class="catalog-section-heading">
             <span>Explora por espacios</span>
@@ -409,7 +1274,7 @@ hogar.
 
         <div class="ambient-grid">
 
-            <a href="#productos" class="ambient-card" data-category="salas">
+            <a href="#productos" class="ambient-card" data-category="sala">
                 <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
                     alt="Inspiración de sala contemporánea" loading="lazy">
 
@@ -423,7 +1288,7 @@ hogar.
                 </div>
             </a>
 
-            <a href="#productos" class="ambient-card" data-category="habitaciones">
+            <a href="#productos" class="ambient-card" data-category="habitacion">
                 <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85"
                     alt="Inspiración de habitación" loading="lazy">
 
@@ -437,7 +1302,7 @@ hogar.
                 </div>
             </a>
 
-            <a href="#productos" class="ambient-card" data-category="comedores">
+            <a href="#productos" class="ambient-card" data-category="comedor">
                 <img src="https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=1000&q=85"
                     alt="Inspiración de comedor" loading="lazy">
 
@@ -451,9 +1316,9 @@ hogar.
                 </div>
             </a>
 
-            <a href="#productos" class="ambient-card" data-category="cocinas">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
-                    alt="Inspiración de cocina" loading="lazy">
+            <a href="#productos" class="ambient-card" data-category="cocina">
+                <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85"
+                    alt="Inspiración de cocina integral y mobiliario" loading="lazy">
 
                 <div class="ambient-info">
                     <span>Descubre el espacio</span>
@@ -465,7 +1330,7 @@ hogar.
                 </div>
             </a>
 
-            <a href="#productos" class="ambient-card" data-category="oficinas">
+            <a href="#productos" class="ambient-card" data-category="oficina">
                 <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
                     alt="Inspiración de oficina" loading="lazy">
 
@@ -497,7 +1362,7 @@ hogar.
     </section>
 
     <!-- PRODUCTOS -->
-    <section class="catalog-section" id="productos">
+    <section class="catalog-section reveal-on-scroll" id="productos">
 
         <div class="catalog-section-heading">
             <span>Descubre nuestros muebles</span>
@@ -507,50 +1372,149 @@ hogar.
                 Encuentra piezas individuales para complementar
                 tu hogar y construir ambientes a tu gusto.
             </p>
+
+            {% if g.usuario and g.rol == "cliente" %}
+            <p>
+                <a class="favorite-heading-link" href="{{ url_for('favoritos_cliente') }}">
+                    ♥ Ver mis productos favoritos
+                </a>
+            </p>
+            {% endif %}
         </div>
 
-        <!-- FILTROS DINÁMICOS DESDE SUPABASE -->
-        <div class="catalog-filters">
+        <!-- FILTROS DINÁMICOS Y BUSCADOR -->
+        <div class="catalog-toolbar">
+            <div class="catalog-filters">
 
-            <button type="button" class="catalog-filter active" data-filter="todos">
-                Todos
+                <button type="button" class="catalog-filter active" data-filter="todos">
+                    Todos ({{ productos|length }})
+                </button>
+
+                {% for categoria in categorias %}
+                <button type="button" class="catalog-filter" data-filter="{{ categoria.slug|lower }}">
+                    {{ categoria.nombre }}
+                </button>
+                {% endfor %}
+
+            </div>
+
+            <div class="catalog-search-box">
+                <span class="catalog-search-icon" aria-hidden="true">⌕</span>
+                <input type="search" id="catalogSearch" class="catalog-search-input"
+                    placeholder="Buscar mueble, cocina, silla, cama..." aria-label="Buscar muebles en el catálogo">
+            </div>
+        </div>
+
+        <div class="catalog-status-bar">
+            <span id="catalogCounter">Mostrando {{ productos|length }} de {{ productos|length }} diseños</span>
+            <button type="button" id="catalogReset" class="catalog-reset-btn" style="display:none;">
+                Ver toda la colección
             </button>
-
-            {% for categoria in categorias %}
-            <button type="button" class="catalog-filter" data-filter="{{ categoria.slug|lower }}">
-                {{ categoria.nombre }}
-            </button>
-            {% endfor %}
-
         </div>
 
         <!-- PRODUCTOS DINÁMICOS DESDE SUPABASE -->
         <div class="product-grid" id="productGrid">
 
             {% for producto in productos %}
+            {% set stock_num = producto.stock|default(0, true)|int %}
+            {% set texto_busqueda = ((producto.nombre or '') ~ ' ' ~ (producto.categoria or '') ~ ' ' ~
+            (producto.categoria_slug or '') ~ ' ' ~ (producto.descripcion or '') ~ ' ' ~ (producto.referencia or
+            ''))|lower %}
 
-            <article class="product-card" data-category="{{ producto.categoria_slug|default('otros', true)|lower }}">
+            <article class="product-card reveal-on-scroll"
+                data-category="{{ producto.categoria_slug|default('otros', true)|lower }}"
+                data-search="{{ texto_busqueda }}">
 
                 <div class="product-image">
 
-                    {% if producto.imagen %}
-                    <img src="{{ producto.imagen }}" alt="{{ producto.nombre|default('Mueble Salomé') }}"
-                        loading="lazy">
-                    {% else %}
-                    <div class="product-image-empty">
-                        Imagen próximamente
+                    <div class="product-badges">
+                        {% if stock_num <= 0 %} <span class="product-badge soldout">Agotado</span>
+                            {% elif producto.destacado %}
+                            <span class="product-badge featured">Destacado</span>
+                            {% endif %}
+
+                            {% if producto.precio_anterior and producto.precio and (producto.precio_anterior|float >
+                            producto.precio|float) %}
+                            <span class="product-badge offer">Oferta</span>
+                            {% endif %}
                     </div>
+
+                    <a class="product-image-link" href="{{ url_for('producto', id=producto.id) }}">
+                        <img src="{{ foto_mueble(producto) }}" alt="{{ producto.nombre|default('Mueble Salomé') }}"
+                            data-fallback-key="{{ texto_busqueda }}" loading="lazy">
+                    </a>
+
+                    {% if not producto.imagen %}
+                    <span class="product-ref-tag">Referencia visual</span>
+                    {% endif %}
+
+                    <!-- U-02: FAVORITOS PARA CLIENTES AUTENTICADOS -->
+                    {% if g.usuario and g.rol == "cliente" %}
+
+                    {% if producto.id|int in favoritos_ids|default([]) %}
+
+                    <form class="favorite-form" action="{{ url_for('eliminar_favorito', producto_id=producto.id) }}"
+                        method="POST">
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <input type="hidden" name="origen" value="catalogo">
+
+                        <button type="submit" class="favorite-button is-favorite"
+                            aria-label="Quitar {{ producto.nombre }} de favoritos" title="Quitar de favoritos">
+                            ♥
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                    <form class="favorite-form" action="{{ url_for('agregar_favorito', producto_id=producto.id) }}"
+                        method="POST">
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <input type="hidden" name="origen" value="catalogo">
+
+                        <button type="submit" class="favorite-button"
+                            aria-label="Agregar {{ producto.nombre }} a favoritos" title="Agregar a favoritos">
+                            ♡
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                    {% elif not g.usuario %}
+
+                    <a class="favorite-login-link" href="{{ url_for('login') }}"
+                        aria-label="Inicia sesión para guardar {{ producto.nombre }} en favoritos"
+                        title="Inicia sesión para guardar favoritos">
+                        ♡
+                    </a>
+
                     {% endif %}
 
                 </div>
 
                 <div class="product-content">
 
-                    <span class="product-category">
-                        {{ producto.categoria|default('Colección Salomé') }}
-                    </span>
+                    <div class="product-meta-top">
+                        <span class="product-category">
+                            {{ producto.categoria|default('Colección Salomé') }}
+                        </span>
 
-                    <h3>{{ producto.nombre }}</h3>
+                        {% if stock_num <= 0 %} <span class="product-stock-pill none">Sin stock</span>
+                            {% elif stock_num <= 5 %} <span class="product-stock-pill low">Últimas {{ stock_num
+                                }}</span>
+                                {% else %}
+                                <span class="product-stock-pill">Disponible</span>
+                                {% endif %}
+                    </div>
+
+                    <h3>
+                        <a href="{{ url_for('producto', id=producto.id) }}">
+                            {{ producto.nombre }}
+                        </a>
+                    </h3>
 
                     <p class="product-description">
                         {{ producto.descripcion|default('Descubre los detalles de este diseño.') }}
@@ -558,19 +1522,35 @@ hogar.
 
                     <div class="product-bottom">
 
-                        <span class="product-price">
-
-                            {% if producto.precio is defined and producto.precio is not none %}
-                            ${{ "{:,.0f}".format(producto.precio|float) }} COP
-                            {% else %}
-                            Consultar precio
+                        <div class="product-price-wrap">
+                            {% if producto.precio_anterior and producto.precio and (producto.precio_anterior|float >
+                            producto.precio|float) %}
+                            <span class="product-old-price">
+                                ${{ "{:,.0f}".format(producto.precio_anterior|float) }} COP
+                            </span>
                             {% endif %}
 
-                        </span>
+                            <span class="product-price">
+                                {% if producto.precio is defined and producto.precio is not none %}
+                                ${{ "{:,.0f}".format(producto.precio|float) }} COP
+                                {% else %}
+                                Consultar precio
+                                {% endif %}
+                            </span>
+                        </div>
 
-                        <a class="product-detail-link" href="{{ url_for('producto', id=producto.id) }}">
-                            Ver producto →
-                        </a>
+                        <div class="product-actions">
+                            {% if g.usuario and g.rol == "cliente" %}
+                            <button type="button" class="product-cart-btn js-add-cart" data-id="{{ producto.id }}"
+                                data-nombre="{{ producto.nombre }}" {% if stock_num <=0 %}disabled{% endif %}>
+                                + Carrito
+                            </button>
+                            {% endif %}
+
+                            <a class="product-detail-link" href="{{ url_for('producto', id=producto.id) }}">
+                                Ver →
+                            </a>
+                        </div>
 
                     </div>
 
@@ -591,12 +1571,18 @@ hogar.
 
             {% endfor %}
 
+            <div class="empty-catalog" id="emptyFilterMessage" style="display:none;">
+                <strong>No encontramos muebles con ese criterio.</strong>
+                <br>
+                Prueba con otra categoría o limpia el filtro para ver toda la colección Salomé.
+            </div>
+
         </div>
 
     </section>
 
     <!-- DISEÑO PERSONALIZADO -->
-    <section class="catalog-cta">
+    <section class="catalog-cta reveal-on-scroll">
 
         <h2>Tu hogar merece algo único</h2>
 
@@ -612,6 +1598,8 @@ hogar.
     </section>
 
 </div>
+
+<div class="catalog-toast" id="catalogToast" role="status" aria-live="polite"></div>
 {% endblock %}
 
 {% block extra_js %}
@@ -620,40 +1608,252 @@ hogar.
 
         const filtros = document.querySelectorAll(".catalog-filter");
         const productos = document.querySelectorAll(".product-card");
-        const ambientes = document.querySelectorAll(".ambient-card");
+        const ambientes = document.querySelectorAll(".ambient-card[data-category]");
+        const buscador = document.getElementById("catalogSearch");
+        const contador = document.getElementById("catalogCounter");
+        const btnReset = document.getElementById("catalogReset");
+        const mensajeVacio = document.getElementById("emptyFilterMessage");
+        const toast = document.getElementById("catalogToast");
 
-        function aplicarFiltro(categoria) {
+        let categoriaActiva = "todos";
+        let coincidenciaFlexible = false;
+
+        function mostrarToast(texto) {
+            if (!toast) return;
+            toast.textContent = texto;
+            toast.classList.add("visible");
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(function () {
+                toast.classList.remove("visible");
+            }, 3200);
+        }
+
+        function imagenPorTipo(clave) {
+            const c = (clave || "").toLowerCase();
+            if (c.includes("cocina") || c.includes("alacena") || c.includes("isla") || c.includes("gabinete")) {
+                return "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85";
+            }
+            if (c.includes("cama") || c.includes("cabecero") || c.includes("alcoba") || c.includes("habitacion") || c.includes("habitación") || c.includes("nocher")) {
+                return "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85";
+            }
+            if (c.includes("closet") || c.includes("clóset") || c.includes("armario") || c.includes("ropero") || c.includes("vestier")) {
+                return "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=85";
+            }
+            if (c.includes("silla") || c.includes("poltrona") || c.includes("butaca") || c.includes("taburete")) {
+                return "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85";
+            }
+            if (c.includes("comedor") || c.includes("mesa") || c.includes("aparador") || c.includes("buffet")) {
+                return "https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=900&q=85";
+            }
+            if (c.includes("escritorio") || c.includes("oficina") || c.includes("estudio") || c.includes("biblioteca") || c.includes("estante")) {
+                return "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=900&q=85";
+            }
+            return "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85";
+        }
+
+        document.querySelectorAll(".product-image img").forEach(function (img) {
+            img.addEventListener("error", function () {
+                if (this.dataset.fallbackApplied === "1") return;
+                this.dataset.fallbackApplied = "1";
+                this.src = imagenPorTipo(this.dataset.fallbackKey);
+            });
+        });
+
+        function renderizarCatalogo() {
+            const termino = (buscador ? buscador.value : "").trim().toLowerCase();
+            let visibles = 0;
 
             filtros.forEach(function (boton) {
-                boton.classList.toggle(
-                    "active",
-                    boton.dataset.filter === categoria
-                );
+                const filtroBtn = boton.dataset.filter || "";
+                const activo = coincidenciaFlexible
+                    ? (categoriaActiva !== "todos" && filtroBtn.includes(categoriaActiva))
+                    : (filtroBtn === categoriaActiva);
+                boton.classList.toggle("active", activo);
             });
 
             productos.forEach(function (producto) {
+                const catProd = producto.dataset.category || "";
+                const textoProd = producto.dataset.search || "";
 
-                const coincide =
-                    categoria === "todos" ||
-                    producto.dataset.category === categoria;
+                let coincideCat = false;
+                if (categoriaActiva === "todos") {
+                    coincideCat = true;
+                } else if (coincidenciaFlexible) {
+                    coincideCat = catProd.includes(categoriaActiva) || textoProd.includes(categoriaActiva);
+                } else {
+                    coincideCat = catProd === categoriaActiva;
+                }
 
-                producto.style.display = coincide ? "" : "none";
+                const coincideTexto = !termino || textoProd.includes(termino);
+                const mostrar = coincideCat && coincideTexto;
+
+                producto.style.display = mostrar ? "" : "none";
+                if (mostrar) visibles++;
             });
+
+            if (contador) {
+                contador.textContent = "Mostrando " + visibles + " de " + productos.length + " diseños";
+            }
+
+            const hayFiltroActivo = categoriaActiva !== "todos" || termino.length > 0;
+            if (btnReset) {
+                btnReset.style.display = hayFiltroActivo ? "inline-block" : "none";
+            }
+
+            if (mensajeVacio && productos.length > 0) {
+                mensajeVacio.style.display = visibles === 0 ? "block" : "none";
+            }
+        }
+
+        function aplicarFiltroCategoria(categoria) {
+            if (!categoria) return;
+            categoriaActiva = categoria;
+            coincidenciaFlexible = true;
+            renderizarCatalogo();
         }
 
         filtros.forEach(function (boton) {
             boton.addEventListener("click", function () {
-                aplicarFiltro(boton.dataset.filter);
+                categoriaActiva = boton.dataset.filter || "todos";
+                coincidenciaFlexible = false;
+                renderizarCatalogo();
             });
         });
 
         ambientes.forEach(function (ambiente) {
             ambiente.addEventListener("click", function () {
+                aplicarFiltroCategoria(ambiente.dataset.category);
+            });
+        });
 
-                const categoria = ambiente.dataset.category;
+        document.querySelectorAll(".js-jump-category").forEach(function (enlace) {
+            enlace.addEventListener("click", function () {
+                aplicarFiltroCategoria(this.dataset.category);
+            });
+        });
 
-                if (categoria) {
-                    aplicarFiltro(categoria);
+        if (buscador) {
+            buscador.addEventListener("input", renderizarCatalogo);
+        }
+
+        if (btnReset) {
+            btnReset.addEventListener("click", function () {
+                categoriaActiva = "todos";
+                coincidenciaFlexible = false;
+                if (buscador) buscador.value = "";
+                renderizarCatalogo();
+            });
+        }
+
+        /* CARRUSEL SUPERIOR */
+        const slides = document.querySelectorAll(".showcase-slide");
+        const dots = document.querySelectorAll(".showcase-dot");
+        const btnPrev = document.getElementById("heroPrev");
+        const btnNext = document.getElementById("heroNext");
+        let slideIndex = 0;
+
+        function irASlide(idx) {
+            if (!slides.length) return;
+            slideIndex = (idx + slides.length) % slides.length;
+            slides.forEach(function (s, i) {
+                s.classList.toggle("active", i === slideIndex);
+            });
+            dots.forEach(function (d, i) {
+                d.classList.toggle("active", i === slideIndex);
+            });
+        }
+
+        if (btnPrev) btnPrev.addEventListener("click", function () { irASlide(slideIndex - 1); });
+        if (btnNext) btnNext.addEventListener("click", function () { irASlide(slideIndex + 1); });
+        dots.forEach(function (dot) {
+            dot.addEventListener("click", function () {
+                irASlide(parseInt(this.dataset.slide || "0", 10));
+            });
+        });
+
+        /* CARRUSEL EN PROFUNDIDAD */
+        const depthCards = Array.from(document.querySelectorAll("#depthTrack .depth-card"));
+        const depthPrev = document.getElementById("depthPrev");
+        const depthNext = document.getElementById("depthNext");
+        let depthCenter = 1;
+
+        function actualizarProfundidad() {
+            if (!depthCards.length) return;
+            depthCards.forEach(function (card, idx) {
+                card.classList.toggle("is-center", idx === depthCenter);
+            });
+        }
+
+        if (depthPrev) {
+            depthPrev.addEventListener("click", function () {
+                depthCenter = (depthCenter - 1 + depthCards.length) % depthCards.length;
+                actualizarProfundidad();
+            });
+        }
+        if (depthNext) {
+            depthNext.addEventListener("click", function () {
+                depthCenter = (depthCenter + 1) % depthCards.length;
+                actualizarProfundidad();
+            });
+        }
+
+        /* DESPLAZAMIENTO SUAVE DE TIPOGRAFÍA MONUMENTAL CON SCROLL */
+        const giantText = document.getElementById("giantScrollText");
+        if (giantText) {
+            window.addEventListener("scroll", function () {
+                const rect = giantText.getBoundingClientRect();
+                const progreso = Math.max(-1, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height) - 0.5));
+                giantText.style.transform = "translate3d(" + (progreso * -42).toFixed(1) + "px, 0, 0)";
+            }, { passive: true });
+        }
+
+        /* REVEAL AL HACER SCROLL */
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal-on-scroll").forEach(function (el) {
+            observer.observe(el);
+        });
+
+        /* AGREGAR AL CARRITO */
+        const csrfToken = "{{ csrf_token or '' }}";
+        document.querySelectorAll(".js-add-cart").forEach(function (boton) {
+            boton.addEventListener("click", async function () {
+                const id = this.dataset.id;
+                const nombre = this.dataset.nombre || "Mueble";
+                const textoOriginal = this.textContent;
+                this.disabled = true;
+                this.textContent = "...";
+
+                try {
+                    const respuesta = await fetch("{{ url_for('api_agregar_item_carrito') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": csrfToken
+                        },
+                        body: JSON.stringify({
+                            producto_id: parseInt(id, 10),
+                            cantidad: 1
+                        })
+                    });
+                    const data = await respuesta.json();
+                    if (data.ok) {
+                        mostrarToast("✓ " + nombre + " agregado a tu carrito.");
+                    } else {
+                        mostrarToast(data.error || "No fue posible agregar el producto.");
+                    }
+                } catch (err) {
+                    mostrarToast("Error de conexión al actualizar el carrito.");
+                } finally {
+                    this.disabled = false;
+                    this.textContent = textoOriginal;
                 }
             });
         });

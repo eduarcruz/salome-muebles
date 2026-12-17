@@ -17,6 +17,15 @@
         color: var(--ink);
     }
 
+    .account-flash {
+        padding: 14px 18px;
+        margin-bottom: 22px;
+        background: #fbf6ed;
+        border-left: 3px solid var(--gold);
+        color: var(--ink);
+        font-size: 13px;
+    }
+
     .account-hero {
         position: relative;
         min-height: 330px;
@@ -147,6 +156,72 @@
         margin-top: 20px;
     }
 
+    .account-orders {
+        margin-top: 38px;
+        background: #fff;
+        border: 1px solid #eae4d9;
+        padding: 32px;
+    }
+
+    .account-orders h2 {
+        font-family: Georgia, serif;
+        font-size: 28px;
+        font-weight: 400;
+        margin: 0 0 8px;
+    }
+
+    .account-orders>p {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 22px;
+    }
+
+    .account-orders-wrap {
+        overflow-x: auto;
+    }
+
+    .account-orders-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 560px;
+    }
+
+    .account-orders-table th,
+    .account-orders-table td {
+        padding: 13px 10px;
+        border-bottom: 1px solid #eee8e0;
+        text-align: left;
+        font-size: 13px;
+    }
+
+    .account-orders-table th {
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+    }
+
+    .order-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #f5ead8;
+        color: #765a32;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .order-link {
+        color: #9b7b49;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .order-link:hover {
+        text-decoration: underline;
+    }
+
     .account-feature {
         margin-top: 35px;
         display: grid;
@@ -264,12 +339,21 @@
 
 <div class="salome-account">
 
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+    {% for categoria, mensaje in mensajes %}
+    <div class="account-flash" role="status">{{ mensaje }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
     <section class="account-hero">
         <div class="account-hero-content">
             <div class="account-eyebrow">Salomé Muebles · Experiencia exclusiva</div>
             <h1>Tu espacio.<br>Tu estilo. Tu mundo.</h1>
             <p>
-                Bienvenido a tu espacio personal Salomé. Un lugar creado para
+                Bienvenido {{ g.usuario.nombre_completo if g.usuario and g.usuario.nombre_completo else '' }} a tu
+                espacio personal Salomé. Un lugar creado para
                 acompañarte, inspirarte y hacer que cada detalle de tu hogar
                 refleje lo que eres.
             </p>
@@ -285,40 +369,42 @@
 
     <section class="account-grid">
 
-        <a href="{{ url_for('perfil_cliente') }}" class="account-tile">
+        <a href="{{ url_for('pedidos_cliente') }}" class="account-tile">
             <div>
                 <div class="tile-number">01</div>
-                <h3>Mis datos personales</h3>
-                <p>Tu información y los detalles de tu cuenta en un solo lugar.</p>
+                <h3>Mis pedidos</h3>
+                <p>
+                    Consulta el estado de tus compras registradas y descarga el comprobante de cada pedido.
+                </p>
             </div>
-            <div class="tile-link">Mi información →</div>
+            <div class="tile-link">Consultar pedidos →</div>
         </a>
 
-        <a href="{{ url_for('perfil_cliente') }}" class="account-tile">
+        <a href="{{ url_for('carrito') }}" class="account-tile">
             <div>
                 <div class="tile-number">02</div>
-                <h3>Mis compras</h3>
-                <p>Consulta tus compras y mantente al tanto de tus pedidos.</p>
+                <h3>Mi carrito y compras</h3>
+                <p>Revisa tu carrito activo y continúa el proceso de compra cuando quieras.</p>
             </div>
-            <div class="tile-link">Ver mis compras →</div>
+            <div class="tile-link">Ir a mi carrito →</div>
         </a>
 
-        <a href="{{ url_for('perfil_cliente') }}" class="account-tile">
+        <a href="{{ url_for('personalizar') }}" class="account-tile">
             <div>
                 <div class="tile-number">03</div>
-                <h3>Mis direcciones</h3>
-                <p>Ten presentes tus datos de entrega para tus próximas compras.</p>
+                <h3>Diseño a la medida</h3>
+                <p>Solicita cotizaciones y muebles personalizados según las dimensiones de tus espacios.</p>
             </div>
-            <div class="tile-link">Mis direcciones →</div>
+            <div class="tile-link">Personalizar mueble →</div>
         </a>
 
-        <a href="{{ url_for('catalogo') }}" class="account-tile">
+        <a href="{{ url_for('favoritos_cliente') }}" class="account-tile">
             <div>
                 <div class="tile-number">04</div>
                 <h3>Mis favoritos</h3>
-                <p>Conserva la inspiración y encuentra tus muebles preferidos.</p>
+                <p>Conserva la inspiración y encuentra tus muebles preferidos guardados en tu cuenta.</p>
             </div>
-            <div class="tile-link">Descubrir muebles →</div>
+            <div class="tile-link">Ver mis favoritos →</div>
         </a>
 
         <a href="{{ url_for('catalogo') }}" class="account-tile">
@@ -330,16 +416,70 @@
             <div class="tile-link">Explorar colección →</div>
         </a>
 
-        <a href="{{ url_for('catalogo') }}" class="account-tile">
+        <a href="{{ url_for('beneficios_cliente') }}" class="account-tile">
             <div>
                 <div class="tile-number">06</div>
-                <h3>Novedades Salomé</h3>
-                <p>Descubre nuevas colecciones y propuestas de diseño.</p>
+                <h3>Mis beneficios Salomé</h3>
+                <p>
+                    {% if g.usuario %}
+                    Cuenta activa: {{ g.usuario.correo or '' }}. Consulta tus beneficios vigentes.
+                    {% else %}
+                    Descubre beneficios exclusivos y asesoría personalizada para tu hogar.
+                    {% endif %}
+                </p>
             </div>
-            <div class="tile-link">Ver novedades →</div>
+            <div class="tile-link">Ver beneficios →</div>
         </a>
 
     </section>
+
+    {% if pedidos_cliente is defined %}
+    <section class="account-orders" id="mis-pedidos">
+        <h2>Historial de pedidos</h2>
+        <p>Pedidos asociados a tu cuenta en Salomé Muebles.</p>
+
+        {% if pedidos_cliente %}
+        <div class="account-orders-wrap">
+            <table class="account-orders-table">
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Fecha</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Comprobante</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ped in pedidos_cliente %}
+                    <tr>
+                        <td><strong>{{ ped.numero_pedido or ped.id }}</strong></td>
+                        <td>{{ ped.creado_en or 'No disponible' }}</td>
+                        <td>${{ '{:,.0f}'.format((ped.total or 0)|float) }} {{ ped.moneda or 'COP' }}</td>
+                        <td>
+                            <span class="order-badge">
+                                {{ (ped.estado or 'Pendiente')|replace('_', ' ')|title }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if ped.numero_pedido %}
+                            <a class="order-link" href="{{ url_for('factura', orden_id=ped.numero_pedido) }}">
+                                Ver resumen →
+                            </a>
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color:#81796e;font-size:13px;">Aún no tienes pedidos registrados en tu cuenta.</p>
+        {% endif %}
+    </section>
+    {% endif %}
 
     <section class="account-feature">
         <div class="account-feature-image"></div>

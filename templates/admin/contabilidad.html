@@ -1,44 +1,528 @@
 {% extends "base.html" %}
 {% block title %}Contabilidad y Finanzas - Salome Muebles{% endblock %}
-{% block content %}
-<div class="card">
-    <span
-        style="background: #e74c3c22; color: #e74c3c; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: bold;">Módulo
-        Financiero</span>
-    <h2 style="margin-top: 1rem; color: #fff;">Control de Arriendos, Impuestos y Gastos</h2>
-    <p style="color: #aaa;">Registro de obligaciones fiscales, arriendo de bodegas, servicios e importaciones de materia
-        prima.</p>
 
-    <table style="width: 100%; margin-top: 1.5rem; border-collapse: collapse; text-align: left;">
-        <thead>
-            <tr style="border-bottom: 1px solid #444; color: #e74c3c;">
-                <th style="padding: 0.75rem;">Concepto / Gasto</th>
-                <th style="padding: 0.75rem;">Categoría</th>
-                <th style="padding: 0.75rem;">Fecha Vencimiento</th>
-                <th style="padding: 0.75rem;">Monto (COP)</th>
-                <th style="padding: 0.75rem;">Estado</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr style="border-bottom: 1px solid #222;">
-                <td style="padding: 0.75rem;">Arriendo Bodega Principal Cali</td>
-                <td style="padding: 0.75rem;">Infraestructura</td>
-                <td style="padding: 0.75rem;">10/11/2026</td>
-                <td style="padding: 0.75rem;">$4,500,000</td>
-                <td style="padding: 0.75rem; color: #2ecc71;">Pagado</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #222;">
-                <td style="padding: 0.75rem;">Declaración Impuestos DIAN (IVA)</td>
-                <td style="padding: 0.75rem;">Impuestos</td>
-                <td style="padding: 0.75rem;">15/11/2026</td>
-                <td style="padding: 0.75rem;">$2,800,000</td>
-                <td style="padding: 0.75rem; color: #f39c12;">Pendiente</td>
-            </tr>
-        </tbody>
-    </table>
-    <div style="margin-top: 2rem;">
-        <a href="{{ url_for('admin_dashboard') }}" style="color: #2ecc71; text-decoration: none;">← Volver al
-            Dashboard</a>
+{% block extra_css %}
+<style>
+    @keyframes finFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fin-shell {
+        max-width: 1320px;
+        margin: 28px auto 60px;
+        padding: 0 22px;
+        color: #f3f0e9;
+        font-family: 'Montserrat', Arial, sans-serif;
+        animation: finFadeUp .45s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .fin-card-main {
+        background: #171715;
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, .32);
+    }
+
+    .fin-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+
+    .fin-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(199, 168, 121, .14);
+        color: #e5cfa4;
+        border: 1px solid rgba(199, 168, 121, .34);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .fin-live-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        color: #79c49a;
+        background: rgba(121, 196, 154, .1);
+        border: 1px solid rgba(121, 196, 154, .25);
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-weight: 600;
+    }
+
+    .fin-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #79c49a;
+        box-shadow: 0 0 8px rgba(121, 196, 154, .75);
+    }
+
+    .fin-title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(28px, 3.6vw, 40px);
+        font-weight: 600;
+        margin: 8px 0 6px;
+        color: #fff;
+    }
+
+    .fin-subtitle {
+        color: #a6a297;
+        font-size: 13px;
+        line-height: 1.65;
+        margin: 0;
+    }
+
+    .fin-svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+    }
+
+    .fin-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+        margin: 24px 0;
+    }
+
+    .fin-kpi {
+        background: #1f1f1c;
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 10px;
+        padding: 18px;
+        transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+    }
+
+    .fin-kpi:hover {
+        transform: translateY(-4px);
+        border-color: rgba(199, 168, 121, .45);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, .28);
+    }
+
+    .fin-kpi-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .fin-kpi-head small {
+        color: #a6a297;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .fin-kpi-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: rgba(199, 168, 121, .14);
+        color: #e5cfa4;
+    }
+
+    .fin-kpi-val {
+        display: block;
+        margin-top: 14px;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .fin-pulse-panel {
+        background: #1f1f1c;
+        border: 1px solid rgba(199, 168, 121, .24);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+
+    .fin-pulse-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+    .fin-pulse-header h3 {
+        margin: 0;
+        font-size: 14px;
+        color: #f3f0e9;
+    }
+
+    .fin-pulse-header span {
+        font-size: 12px;
+        color: #e5cfa4;
+        font-weight: 600;
+    }
+
+    .fin-bar-bg {
+        width: 100%;
+        height: 10px;
+        background: rgba(255, 255, 255, .07);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .fin-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #b6925a, #e5cfa4);
+        border-radius: 999px;
+        transition: width .65s ease;
+    }
+
+    .fin-section-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 28px 0 12px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .fin-table-wrap {
+        overflow-x: auto;
+        background: #1a1a18;
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 10px;
+    }
+
+    .fin-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .fin-table th {
+        padding: 13px 14px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #b7ad9d;
+        border-bottom: 1px solid rgba(255, 255, 255, .09);
+        background: rgba(255, 255, 255, .02);
+    }
+
+    .fin-table td {
+        padding: 13px 14px;
+        font-size: 12px;
+        color: #ddd8ce;
+        border-bottom: 1px solid rgba(255, 255, 255, .05);
+        transition: background .18s ease;
+    }
+
+    .fin-table tbody tr:hover td {
+        background: rgba(199, 168, 121, .06);
+    }
+
+    .fin-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 28px;
+        color: #e5cfa4;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 1px solid rgba(199, 168, 121, .35);
+        transition: transform .2s ease, background .2s ease;
+    }
+
+    .fin-back-link:hover {
+        background: rgba(199, 168, 121, .14);
+        transform: translateX(-2px);
+    }
+
+    @media (max-width: 960px) {
+        .fin-kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .fin-kpi-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .fin-card-main {
+            padding: 20px 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="fin-shell">
+    <div class="fin-card-main">
+        <div class="fin-top-bar">
+            <span class="fin-pill">
+                <svg class="fin-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                Módulo Financiero
+            </span>
+            <span class="fin-live-tag">
+                <span class="fin-live-dot"></span>
+                Datos sincronizados con Supabase
+            </span>
+        </div>
+
+        <h2 class="fin-title">Contabilidad, Pedidos, Pagos y Obligaciones</h2>
+        <p class="fin-subtitle">
+            Seguimiento en tiempo real de ingresos por pedidos, estado de pagos en Supabase y obligaciones operativas.
+        </p>
+
+        {% set ns = namespace(total_pedidos=0.0, total_pagos=0.0, pendientes=0) %}
+        {% for ped in pedidos %}
+        {% if (ped.estado or '')|lower not in ('cancelado', 'anulado') %}
+        {% set ns.total_pedidos = ns.total_pedidos + (ped.total|float) %}
+        {% endif %}
+        {% if (ped.estado or '')|lower == 'pendiente_pago' %}
+        {% set ns.pendientes = ns.pendientes + 1 %}
+        {% endif %}
+        {% endfor %}
+        {% for pg in pagos %}
+        {% set ns.total_pagos = ns.total_pagos + (pg.valor|float) %}
+        {% endfor %}
+        {% set pct_pagos = ((ns.total_pagos / ns.total_pedidos) * 100)|round(0, 'floor')|int if ns.total_pedidos > 0
+        else 0 %}
+        {% if pct_pagos > 100 %}{% set pct_pagos = 100 %}{% endif %}
+
+        <div class="fin-kpi-grid">
+            <div class="fin-kpi">
+                <div class="fin-kpi-head">
+                    <small>Pedidos registrados</small>
+                    <span class="fin-kpi-icon">
+                        <svg class="fin-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21 8l-9-5-9 5 9 5 9-5z"></path>
+                            <path d="M3 8v8l9 5 9-5V8"></path>
+                        </svg>
+                    </span>
+                </div>
+                <strong class="fin-kpi-val" style="color: #fff;">{{ pedidos|length }}</strong>
+            </div>
+
+            <div class="fin-kpi">
+                <div class="fin-kpi-head">
+                    <small>Facturación acumulada</small>
+                    <span class="fin-kpi-icon">
+                        <svg class="fin-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                            <polyline points="16 7 22 7 22 13"></polyline>
+                        </svg>
+                    </span>
+                </div>
+                <strong class="fin-kpi-val" style="color: #2ecc71;">${{ "{:,.0f}".format(ns.total_pedidos) }}
+                    COP</strong>
+            </div>
+
+            <div class="fin-kpi">
+                <div class="fin-kpi-head">
+                    <small>Pagos registrados</small>
+                    <span class="fin-kpi-icon">
+                        <svg class="fin-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                            <line x1="2" y1="10" x2="22" y2="10"></line>
+                        </svg>
+                    </span>
+                </div>
+                <strong class="fin-kpi-val" style="color: #3498db;">${{ "{:,.0f}".format(ns.total_pagos) }} COP</strong>
+            </div>
+
+            <div class="fin-kpi">
+                <div class="fin-kpi-head">
+                    <small>Pendientes de pago</small>
+                    <span class="fin-kpi-icon">
+                        <svg class="fin-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </span>
+                </div>
+                <strong class="fin-kpi-val" style="color: #f39c12;">{{ ns.pendientes }}</strong>
+            </div>
+        </div>
+
+        <div class="fin-pulse-panel">
+            <div class="fin-pulse-header">
+                <h3>Proporción de valor registrado en pagos frente a facturación activa</h3>
+                <span>{{ pct_pagos }}% cubierto · {{ pagos|length }} pago(s)</span>
+            </div>
+            <div class="fin-bar-bg" aria-hidden="true">
+                <div class="fin-bar-fill" style="width: {{ pct_pagos }}%;"></div>
+            </div>
+        </div>
+
+        <h3 class="fin-section-title">
+            <svg class="fin-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:#e5cfa4;">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            Pedidos recientes (Supabase)
+        </h3>
+        <div class="fin-table-wrap">
+            <table class="fin-table">
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Cliente</th>
+                        <th>Subtotal</th>
+                        <th>Descuento</th>
+                        <th>Envío</th>
+                        <th>Total (COP)</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ped in pedidos %}
+                    <tr>
+                        <td style="font-weight: 700; color: #fff;">{{ ped.numero_pedido or ped.id }}</td>
+                        <td>{{ ped.nombre_cliente or "-" }}</td>
+                        <td>${{ "{:,.0f}".format(ped.subtotal|float) }}</td>
+                        <td>${{ "{:,.0f}".format(ped.descuento|float) }}</td>
+                        <td>${{ "{:,.0f}".format(ped.costo_envio|float) }}</td>
+                        <td style="font-weight: 700; color: #e5cfa4;">${{ "{:,.0f}".format(ped.total|float) }} COP</td>
+                        <td>
+                            {% if (ped.estado or '')|lower in ('pagado', 'completado', 'entregado') %}
+                            <span style="color: #2ecc71; font-weight: 600;">{{ ped.estado }}</span>
+                            {% elif (ped.estado or '')|lower in ('cancelado', 'anulado') %}
+                            <span style="color: #e74c3c; font-weight: 600;">{{ ped.estado }}</span>
+                            {% else %}
+                            <span style="color: #f39c12; font-weight: 600;">{{ ped.estado }}</span>
+                            {% endif %}
+                        </td>
+                        <td style="color: #a6a297;">{{ ped.creado_en or "-" }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" style="color: #8f8b81; padding: 18px;">No hay pedidos registrados en la base de
+                            datos.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="fin-section-title">
+            <svg class="fin-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:#e5cfa4;">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            Registro de pagos (Supabase)
+        </h3>
+        <div class="fin-table-wrap">
+            <table class="fin-table">
+                <thead>
+                    <tr>
+                        <th>ID Pago</th>
+                        <th>Pedido ID</th>
+                        <th>Método</th>
+                        <th>Valor (COP)</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% set pedidos_num = {} %}
+                    {% for ped in pedidos %}
+                    {% set _ = pedidos_num.update({ped.id|string: (ped.numero_pedido or ped.id)}) %}
+                    {% endfor %}
+                    {% for pg in pagos %}
+                    <tr>
+                        <td>{{ pg.id }}</td>
+                        <td>{{ pedidos_num.get(pg.pedido_id|string, pg.pedido_id) }}</td>
+                        <td style="text-transform: capitalize;">{{ pg.metodo_pago or "-" }}</td>
+                        <td style="font-weight: 700; color: #fff;">${{ "{:,.0f}".format(pg.valor|float) }} COP</td>
+                        <td>
+                            {% if (pg.estado or '')|lower in ('confirmado', 'pagado', 'aprobado') %}
+                            <span style="color: #2ecc71; font-weight: 600;">{{ pg.estado }}</span>
+                            {% elif (pg.estado or '')|lower in ('rechazado', 'fallido', 'anulado') %}
+                            <span style="color: #e74c3c; font-weight: 600;">{{ pg.estado }}</span>
+                            {% else %}
+                            <span style="color: #f39c12; font-weight: 600;">{{ pg.estado }}</span>
+                            {% endif %}
+                        </td>
+                        <td style="color: #a6a297;">{{ pg.creado_en or "-" }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" style="color: #8f8b81; padding: 18px;">Sin pagos registrados aún.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="fin-section-title">
+            <svg class="fin-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:#e74c3c;">
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+            </svg>
+            Control de Arriendos, Impuestos y Gastos Fijos
+        </h3>
+        <div class="fin-table-wrap">
+            <table class="fin-table">
+                <thead>
+                    <tr>
+                        <th>Concepto / Gasto</th>
+                        <th>Categoría</th>
+                        <th>Fecha Vencimiento</th>
+                        <th>Monto (COP)</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Arriendo Bodega Principal Cali</td>
+                        <td>Infraestructura</td>
+                        <td>10/11/2026</td>
+                        <td style="font-weight: 600;">$4,500,000</td>
+                        <td style="color: #2ecc71; font-weight: 600;">Pagado</td>
+                    </tr>
+                    <tr>
+                        <td>Declaración Impuestos DIAN (IVA)</td>
+                        <td>Impuestos</td>
+                        <td>15/11/2026</td>
+                        <td style="font-weight: 600;">$2,800,000</td>
+                        <td style="color: #f39c12; font-weight: 600;">Pendiente</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="fin-back-link">
+            ← Volver al Dashboard
+        </a>
     </div>
 </div>
 {% endblock %}

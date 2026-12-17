@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
 
     <style>
-        /* MENÚ DE CUENTA DEL CLIENTE */
+        /* MENÚ DE CUENTA DEL CLIENTE Y PERSONAL */
 
         .account-menu {
             position: relative;
@@ -81,31 +81,35 @@
             position: absolute;
             top: calc(100% + 12px);
             right: 0;
-            width: 245px;
-            background: #fff;
-            color: #29251f;
-            border: 1px solid #e9e4dc;
-            border-radius: 8px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, .13);
-            padding: 10px;
+            width: 268px;
+            background: #1b1814;
+            color: #f6f2ea;
+            border: 1px solid rgba(215, 183, 126, .34);
+            border-radius: 12px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, .34);
+            padding: 14px 12px 12px;
             z-index: 1000;
         }
 
         .account-dropdown-header {
-            padding: 12px;
-            border-bottom: 1px solid #eee9e2;
-            margin-bottom: 7px;
+            padding: 6px 10px 14px;
+            border-bottom: 1px solid rgba(215, 183, 126, .2);
+            margin-bottom: 8px;
         }
 
         .account-dropdown-header strong {
             display: block;
-            font-size: 14px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 23px;
+            font-weight: 600;
+            line-height: 1.15;
+            color: #fff;
             margin-bottom: 4px;
         }
 
         .account-dropdown-header small {
             display: block;
-            color: #81796e;
+            color: #b7ad9d;
             font-size: 11px;
             overflow-wrap: anywhere;
         }
@@ -113,24 +117,84 @@
         .account-dropdown a {
             display: flex;
             align-items: center;
-            gap: 11px;
-            padding: 11px 12px;
-            color: #39342e;
+            justify-content: space-between;
+            padding: 10px 12px;
+            color: #ebe5d8;
             text-decoration: none;
             font-size: 13px;
-            border-radius: 5px;
-            transition: background .2s ease;
+            border-radius: 8px;
+            transition: background .25s ease, color .25s ease;
+        }
+
+        .account-item-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .account-item-icon {
+            width: 17px;
+            height: 17px;
+            color: #d7b77e;
+            flex-shrink: 0;
+            transition: transform .28s cubic-bezier(.22, 1, .36, 1), color .25s ease;
+        }
+
+        .account-item-text {
+            display: inline-block;
+            transform-origin: left center;
+            transition: transform .28s cubic-bezier(.22, 1, .36, 1), color .25s ease, letter-spacing .25s ease;
+        }
+
+        .account-item-arrow {
+            opacity: 0;
+            transform: translateX(-6px);
+            color: #d7b77e;
+            font-size: 12px;
+            transition: opacity .25s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
         }
 
         .account-dropdown a:hover {
-            background: #f5f2ed;
+            background: rgba(215, 183, 126, .13);
+            color: #f7deb0;
+        }
+
+        .account-dropdown a:hover .account-item-text {
+            transform: translateX(5px) scale(1.05);
+            color: #f7deb0;
+            letter-spacing: .3px;
+        }
+
+        .account-dropdown a:hover .account-item-icon {
+            transform: scale(1.14) rotate(-4deg);
+            color: #f7deb0;
+        }
+
+        .account-dropdown a:hover .account-item-arrow {
+            opacity: 1;
+            transform: translateX(0);
         }
 
         .account-dropdown .logout-link {
-            color: #a33c35;
-            border-top: 1px solid #eee9e2;
-            margin-top: 7px;
-            padding-top: 14px;
+            color: #e48c80;
+            border-top: 1px solid rgba(215, 183, 126, .2);
+            margin-top: 8px;
+            padding-top: 12px;
+            border-radius: 8px;
+        }
+
+        .account-dropdown .logout-link .account-item-icon,
+        .account-dropdown .logout-link .account-item-arrow {
+            color: #e48c80;
+        }
+
+        .account-dropdown .logout-link:hover {
+            background: rgba(196, 86, 72, .16);
+            color: #f7b0a6;
+        }
+
+        .account-dropdown .logout-link:hover .account-item-text {
+            color: #f7b0a6;
         }
 
         .account-login-link {
@@ -149,6 +213,53 @@
             stroke-width: 1.5;
         }
 
+        /* ACCESO ADMINISTRATIVO PERMANENTE */
+
+        .admin-quick-access {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 8px 13px;
+            border: 1px solid #b69a78;
+            border-radius: 5px;
+            background: #29251f;
+            color: #f8f6f2;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .admin-quick-access:hover {
+            background: #b69a78;
+            color: #29251f;
+        }
+
+        .admin-quick-access:focus-visible {
+            outline: 3px solid #b69a78;
+            outline-offset: 3px;
+        }
+
+        .admin-quick-access-icon {
+            font-size: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .admin-quick-access {
+                padding: 8px;
+                font-size: 0;
+                gap: 0;
+            }
+
+            .admin-quick-access-icon {
+                font-size: 17px;
+            }
+        }
+
         @media (max-width: 600px) {
             .account-name {
                 max-width: 75px;
@@ -156,7 +267,7 @@
 
             .account-dropdown {
                 right: -45px;
-                width: 230px;
+                width: 248px;
             }
         }
 
@@ -313,9 +424,6 @@
             border: 0;
         }
 
-        /* Contenedor técnico del traductor.
-           No se muestra como parte del diseño de la tienda. */
-
         #google_translate_element {
             position: absolute;
             width: 1px;
@@ -429,8 +537,104 @@
             text-underline-offset: 3px;
         }
 
-        @media (max-width: 600px) {
+        /* =====================================================
+           CARRITO FLOTANTE CRECIENTE + ANIMACIÓN DE COMPRA
+        ===================================================== */
 
+        .salome-fab-cart {
+            position: fixed;
+            left: 22px;
+            bottom: 22px;
+            z-index: 4800;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 11px 17px;
+            border-radius: 999px;
+            background: #29251f;
+            color: #f8ebd0;
+            border: 1px solid #c5a46b;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .6px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .24);
+            transform-origin: left bottom;
+            transform: scale(var(--fab-scale, 1));
+            transition: transform .28s cubic-bezier(.22, 1, .36, 1), background .2s ease, box-shadow .25s ease;
+        }
+
+        .salome-fab-cart:hover {
+            background: #3a3227;
+            box-shadow: 0 14px 34px rgba(197, 164, 107, .3);
+        }
+
+        .salome-fab-badge {
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: #c5a46b;
+            color: #1c1813;
+            display: inline-grid;
+            place-items: center;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .salome-fly-dot {
+            position: fixed;
+            z-index: 5600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff3d1 15%, #c5a46b 75%);
+            box-shadow: 0 0 18px rgba(217, 183, 127, .9);
+            pointer-events: none;
+            transition: transform .65s cubic-bezier(.22, 1, .36, 1), opacity .65s ease;
+        }
+
+        .salome-purchase-flash {
+            position: fixed;
+            inset: 0;
+            z-index: 5400;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(217, 183, 127, .24), rgba(217, 183, 127, 0) 68%);
+            transition: opacity .45s ease;
+        }
+
+        .salome-purchase-flash.is-active {
+            opacity: 1;
+        }
+
+        .salome-purchase-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 84px;
+            transform: translate(-50%, 16px);
+            z-index: 5500;
+            background: #29251f;
+            color: #f7ebd2;
+            border: 1px solid #c5a46b;
+            padding: 11px 19px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+            transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .salome-purchase-toast.is-visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        @media (max-width: 600px) {
             .salome-help-widget {
                 right: 12px;
                 bottom: 12px;
@@ -441,11 +645,18 @@
                 padding: 0 14px;
             }
 
+            .salome-fab-cart {
+                left: 12px;
+                bottom: 12px;
+                min-height: 44px;
+                padding: 9px 14px;
+                font-size: 11px;
+            }
+
             .salome-accessibility-panel {
                 right: -55px;
                 width: min(270px, calc(100vw - 30px));
             }
-
         }
 
 
@@ -477,6 +688,200 @@
         body[data-salome-text-size="muy-grande"] select,
         body[data-salome-text-size="muy-grande"] textarea {
             line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           U-01: BIENVENIDA VISUAL DEL CLIENTE
+        ===================================================== */
+
+        .salome-welcome {
+            position: fixed;
+            top: 105px;
+            right: 24px;
+            z-index: 4500;
+            width: min(390px, calc(100vw - 32px));
+            box-sizing: border-box;
+            padding: 28px 30px 24px;
+            overflow: hidden;
+            background: #29251f;
+            color: #f8f6f2;
+            border: 1px solid rgba(182, 154, 120, .75);
+            border-radius: 8px;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .25);
+            font-family: 'Montserrat', sans-serif;
+            animation: salomeWelcomeEnter .65s ease both;
+        }
+
+        .salome-welcome::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #b69a78;
+        }
+
+        .salome-welcome-brand {
+            margin-bottom: 19px;
+            color: #f8f6f2;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-weight: 600;
+            letter-spacing: 4px;
+        }
+
+        .salome-welcome-brand span {
+            display: block;
+            margin-top: 2px;
+            color: #b69a78;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8px;
+            letter-spacing: 5px;
+        }
+
+        .salome-welcome-decoration {
+            position: absolute;
+            top: 55px;
+            right: 27px;
+            color: #b69a78;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 54px;
+            opacity: .75;
+        }
+
+        .salome-welcome-eyebrow {
+            margin: 0 0 7px;
+            color: #b69a78;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+        }
+
+        .salome-welcome h2 {
+            margin: 0 0 12px;
+            color: #f8f6f2;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .salome-welcome-name {
+            margin: 0 0 11px;
+            color: #e9e2d8;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .salome-welcome-name strong {
+            color: #d1b18b;
+            font-weight: 600;
+        }
+
+        .salome-welcome-message {
+            margin: 0;
+            color: rgba(248, 246, 242, .8);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .salome-welcome-footer {
+            margin-top: 20px;
+            padding-top: 13px;
+            border-top: 1px solid rgba(182, 154, 120, .35);
+            color: #b69a78;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .salome-welcome-close {
+            position: absolute;
+            top: 12px;
+            right: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 1px solid rgba(182, 154, 120, .45);
+            border-radius: 50%;
+            background: transparent;
+            color: #e9e2d8;
+            font-family: Arial, sans-serif;
+            font-size: 21px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .salome-welcome-close:hover {
+            background: #b69a78;
+            color: #29251f;
+        }
+
+        .salome-welcome-close:focus-visible {
+            outline: 3px solid #d1b18b;
+            outline-offset: 3px;
+        }
+
+        .salome-welcome.salome-welcome-closing {
+            animation: salomeWelcomeExit .3s ease forwards;
+            pointer-events: none;
+        }
+
+        @keyframes salomeWelcomeEnter {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes salomeWelcomeExit {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .salome-welcome {
+                top: auto;
+                right: 12px;
+                bottom: 76px;
+                width: calc(100vw - 24px);
+                padding: 23px 23px 20px;
+            }
+
+            .salome-welcome h2 {
+                font-size: 30px;
+            }
+
+            .salome-welcome-decoration {
+                top: 48px;
+                right: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .salome-welcome,
+            .salome-welcome.salome-welcome-closing {
+                animation: none;
+            }
         }
     </style>
 
@@ -524,6 +929,21 @@
             </nav>
 
             <div class="header-actions">
+
+                <!-- ACCESO DIRECTO AL PANEL ADMINISTRATIVO -->
+
+                {% if g.usuario and g.rol in ('propietario', 'administrador') %}
+
+                <a href="{{ url_for('admin_dashboard') }}" class="admin-quick-access"
+                    title="Volver al panel administrativo" aria-label="Volver al panel administrativo">
+
+                    <span class="admin-quick-access-icon" aria-hidden="true">🏛️</span>
+                    Panel administrativo
+
+                </a>
+
+                {% endif %}
+
 
                 <button class="icon-button" type="button" aria-label="Buscar" title="Buscar">
 
@@ -640,7 +1060,7 @@
 
                 {% if g.usuario %}
 
-                <!-- CLIENTE CON SESIÓN INICIADA -->
+                <!-- MENÚ SEGÚN EL ROL DEL USUARIO -->
 
                 <details class="account-menu" id="accountMenu">
 
@@ -671,34 +1091,165 @@
 
                         </div>
 
-                        <a href="/cliente/perfil">
-                            <span aria-hidden="true">👤</span>
-                            Mi cuenta
+                        {% if g.rol == 'cliente' %}
+
+                        <!-- OPCIONES EXCLUSIVAS DEL CLIENTE -->
+
+                        <a href="{{ url_for('perfil_cliente') }}">
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="4"></circle>
+                                    <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"></path>
+                                </svg>
+                                <span class="account-item-text">Mi cuenta</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
                         </a>
 
-                        <a href="/cliente/perfil">
-                            <span aria-hidden="true">📍</span>
-                            Mis direcciones
+                        <a href="{{ url_for('checkout') }}">
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <path d="M12 21s-6-5.35-6-10a6 6 0 0 1 12 0c0 4.65-6 10-6 10z"></path>
+                                    <circle cx="12" cy="11" r="2.2"></circle>
+                                </svg>
+                                <span class="account-item-text">Mis direcciones</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
                         </a>
 
-                        <a href="/cliente/pedidos">
-                            <span aria-hidden="true">📦</span>
-                            Mis pedidos
+                        <a href="{{ url_for('pedidos_cliente') }}">
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <path d="M21 8l-9-5-9 5 9 5 9-5z"></path>
+                                    <path d="M3 8v8l9 5 9-5V8"></path>
+                                    <path d="M12 13v8"></path>
+                                </svg>
+                                <span class="account-item-text">Mis pedidos</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
                         </a>
 
-                        <a href="/cliente/beneficios">
-                            <span aria-hidden="true">🎁</span>
-                            Mis beneficios
+                        <a href="{{ url_for('favoritos_cliente') }}">
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                    </path>
+                                </svg>
+                                <span class="account-item-text">Mis favoritos</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
                         </a>
 
-                        <a href="/cliente/perfil">
-                            <span aria-hidden="true">⚙️</span>
-                            Configuración
+                        <a href="{{ url_for('beneficios_cliente') }}">
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <rect x="3" y="8" width="18" height="13" rx="2"></rect>
+                                    <path d="M12 8v13M3 12h18"></path>
+                                    <path d="M12 8c-1.5-2.5-5-2.5-5 0s3.5 0 5 0zm0 0c1.5-2.5 5-2.5 5 0s-3.5 0-5 0z">
+                                    </path>
+                                </svg>
+                                <span class="account-item-text">Mis beneficios</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
                         </a>
+
+                        <a href="{{ url_for('personalizar') }}">
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path
+                                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                                    </path>
+                                </svg>
+                                <span class="account-item-text">Configuración</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
+                        </a>
+
+                        {% else %}
+
+                        <!-- OPCIONES DEL PERSONAL ADMINISTRATIVO -->
+
+                        {% if g.rol in ('propietario', 'administrador') %}
+
+                        <a href="{{ url_for('admin_dashboard') }}">
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <path d="M3 10l9-6 9 6"></path>
+                                    <path d="M5 10v10h14V10"></path>
+                                </svg>
+                                <span class="account-item-text">Panel administrativo</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
+                        </a>
+
+                        {% endif %}
+
+                        {% if 'inventario.gestionar' in g.permisos %}
+                        <a href="{{ url_for('admin_inventario') }}">
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <path d="M21 8l-9-5-9 5 9 5 9-5z"></path>
+                                    <path d="M3 8v8l9 5 9-5V8"></path>
+                                </svg>
+                                <span class="account-item-text">Inventario</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
+                        </a>
+                        {% endif %}
+
+                        {% if 'contabilidad.gestionar' in g.permisos %}
+                        <a href="{{ url_for('admin_contabilidad') }}">
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                                </svg>
+                                <span class="account-item-text">Contabilidad</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
+                        </a>
+                        {% endif %}
+
+                        {% if 'nomina.gestionar' in g.permisos %}
+                        <a href="{{ url_for('admin_nomina') }}">
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <circle cx="9" cy="8" r="3.5"></circle>
+                                    <path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"></path>
+                                    <circle cx="17" cy="9" r="2.5"></circle>
+                                </svg>
+                                <span class="account-item-text">Nómina</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
+                        </a>
+                        {% endif %}
+
+                        {% endif %}
 
                         <a href="{{ url_for('logout') }}" class="logout-link">
-                            <span aria-hidden="true">↪</span>
-                            Cerrar sesión
+                            <span class="account-item-left">
+                                <svg class="account-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" aria-hidden="true">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                    <polyline points="16 17 21 12 16 7"></polyline>
+                                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                                </svg>
+                                <span class="account-item-text">Cerrar sesión</span>
+                            </span>
+                            <span class="account-item-arrow" aria-hidden="true">→</span>
                         </a>
 
                     </div>
@@ -739,6 +1290,55 @@
         </div>
 
     </header>
+
+
+    <!-- U-01: BIENVENIDA PERSONALIZADA DEL CLIENTE -->
+
+    {% if g.get('salome_welcome_name') %}
+
+    <aside id="salomeWelcome" class="salome-welcome" role="status" aria-live="polite" aria-atomic="true">
+
+        <button type="button" class="salome-welcome-close" id="salomeWelcomeClose"
+            aria-label="Cerrar mensaje de bienvenida">
+
+            ×
+
+        </button>
+
+        <div class="salome-welcome-brand">
+            SALOMÉ
+            <span>M U E B L E S</span>
+        </div>
+
+        <div class="salome-welcome-decoration" aria-hidden="true">
+            ✧
+        </div>
+
+        <p class="salome-welcome-eyebrow">
+            UN LUGAR PARA TI
+        </p>
+
+        <h2>
+            ¡Bienvenido a casa!
+        </h2>
+
+        <p class="salome-welcome-name">
+            Nos alegra tenerte de vuelta,
+            <strong>{{ g.salome_welcome_name | e }}</strong>.
+        </p>
+
+        <p class="salome-welcome-message">
+            Qué alegría recibirte nuevamente. Esperamos que hoy encuentres
+            algo especial para hacer de tus espacios un lugar único.
+        </p>
+
+        <div class="salome-welcome-footer">
+            DISEÑO · CALIDAD · EXPERIENCIA
+        </div>
+
+    </aside>
+
+    {% endif %}
 
 
     <!-- CONTENIDO PRINCIPAL -->
@@ -819,6 +1419,17 @@
     </footer>
 
 
+    <!-- CARRITO FLOTANTE CRECIENTE + DESTELLO DE COMPRA -->
+
+    <div class="salome-purchase-flash" id="salomePurchaseFlash" aria-hidden="true"></div>
+    <div class="salome-purchase-toast" id="salomePurchaseToast" role="status" aria-live="polite"></div>
+
+    <a href="{{ url_for('carrito') }}" class="salome-fab-cart" id="salomeFabCart" aria-label="Ir al carrito de compras">
+        <span>🛒 Carrito</span>
+        <span class="salome-fab-badge" id="salomeFabCount">0</span>
+    </a>
+
+
     <!-- AYUDA RÁPIDA PARA CLIENTES -->
 
     <details class="salome-help-widget" id="salomeHelpWidget">
@@ -893,9 +1504,9 @@
 
     <script>
         /*
-         * GOOGLE TRANSLATE
-         * Idioma original: español.
-         * Idiomas disponibles: inglés y portugués.
+- GOOGLE TRANSLATE
+- Idioma original: español.
+- Idiomas disponibles: inglés y portugués.
          */
 
         function googleTranslateElementInit() {
@@ -1048,6 +1659,7 @@
 
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/configurator.js') }}"></script>
 
 
     <script>
@@ -1090,6 +1702,198 @@
 
         });
 
+
+        /* =====================================================
+           U-01: CERRAR BIENVENIDA PERSONALIZADA
+        ===================================================== */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const welcome = document.getElementById("salomeWelcome");
+            const closeButton = document.getElementById("salomeWelcomeClose");
+
+            if (!welcome || !closeButton) {
+                return;
+            }
+
+            let welcomeClosed = false;
+
+            function closeWelcome() {
+
+                if (welcomeClosed) {
+                    return;
+                }
+
+                welcomeClosed = true;
+
+                const reducedMotion = window.matchMedia &&
+                    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+                if (reducedMotion) {
+                    welcome.remove();
+                    return;
+                }
+
+                welcome.classList.add("salome-welcome-closing");
+
+                welcome.addEventListener("animationend", function () {
+                    welcome.remove();
+                }, { once: true });
+
+            }
+
+            closeButton.addEventListener("click", closeWelcome);
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape" && document.body.contains(welcome)) {
+                    closeWelcome();
+                }
+
+            });
+
+        });
+
+
+        /* =====================================================
+           CARRITO FLOTANTE CRECIENTE + ANIMACIÓN DE COMPRA
+        ===================================================== */
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const fab = document.getElementById("salomeFabCart");
+            const badge = document.getElementById("salomeFabCount");
+            const headerBadge = document.getElementById("cartCount");
+            const flashEl = document.getElementById("salomePurchaseFlash");
+            const toastEl = document.getElementById("salomePurchaseToast");
+            if (!fab || !badge) return;
+
+            let totalUnidades = 0;
+
+            function escalaSegura(unidades) {
+                return (1 + Math.min(Math.max(0, unidades) * 0.03, 0.28)).toFixed(3);
+            }
+
+            function sincronizarContadores(unidades, animar) {
+                totalUnidades = Math.max(0, parseInt(unidades || 0, 10) || 0);
+                badge.textContent = String(totalUnidades);
+                if (headerBadge) {
+                    headerBadge.textContent = String(totalUnidades);
+                }
+                const baseScale = escalaSegura(totalUnidades);
+                fab.style.setProperty("--fab-scale", baseScale);
+
+                if (animar) {
+                    const bounceScale = (parseFloat(baseScale) + 0.08).toFixed(3);
+                    fab.style.transform = "scale(" + bounceScale + ")";
+                    setTimeout(function () {
+                        fab.style.transform = "scale(" + baseScale + ")";
+                    }, 210);
+                } else {
+                    fab.style.transform = "scale(" + baseScale + ")";
+                }
+            }
+
+            function animarVuelo(origenEl) {
+                const dot = document.createElement("span");
+                dot.className = "salome-fly-dot";
+
+                const rectFab = fab.getBoundingClientRect();
+                const destinoX = rectFab.left + rectFab.width / 2 - 9;
+                const destinoY = rectFab.top + rectFab.height / 2 - 9;
+
+                let origenX = window.innerWidth * 0.5;
+                let origenY = window.innerHeight * 0.5;
+                if (origenEl && typeof origenEl.getBoundingClientRect === "function") {
+                    const r = origenEl.getBoundingClientRect();
+                    origenX = r.left + r.width / 2 - 9;
+                    origenY = r.top + r.height / 2 - 9;
+                }
+
+                dot.style.left = origenX + "px";
+                dot.style.top = origenY + "px";
+                dot.style.transform = "translate3d(0, 0, 0) scale(1)";
+                document.body.appendChild(dot);
+
+                requestAnimationFrame(function () {
+                    dot.style.transform = "translate3d(" + (destinoX - origenX) + "px, " + (destinoY - origenY) + "px, 0) scale(0.45)";
+                    dot.style.opacity = "0.25";
+                });
+
+                setTimeout(function () {
+                    dot.remove();
+                }, 700);
+            }
+
+            window.salomeAnimarAgregado = function (origenEl, nuevoTotal, mensaje) {
+                animarVuelo(origenEl);
+                if (typeof nuevoTotal === "number") {
+                    sincronizarContadores(nuevoTotal, true);
+                } else {
+                    sincronizarContadores(totalUnidades + 1, true);
+                }
+                if (toastEl && mensaje) {
+                    toastEl.textContent = mensaje;
+                    toastEl.classList.add("is-visible");
+                    clearTimeout(toastEl._timer);
+                    toastEl._timer = setTimeout(function () {
+                        toastEl.classList.remove("is-visible");
+                    }, 2400);
+                }
+            };
+
+            window.salomeAnimarCompra = function (mensaje) {
+                if (flashEl) {
+                    flashEl.classList.add("is-active");
+                    setTimeout(function () {
+                        flashEl.classList.remove("is-active");
+                    }, 520);
+                }
+                if (toastEl) {
+                    toastEl.textContent = mensaje || "✓ ¡Compra registrada con éxito!";
+                    toastEl.classList.add("is-visible");
+                    clearTimeout(toastEl._timer);
+                    toastEl._timer = setTimeout(function () {
+                        toastEl.classList.remove("is-visible");
+                    }, 3200);
+                }
+            };
+
+            document.addEventListener("click", function (ev) {
+                const btn = ev.target.closest(".js-add-cart, #agregarProducto");
+                if (btn && !btn.disabled) {
+                    window.salomeAnimarAgregado(btn, undefined, "✓ Agregado a tu carrito");
+                }
+            });
+
+            document.addEventListener("submit", function (ev) {
+                const form = ev.target;
+                if (form && form.action && form.action.includes("/checkout/procesar")) {
+                    window.salomeAnimarCompra("✓ Procesando tu pedido en Salomé Muebles...");
+                }
+            });
+
+            if (headerBadge) {
+                const obsBadge = new MutationObserver(function () {
+                    const val = parseInt(headerBadge.textContent || "0", 10) || 0;
+                    if (val !== totalUnidades) {
+                        sincronizarContadores(val, val > totalUnidades);
+                    }
+                });
+                obsBadge.observe(headerBadge, { childList: true, characterData: true, subtree: true });
+            }
+
+            fetch("{{ url_for('api_obtener_carrito') }}", { credentials: "same-origin" })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (data) {
+                    if (data && data.ok && Array.isArray(data.items)) {
+                        const suma = data.items.reduce(function (acc, it) {
+                            return acc + (parseInt(it.cantidad || 1, 10) || 1);
+                        }, 0);
+                        sincronizarContadores(suma, false);
+                    }
+                })
+                .catch(function () { });
+        });
     </script>
 
 

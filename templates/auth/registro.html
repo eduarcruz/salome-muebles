@@ -57,41 +57,64 @@
             </div>
             {% endif %}
 
-            <form method="POST" action="{{ url_for('registro') }}" class="auth-form">
+            <form method="POST" action="{{ url_for('registro') }}" class="auth-form" id="formRegistro" novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                 <div class="auth-field">
                     <label for="nombre">Nombre completo</label>
                     <input id="nombre" name="nombre" type="text" placeholder="Tu nombre completo" autocomplete="name"
-                        minlength="3" required>
+                        minlength="3" maxlength="100" value="{{ nombre|default('') }}" required>
+                    <small id="nombreEstado" aria-live="polite">
+                        Usa letras, tildes, espacios, guiones o apóstrofes.
+                    </small>
                 </div>
 
                 <div class="auth-field">
                     <label for="email">Correo electrónico</label>
                     <input id="email" name="email" type="email" placeholder="nombre@correo.com" autocomplete="email"
-                        required>
+                        value="{{ email|default('') }}" required>
                 </div>
 
                 <div class="auth-field">
                     <label for="telefono">Teléfono</label>
                     <input id="telefono" name="telefono" type="tel" placeholder="Tu número de contacto"
-                        autocomplete="tel">
+                        autocomplete="tel" value="{{ telefono|default('') }}">
                 </div>
 
                 <div class="auth-field">
                     <label for="password">Contraseña</label>
-                    <input id="password" name="password" type="password" placeholder="Mínimo 8 caracteres"
-                        autocomplete="new-password" minlength="8" required>
+                    <input id="password" name="password" type="password" placeholder="Crea una contraseña segura"
+                        autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="requisitosPassword"
+                        required>
+
+                    <div id="requisitosPassword" class="salome-password-rules" aria-live="polite">
+
+                        <p>Tu contraseña debe cumplir estos requisitos:</p>
+
+                        <ul>
+                            <li data-rule="length">Al menos 8 caracteres</li>
+                            <li data-rule="uppercase">Una letra mayúscula</li>
+                            <li data-rule="lowercase">Una letra minúscula</li>
+                            <li data-rule="number">Un número</li>
+                            <li data-rule="special">Un carácter especial (@, #, $, !...)</li>
+                            <li data-rule="spaces">No contener espacios</li>
+                        </ul>
+                    </div>
                 </div>
 
                 <div class="auth-field">
                     <label for="confirmar_password">
                         Confirmar contraseña
                     </label>
+
                     <input id="confirmar_password" name="confirmar_password" type="password"
-                        placeholder="Repite tu contraseña" autocomplete="new-password" minlength="8" required>
+                        placeholder="Repite tu contraseña" autocomplete="new-password" minlength="8" maxlength="128"
+                        required>
+
+                    <small id="confirmacionEstado" aria-live="polite"></small>
                 </div>
 
-                <button type="submit" class="auth-submit">
+                <button type="submit" class="auth-submit" id="btnRegistro">
                     Crear mi cuenta
                     <span>↗</span>
                 </button>
@@ -115,5 +138,169 @@
     </div>
 
 </section>
+
+<style>
+    .salome-password-rules {
+        margin-top: 10px;
+        padding: 12px 14px;
+        border: 1px solid rgba(182, 154, 120, .35);
+        border-radius: 8px;
+        background: rgba(182, 154, 120, .07);
+        font-size: 12px;
+    }
+
+    .salome-password-rules p {
+        margin: 0 0 8px;
+        font-weight: 600;
+    }
+
+    .salome-password-rules ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 5px;
+    }
+
+    .salome-password-rules li {
+        color: #9b9186;
+    }
+
+    .salome-password-rules li::before {
+        content: "○";
+        display: inline-block;
+        width: 19px;
+        font-weight: bold;
+    }
+
+    .salome-password-rules li[data-valid="true"] {
+        color: #477b52;
+    }
+
+    .salome-password-rules li[data-valid="true"]::before {
+        content: "✓";
+    }
+
+    #nombreEstado,
+    #confirmacionEstado {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+    }
+
+    #nombreEstado[data-valid="false"],
+    #confirmacionEstado[data-valid="false"] {
+        color: #b94b4b;
+    }
+
+    #nombreEstado[data-valid="true"],
+    #confirmacionEstado[data-valid="true"] {
+        color: #477b52;
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("formRegistro");
+        const nombre = document.getElementById("nombre");
+        const password = document.getElementById("password");
+        const confirmar = document.getElementById("confirmar_password");
+
+        const nombreEstado = document.getElementById("nombreEstado");
+        const confirmacionEstado = document.getElementById("confirmacionEstado");
+
+        const reglas = {
+            length: value => value.length >= 8,
+            uppercase: value => /[A-Z]/.test(value),
+            lowercase: value => /[a-z]/.test(value),
+            number: value => /\d/.test(value),
+            special: value => /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?`~]/.test(value),
+            spaces: value => !/\s/.test(value)
+        };
+
+        function validarPassword() {
+            const value = password.value;
+
+            let valido = true;
+
+            Object.entries(reglas).forEach(([regla, comprobacion]) => {
+                const elemento = document.querySelector(
+                    '[data-rule="' + regla + '"]'
+                );
+
+                const cumple = comprobacion(value);
+
+                elemento.dataset.valid = String(cumple);
+
+                if (!cumple) {
+                    valido = false;
+                }
+            });
+
+            return valido;
+        }
+
+        function validarNombre() {
+            const value = nombre.value.trim();
+            const patron = /^[\p{L}]+(?:[ '\u2019-][\p{L}]+)*$/u;
+
+            const valido =
+                value.length >= 3 &&
+                value.length <= 100 &&
+                patron.test(value);
+
+            nombreEstado.dataset.valid = String(valido);
+
+            nombreEstado.textContent = valido
+                ? "Nombre válido."
+                : "Escribe un nombre de 3 a 100 caracteres, sin números ni símbolos ajenos a nombres.";
+
+            return valido;
+        }
+
+        function validarConfirmacion() {
+            const coincide =
+                confirmar.value.length > 0 &&
+                password.value === confirmar.value;
+
+            confirmacionEstado.dataset.valid = String(coincide);
+
+            confirmacionEstado.textContent = confirmar.value.length === 0
+                ? ""
+                : coincide
+                    ? "Las contraseñas coinciden."
+                    : "Las contraseñas no coinciden.";
+
+            return coincide;
+        }
+
+        password.addEventListener("input", function () {
+            validarPassword();
+            validarConfirmacion();
+        });
+
+        confirmar.addEventListener("input", validarConfirmacion);
+        nombre.addEventListener("input", validarNombre);
+
+        form.addEventListener("submit", function (event) {
+            const nombreValido = validarNombre();
+            const passwordValido = validarPassword();
+            const confirmacionValida = validarConfirmacion();
+
+            if (
+                !nombreValido ||
+                !passwordValido ||
+                !confirmacionValida ||
+                !form.checkValidity()
+            ) {
+                event.preventDefault();
+
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                }
+            }
+        });
+    });
+</script>
 
 {% endblock %}

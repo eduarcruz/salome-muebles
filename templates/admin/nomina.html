@@ -1,43 +1,400 @@
 {% extends "base.html" %}
 {% block title %}Nómina y Personal - Salome Muebles{% endblock %}
-{% block content %}
-<div class="card">
-    <span
-        style="background: #3498db22; color: #3498db; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: bold;">Gestión
-        Humana</span>
-    <h2 style="margin-top: 1rem; color: #fff;">Nómina, Sueldos y Comisiones</h2>
-    <p style="color: #aaa;">Control de pagos quincenales, aportes parafiscales y comisiones de asesores de diseño.</p>
 
-    <table style="width: 100%; margin-top: 1.5rem; border-collapse: collapse; text-align: left;">
-        <thead>
-            <tr style="border-bottom: 1px solid #444; color: #3498db;">
-                <th style="padding: 0.75rem;">Colaborador</th>
-                <th style="padding: 0.75rem;">Cargo</th>
-                <th style="padding: 0.75rem;">Sueldo Base</th>
-                <th style="padding: 0.75rem;">Comisiones Ventas</th>
-                <th style="padding: 0.75rem;">Total Quincena</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr style="border-bottom: 1px solid #222;">
-                <td style="padding: 0.75rem;">Carlos Mendoza</td>
-                <td style="padding: 0.75rem;">Jefe de Bodega e Inventario</td>
-                <td style="padding: 0.75rem;">$1,800,000</td>
-                <td style="padding: 0.75rem;">$0</td>
-                <td style="padding: 0.75rem; color: #fff;">$1,800,000</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #222;">
-                <td style="padding: 0.75rem;">Ana Sofía Restrepo</td>
-                <td style="padding: 0.75rem;">Asesora Comercial / Diseño</td>
-                <td style="padding: 0.75rem;">$1,400,000</td>
-                <td style="padding: 0.75rem;">$650,000</td>
-                <td style="padding: 0.75rem; color: #fff;">$2,050,000</td>
-            </tr>
-        </tbody>
-    </table>
-    <div style="margin-top: 2rem;">
-        <a href="{{ url_for('admin_dashboard') }}" style="color: #2ecc71; text-decoration: none;">← Volver al
-            Dashboard</a>
+{% block extra_css %}
+<style>
+    @keyframes nomFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .nom-shell {
+        max-width: 1280px;
+        margin: 28px auto 60px;
+        padding: 0 22px;
+        color: #f3f0e9;
+        font-family: 'Montserrat', Arial, sans-serif;
+        animation: nomFadeUp .45s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .nom-card-main {
+        background: #171715;
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, .32);
+    }
+
+    .nom-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+
+    .nom-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(199, 168, 121, .14);
+        color: #e5cfa4;
+        border: 1px solid rgba(199, 168, 121, .34);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .nom-status-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        color: #79c49a;
+        background: rgba(121, 196, 154, .1);
+        border: 1px solid rgba(121, 196, 154, .25);
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-weight: 600;
+    }
+
+    .nom-status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #79c49a;
+        box-shadow: 0 0 8px rgba(121, 196, 154, .75);
+    }
+
+    .nom-title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(28px, 3.6vw, 40px);
+        font-weight: 600;
+        margin: 8px 0 6px;
+        color: #fff;
+    }
+
+    .nom-subtitle {
+        color: #a6a297;
+        font-size: 13px;
+        line-height: 1.65;
+        margin: 0;
+    }
+
+    .nom-svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+    }
+
+    .nom-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+        margin: 24px 0;
+    }
+
+    .nom-kpi {
+        background: #1f1f1c;
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 10px;
+        padding: 18px;
+        transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+    }
+
+    .nom-kpi:hover {
+        transform: translateY(-4px);
+        border-color: rgba(199, 168, 121, .45);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, .28);
+    }
+
+    .nom-kpi-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .nom-kpi-head small {
+        color: #a6a297;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .nom-kpi-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: rgba(199, 168, 121, .14);
+        color: #e5cfa4;
+    }
+
+    .nom-kpi-val {
+        display: block;
+        margin-top: 14px;
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+    .nom-pulse-box {
+        background: #1f1f1c;
+        border: 1px solid rgba(199, 168, 121, .24);
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin-bottom: 24px;
+    }
+
+    .nom-pulse-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+    .nom-pulse-top h3 {
+        margin: 0;
+        font-size: 13px;
+        color: #f3f0e9;
+    }
+
+    .nom-pulse-top span {
+        font-size: 12px;
+        color: #e5cfa4;
+        font-weight: 600;
+    }
+
+    .nom-bar-bg {
+        width: 100%;
+        height: 10px;
+        background: rgba(255, 255, 255, .07);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .nom-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #b6925a, #e5cfa4);
+        border-radius: 999px;
+        transition: width .65s ease;
+    }
+
+    .nom-table-wrap {
+        overflow-x: auto;
+        background: #1a1a18;
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 10px;
+        margin-top: 12px;
+    }
+
+    .nom-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .nom-table th {
+        padding: 13px 14px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #e5cfa4;
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+        background: rgba(255, 255, 255, .02);
+    }
+
+    .nom-table td {
+        padding: 14px;
+        font-size: 12px;
+        color: #ddd8ce;
+        border-bottom: 1px solid rgba(255, 255, 255, .05);
+        transition: background .18s ease;
+    }
+
+    .nom-table tbody tr:hover td {
+        background: rgba(199, 168, 121, .06);
+    }
+
+    .nom-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 26px;
+        color: #e5cfa4;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 1px solid rgba(199, 168, 121, .35);
+        transition: transform .2s ease, background .2s ease;
+    }
+
+    .nom-back-link:hover {
+        background: rgba(199, 168, 121, .14);
+        transform: translateX(-2px);
+    }
+
+    @media (max-width: 960px) {
+        .nom-kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .nom-kpi-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .nom-card-main {
+            padding: 20px 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% set base_total = 3200000 %}
+{% set comisiones_total = 650000 %}
+{% set quincena_total = base_total + comisiones_total %}
+{% set pct_com = ((comisiones_total / quincena_total) * 100)|round(0, 'floor')|int if quincena_total > 0 else 0 %}
+
+<div class="nom-shell">
+    <div class="nom-card-main">
+        <div class="nom-top-bar">
+            <span class="nom-pill">
+                <svg class="nom-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                </svg>
+                Gestión Humana
+            </span>
+            <span class="nom-status-tag">
+                <span class="nom-status-dot"></span>
+                Quincena activa
+            </span>
+        </div>
+
+        <h2 class="nom-title">Nómina, Sueldos y Comisiones</h2>
+        <p class="nom-subtitle">Control de pagos quincenales, aportes parafiscales y comisiones de asesores de diseño.
+        </p>
+
+        <div class="nom-kpi-grid">
+            <div class="nom-kpi">
+                <div class="nom-kpi-head">
+                    <small>Colaboradores</small>
+                    <span class="nom-kpi-icon">
+                        <svg class="nom-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                </div>
+                <strong class="nom-kpi-val" style="color: #fff;">2</strong>
+            </div>
+
+            <div class="nom-kpi">
+                <div class="nom-kpi-head">
+                    <small>Sueldos base</small>
+                    <span class="nom-kpi-icon">
+                        <svg class="nom-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                            <line x1="2" y1="10" x2="22" y2="10"></line>
+                        </svg>
+                    </span>
+                </div>
+                <strong class="nom-kpi-val" style="color: #e5cfa4;">${{ "{:,.0f}".format(base_total) }}</strong>
+            </div>
+
+            <div class="nom-kpi">
+                <div class="nom-kpi-head">
+                    <small>Comisiones ventas</small>
+                    <span class="nom-kpi-icon">
+                        <svg class="nom-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                            <polyline points="16 7 22 7 22 13"></polyline>
+                        </svg>
+                    </span>
+                </div>
+                <strong class="nom-kpi-val" style="color: #79c49a;">${{ "{:,.0f}".format(comisiones_total) }}</strong>
+            </div>
+
+            <div class="nom-kpi">
+                <div class="nom-kpi-head">
+                    <small>Total quincena</small>
+                    <span class="nom-kpi-icon">
+                        <svg class="nom-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </span>
+                </div>
+                <strong class="nom-kpi-val" style="color: #fff;">${{ "{:,.0f}".format(quincena_total) }}</strong>
+            </div>
+        </div>
+
+        <div class="nom-pulse-box">
+            <div class="nom-pulse-top">
+                <h3>Participación de comisiones sobre la liquidación quincenal</h3>
+                <span>{{ pct_com }}% en comisiones · ${{ "{:,.0f}".format(quincena_total) }} COP</span>
+            </div>
+            <div class="nom-bar-bg" aria-hidden="true">
+                <div class="nom-bar-fill" style="width: {{ pct_com }}%;"></div>
+            </div>
+        </div>
+
+        <div class="nom-table-wrap">
+            <table class="nom-table">
+                <thead>
+                    <tr>
+                        <th>Colaborador</th>
+                        <th>Cargo</th>
+                        <th>Sueldo Base</th>
+                        <th>Comisiones Ventas</th>
+                        <th>Total Quincena</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight: 600; color: #fff;">Carlos Mendoza</td>
+                        <td>Jefe de Bodega e Inventario</td>
+                        <td>$1,800,000</td>
+                        <td>$0</td>
+                        <td style="color: #e5cfa4; font-weight: 700;">$1,800,000</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 600; color: #fff;">Ana Sofía Restrepo</td>
+                        <td>Asesora Comercial / Diseño</td>
+                        <td>$1,400,000</td>
+                        <td style="color: #79c49a; font-weight: 600;">$650,000</td>
+                        <td style="color: #e5cfa4; font-weight: 700;">$2,050,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="nom-back-link">
+            ← Volver al Dashboard
+        </a>
     </div>
 </div>
 {% endblock %}

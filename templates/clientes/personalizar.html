@@ -1,68 +1,376 @@
 {% extends "base.html" %}
+
 {% block title %}Muebles Personalizados - Salome Muebles{% endblock %}
+
+{% block extra_css %}
+<style>
+    .custom-page {
+        max-width: 960px;
+        margin: 35px auto 75px;
+        padding: 0 20px;
+    }
+
+    .custom-card {
+        background: #191917;
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-radius: 12px;
+        padding: 2.5rem;
+        color: #f3f0e9;
+    }
+
+    .custom-badge {
+        display: inline-block;
+        background: rgba(182, 154, 120, .18);
+        color: #e0c9a5;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: .5px;
+    }
+
+    .custom-card h2 {
+        margin-top: 1rem;
+        margin-bottom: .5rem;
+        color: #fff;
+        font-family: Georgia, serif;
+        font-size: clamp(28px, 4vw, 38px);
+        font-weight: 400;
+    }
+
+    .custom-lead {
+        color: #aaa398;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 1.75rem;
+    }
+
+    .custom-flash {
+        padding: 13px 16px;
+        border-radius: 8px;
+        margin-bottom: 1.4rem;
+        font-size: 13px;
+        background: rgba(182, 154, 120, .14);
+        border: 1px solid rgba(182, 154, 120, .35);
+        color: #f3ead8;
+    }
+
+    .custom-preview-box {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 20px;
+        align-items: center;
+        background: #121210;
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 1.75rem;
+    }
+
+    .custom-preview-box img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+    }
+
+    .custom-preview-meta small {
+        display: block;
+        color: #c7a879;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .custom-preview-meta strong {
+        display: block;
+        font-size: 18px;
+        color: #fff;
+        margin-bottom: 6px;
+    }
+
+    .custom-preview-meta p {
+        margin: 0;
+        color: #a6a297;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .custom-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .custom-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .custom-field label {
+        display: block;
+        margin-bottom: 0.45rem;
+        color: #d6cfc2;
+        font-size: 12px;
+    }
+
+    .custom-field input,
+    .custom-field select,
+    .custom-field textarea {
+        width: 100%;
+        padding: 0.78rem 0.9rem;
+        background: #121212;
+        border: 1px solid #3c3a35;
+        color: #fff;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 13px;
+        box-sizing: border-box;
+    }
+
+    .custom-field input:focus,
+    .custom-field select:focus,
+    .custom-field textarea:focus {
+        outline: none;
+        border-color: #c7a879;
+    }
+
+    .custom-submit {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        font-size: 1rem;
+        background: #c7a879;
+        color: #171512;
+        border: none;
+        border-radius: 6px;
+        font-weight: 700;
+        letter-spacing: .5px;
+        cursor: pointer;
+        transition: filter .2s ease;
+    }
+
+    .custom-submit:hover {
+        filter: brightness(1.08);
+    }
+
+    @media (max-width: 720px) {
+        .custom-card {
+            padding: 1.5rem;
+        }
+
+        .custom-preview-box,
+        .custom-grid-2,
+        .custom-grid-3 {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="card" style="max-width: 800px; margin: 0 auto; padding: 2.5rem;">
-    <span
-        style="background: #3498db22; color: #3498db; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: bold;">Diseño
-        a la Medida</span>
-    <h2 style="margin-top: 1rem; color: #fff;">Crea el Mueble de tus Sueños</h2>
-    <p style="color: #aaa; margin-bottom: 2rem;">Cuéntanos las dimensiones de tu espacio, el tipo de madera y el acabado
-        que imaginas. Nuestro equipo de diseño de interiores te contactará con planos 3D y presupuesto.</p>
+<div class="custom-page">
+    <div class="custom-card">
 
-    <form method="POST">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.2rem;">
-            <div>
-                <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Tipo de Mueble:</label>
-                <select
-                    style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px;">
-                    <option>Sofá / Sala Modular</option>
-                    <option>Closet / Vestier</option>
-                    <option>Mesa de Comedor</option>
-                    <option>Escritorio / Estudio</option>
-                </select>
-            </div>
-            <div>
-                <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Madera Preferida:</label>
-                <select
-                    style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px;">
-                    <option>Roble Macizo</option>
-                    <option>Nogal Oscuro</option>
-                    <option>Teca Natural</option>
-                </select>
+        <span class="custom-badge">Diseño a la Medida</span>
+
+        <h2>Crea el Mueble de tus Sueños</h2>
+
+        <p class="custom-lead">
+            Cuéntanos las dimensiones de tu espacio, el tipo de madera y el acabado
+            que imaginas. Nuestro equipo de diseño de interiores te contactará
+            con planos 3D y presupuesto.
+        </p>
+
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+        {% for categoria, mensaje in mensajes %}
+        <div class="custom-flash" role="status">{{ mensaje }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="custom-preview-box">
+            <img id="previewMuebleImg"
+                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=85"
+                alt="Vista previa de referencia del mueble a medida">
+            <div class="custom-preview-meta">
+                <small>Referencia de diseño</small>
+                <strong id="previewMuebleTitulo">Selecciona un tipo de mueble</strong>
+                <p id="previewMuebleDetalle">
+                    Volumen estimado: <span id="previewVolumen">0.00 m³</span> ·
+                    Ingresa las medidas para calcular el espacio requerido.
+                </p>
             </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-bottom: 1.2rem;">
-            <div>
-                <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Ancho (cm):</label>
-                <input type="number" placeholder="Ej: 220"
-                    style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px;"
-                    required>
-            </div>
-            <div>
-                <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Profundidad (cm):</label>
-                <input type="number" placeholder="Ej: 90"
-                    style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px;"
-                    required>
-            </div>
-            <div>
-                <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Alto (cm):</label>
-                <input type="number" placeholder="Ej: 85"
-                    style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px;"
-                    required>
-            </div>
-        </div>
+        <form method="POST" action="{{ url_for('personalizar') }}" id="personalizarForm" data-configurator-form>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <div style="margin-bottom: 1.5rem;">
-            <label style="display: block; margin-bottom: 0.4rem; color: #ccc;">Detalles adicionales o referencias de
-                diseño:</label>
-            <textarea rows="4" placeholder="Describe texturas, colores de tapizado o especificaciones especiales..."
-                style="width: 100%; padding: 0.75rem; background: #121212; border: 1px solid #444; color: white; border-radius: 6px; resize: vertical;"></textarea>
-        </div>
+            <div class="custom-grid-2">
+                <div class="custom-field">
+                    <label for="tipo_mueble">Tipo de Mueble *</label>
+                    <select id="tipo_mueble" name="tipo_mueble" data-configurator-field="tipo_mueble" required>
+                        <option value="">Selecciona un mueble</option>
+                        <option value="Sofá / Sala Modular">Sofá / Sala Modular</option>
+                        <option value="Closet / Vestier">Closet / Vestier</option>
+                        <option value="Mesa de Comedor">Mesa de Comedor</option>
+                        <option value="Escritorio / Estudio">Escritorio / Estudio</option>
+                        <option value="Cocina Integral">Cocina Integral</option>
+                        <option value="Cama / Cabecero">Cama / Cabecero</option>
+                    </select>
+                </div>
 
-        <button type="submit" class="btn-accent"
-            style="width: 100%; padding: 0.85rem; font-size: 1.1rem; background: #2ecc71; color: #000; border-radius: 6px; font-weight: bold; cursor: pointer;">Enviar
-            Solicitud de Cotización 3D</button>
-    </form>
+                <div class="custom-field">
+                    <label for="madera">Madera Preferida *</label>
+                    <select id="madera" name="madera" data-configurator-field="madera" required>
+                        <option value="">Selecciona una madera</option>
+                        <option value="Roble Macizo">Roble Macizo</option>
+                        <option value="Nogal Oscuro">Nogal Oscuro</option>
+                        <option value="Teca Natural">Teca Natural</option>
+                        <option value="Flor Morado">Flor Morado</option>
+                        <option value="MDF RH / Melamina">MDF RH / Melamina</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="custom-grid-3">
+                <div class="custom-field">
+                    <label for="acabado">Acabado</label>
+                    <select id="acabado" name="acabado" data-configurator-field="acabado">
+                        <option value="Mate natural">Mate natural</option>
+                        <option value="Satinado">Satinado</option>
+                        <option value="Lacado">Lacado</option>
+                        <option value="Veta abierta">Veta abierta</option>
+                    </select>
+                </div>
+
+                <div class="custom-field">
+                    <label for="color">Color o tono</label>
+                    <input type="text" id="color" name="color" data-configurator-field="color" maxlength="80"
+                        placeholder="Ej. Miel cálido, humo, blanco mate">
+                </div>
+
+                <div class="custom-field">
+                    <label for="presupuesto_estimado">Presupuesto estimado (COP)</label>
+                    <input type="number" id="presupuesto_estimado" name="presupuesto_estimado" min="0" step="10000"
+                        placeholder="Ej: 3500000">
+                </div>
+            </div>
+
+            <div class="custom-grid-3">
+                <div class="custom-field">
+                    <label for="ancho">Ancho (cm) *</label>
+                    <input type="number" id="ancho" name="ancho" data-configurator-field="ancho" placeholder="Ej: 220"
+                        min="1" max="1000" step="0.1" inputmode="decimal" required>
+                </div>
+
+                <div class="custom-field">
+                    <label for="profundidad">Profundidad (cm) *</label>
+                    <input type="number" id="profundidad" name="profundidad" data-configurator-field="profundidad"
+                        placeholder="Ej: 90" min="1" max="1000" step="0.1" inputmode="decimal" required>
+                </div>
+
+                <div class="custom-field">
+                    <label for="alto">Alto (cm) *</label>
+                    <input type="number" id="alto" name="alto" data-configurator-field="alto" placeholder="Ej: 85"
+                        min="1" max="1000" step="0.1" inputmode="decimal" required>
+                </div>
+            </div>
+
+            <div class="custom-grid-3">
+                <div class="custom-field">
+                    <label for="nombre_cliente">Tu nombre *</label>
+                    <input type="text" id="nombre_cliente" name="nombre_cliente" maxlength="100" required
+                        value="{{ g.usuario.nombre_completo if g.usuario and g.usuario.nombre_completo else '' }}"
+                        placeholder="Nombre y apellido">
+                </div>
+
+                <div class="custom-field">
+                    <label for="telefono_cliente">Teléfono de contacto *</label>
+                    <input type="tel" id="telefono_cliente" name="telefono_cliente" maxlength="30" required
+                        placeholder="Ej. 300 123 4567">
+                </div>
+
+                <div class="custom-field">
+                    <label for="correo_cliente">Correo electrónico *</label>
+                    <input type="email" id="correo_cliente" name="correo_cliente" maxlength="150" required
+                        value="{{ g.usuario.correo if g.usuario and g.usuario.correo else session.get('user_email', '') }}"
+                        placeholder="correo@ejemplo.com">
+                </div>
+            </div>
+
+            <div class="custom-field" style="margin-bottom: 1.5rem;">
+                <label for="detalles">Detalles adicionales o referencias de diseño:</label>
+                <textarea id="detalles" name="detalles" data-configurator-field="detalles" rows="4" maxlength="2000"
+                    placeholder="Describe texturas, colores de tapizado o especificaciones especiales..."></textarea>
+                <small style="display: block; margin-top: 6px; color: #999;">
+                    Máximo 2000 caracteres.
+                </small>
+            </div>
+
+            <div id="configuratorMessage" role="status" aria-live="polite"
+                style="display: none; margin-bottom: 1rem; padding: 0.8rem; border-radius: 6px; font-size: 0.9rem;">
+            </div>
+
+            <button type="submit" id="submitPersonalizacion" class="custom-submit">
+                Enviar Solicitud de Cotización 3D
+            </button>
+
+        </form>
+
+    </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const selectTipo = document.getElementById("tipo_mueble");
+        const imgPreview = document.getElementById("previewMuebleImg");
+        const tituloPreview = document.getElementById("previewMuebleTitulo");
+        const volumenSpan = document.getElementById("previewVolumen");
+        const anchoInput = document.getElementById("ancho");
+        const profInput = document.getElementById("profundidad");
+        const altoInput = document.getElementById("alto");
+
+        const fotosTipo = {
+            "Sofá / Sala Modular": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=85",
+            "Closet / Vestier": "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=85",
+            "Mesa de Comedor": "https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=800&q=85",
+            "Escritorio / Estudio": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=85",
+            "Cocina Integral": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85",
+            "Cama / Cabecero": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=85"
+        };
+
+        function actualizarVistaPrevia() {
+            const tipo = selectTipo ? selectTipo.value : "";
+            if (tituloPreview) {
+                tituloPreview.textContent = tipo || "Selecciona un tipo de mueble";
+            }
+            if (imgPreview && tipo && fotosTipo[tipo]) {
+                imgPreview.src = fotosTipo[tipo];
+                imgPreview.alt = "Referencia de " + tipo;
+            }
+
+            const a = parseFloat(anchoInput && anchoInput.value) || 0;
+            const p = parseFloat(profInput && profInput.value) || 0;
+            const h = parseFloat(altoInput && altoInput.value) || 0;
+            if (volumenSpan) {
+                const m3 = (a * p * h) / 1000000;
+                volumenSpan.textContent = m3.toFixed(2) + " m³";
+            }
+        }
+
+        if (selectTipo) selectTipo.addEventListener("change", actualizarVistaPrevia);
+        [anchoInput, profInput, altoInput].forEach(function (inp) {
+            if (inp) inp.addEventListener("input", actualizarVistaPrevia);
+        });
+        actualizarVistaPrevia();
+    });
+</script>
 {% endblock %}

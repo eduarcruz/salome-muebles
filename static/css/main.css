@@ -1296,3 +1296,52 @@ textarea:focus {
         transform: none;
     }
 }
+
+/* =========================================
+   SALOMÉ MUEBLES
+   AJUSTE VISUAL DEL BOTÓN DE AYUDA
+   CORRECCIÓN ADITIVA
+========================================= */
+
+.salome-help-widget>summary {
+    width: auto;
+    height: auto;
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 17px;
+    border-radius: 30px;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 1.2;
+    box-sizing: border-box;
+}
+
+.salome-help-widget>summary span:first-child {
+    flex-shrink: 0;
+}
+
+.salome-help-widget>summary span:last-child {
+    display: inline-block;
+}
+
+@media (max-width: 600px) {
+
+    .salome-help-widget {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .salome-help-widget>summary {
+        min-height: 44px;
+        padding: 0 14px;
+        max-width: calc(100vw - 24px);
+    }
+
+}
+
+```[cite: 25]

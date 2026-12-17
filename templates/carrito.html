@@ -4,11 +4,25 @@
 
 {% block extra_css %}
 <style>
+    @keyframes cartStageIn {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
     .cart-page {
         max-width: 1200px;
         margin: auto;
         padding: 55px 24px 85px;
         color: #29251f;
+        overflow-x: clip;
+        animation: cartStageIn .6s cubic-bezier(.22, 1, .36, 1) both;
     }
 
     .cart-heading {
@@ -35,6 +49,27 @@
         font-size: 14px;
     }
 
+    .cart-guest-banner {
+        background: #f7f2e8;
+        border: 1px solid #e2d4bc;
+        border-radius: 6px;
+        padding: 14px 18px;
+        margin-bottom: 26px;
+        font-size: 13px;
+        color: #5d4c33;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .cart-guest-banner a {
+        color: #29251f;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
     .cart-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 340px;
@@ -50,15 +85,26 @@
         display: grid;
         grid-template-columns: 150px minmax(0, 1fr) auto;
         gap: 22px;
-        padding: 22px 0;
-        border-bottom: 1px solid #eae5dd;
+        padding: 22px 16px;
+        margin-bottom: 12px;
+        background: #fff;
+        border: 1px solid #ebe5dc;
+        border-radius: 8px;
         align-items: start;
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .cart-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(41, 37, 31, .07);
+        border-color: #d8ccb9;
     }
 
     .cart-item-image {
         width: 150px;
         height: 135px;
         background: #eeeae4;
+        border-radius: 6px;
         overflow: hidden;
     }
 
@@ -66,6 +112,12 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        display: block;
+        transition: transform .45s ease;
+    }
+
+    .cart-item:hover .cart-item-image img {
+        transform: scale(1.05);
     }
 
     .cart-no-image {
@@ -120,6 +172,8 @@
         display: flex;
         align-items: center;
         border: 1px solid #ddd7ce;
+        border-radius: 4px;
+        overflow: hidden;
     }
 
     .cart-quantity button {
@@ -129,6 +183,11 @@
         background: white;
         cursor: pointer;
         font-size: 17px;
+        transition: background .2s ease;
+    }
+
+    .cart-quantity button:hover {
+        background: #f5f2ed;
     }
 
     .cart-quantity span {
@@ -149,9 +208,12 @@
 
     .cart-summary {
         background: #f5f2ed;
+        border: 1px solid #e6dfd3;
+        border-radius: 8px;
         padding: 27px;
         position: sticky;
         top: 25px;
+        box-shadow: 0 10px 26px rgba(41, 37, 31, .05);
     }
 
     .cart-summary h2 {
@@ -188,16 +250,24 @@
         background: #29251f;
         color: white;
         border: none;
+        border-radius: 6px;
         font-family: inherit;
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 1px;
-        cursor: not-allowed;
-        opacity: .55;
+        cursor: pointer;
+        opacity: 1;
+        transition: background .2s ease, transform .2s ease;
+    }
+
+    .cart-checkout:hover:not(:disabled) {
+        background: #80643b;
+        transform: translateY(-1px);
     }
 
     .cart-checkout:disabled {
         cursor: not-allowed;
+        opacity: .55;
     }
 
     .cart-security-note {
@@ -216,10 +286,16 @@
         font-weight: 600;
     }
 
+    .cart-continue:hover {
+        text-decoration: underline;
+    }
+
     .cart-empty {
         padding: 70px 20px;
         text-align: center;
         background: #f5f2ed;
+        border: 1px solid #e6dfd3;
+        border-radius: 8px;
     }
 
     .cart-empty-icon {
@@ -243,6 +319,8 @@
         padding: 14px 25px;
         background: #29251f;
         color: white;
+        border-radius: 6px;
+        text-decoration: none;
     }
 
     .cart-clear {
@@ -258,8 +336,249 @@
         font-size: 11px;
     }
 
+    /* BLOQUES VISUALES INSPIRADOS EN EL VIDEO */
+    .cart-metrics-row {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .cart-metric-box {
+        background: #191612;
+        color: #f7f3ec;
+        border: 1px solid rgba(215, 183, 126, .34);
+        border-radius: 10px;
+        padding: 22px 20px;
+        text-align: center;
+        transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .cart-metric-box:hover {
+        transform: translateY(-4px);
+        border-color: #d7b66f;
+    }
+
+    .cart-metric-box strong {
+        display: block;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 30px;
+        color: #e5cfa4;
+        margin-bottom: 5px;
+    }
+
+    .cart-metric-box span {
+        font-size: 12px;
+        color: #d2cabd;
+    }
+
+    .cart-split-section {
+        margin-top: 42px;
+    }
+
+    .cart-split-card {
+        background: #191612;
+        color: #f6f2ea;
+        border-radius: 12px;
+        padding: 34px;
+        display: grid;
+        grid-template-columns: 1.05fr .95fr;
+        gap: 26px;
+        align-items: center;
+    }
+
+    .cart-split-card span {
+        color: #e5cfa4;
+        font-size: 10px;
+        letter-spacing: 2.4px;
+        text-transform: uppercase;
+        font-weight: 700;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .cart-split-card h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(30px, 4vw, 44px);
+        margin: 0 0 12px;
+        line-height: 1.08;
+    }
+
+    .cart-split-card p {
+        color: #d6cfc2;
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 0 0 20px;
+    }
+
+    .cart-split-btn {
+        display: inline-block;
+        background: #c5a46b;
+        color: #1f1b16;
+        text-decoration: none;
+        padding: 11px 20px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: background .2s ease, transform .2s ease;
+    }
+
+    .cart-split-btn:hover {
+        background: #d7b87e;
+        transform: translateY(-2px);
+    }
+
+    .cart-split-media {
+        border-radius: 8px;
+        overflow: hidden;
+        max-height: 260px;
+    }
+
+    .cart-split-media img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        display: block;
+        transition: transform .5s ease;
+    }
+
+    .cart-split-card:hover .cart-split-media img {
+        transform: scale(1.04);
+    }
+
+    .cart-giant-banner {
+        margin-top: 22px;
+        overflow: hidden;
+    }
+
+    .cart-giant-text {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(42px, 7.5vw, 84px);
+        font-weight: 700;
+        line-height: .95;
+        text-transform: uppercase;
+        color: #29251f;
+        transform: translate3d(0, 0, 0);
+        transition: transform .12s linear;
+        will-change: transform;
+    }
+
+    .cart-giant-text em {
+        font-style: normal;
+        color: #b18b45;
+    }
+
+    .cart-depth-box {
+        margin-top: 42px;
+        background: #f1ede5;
+        border: 1px solid #e6dfd3;
+        border-radius: 12px;
+        padding: 28px;
+    }
+
+    .cart-depth-track {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        align-items: center;
+        perspective: 900px;
+        margin-top: 16px;
+    }
+
+    .cart-depth-card {
+        background: #fff;
+        border: 1px solid #e2dbd0;
+        border-radius: 8px;
+        overflow: hidden;
+        opacity: .74;
+        transform: scale(.95) rotateY(3deg);
+        transition: transform .4s ease, opacity .4s ease, box-shadow .4s ease;
+    }
+
+    .cart-depth-card.is-focus {
+        opacity: 1;
+        transform: scale(1.02) rotateY(0deg);
+        border-color: #c5a46b;
+        box-shadow: 0 14px 28px rgba(41, 37, 31, .12);
+    }
+
+    .cart-depth-card img {
+        width: 100%;
+        height: 175px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .cart-depth-card-body {
+        padding: 15px;
+    }
+
+    .cart-depth-card-body small {
+        color: #b18b45;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 700;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .cart-depth-card-body h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 23px;
+        margin: 0 0 8px;
+    }
+
+    .cart-depth-card-body a {
+        color: #29251f;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: 1px solid #c5a46b;
+        padding-bottom: 2px;
+    }
+
+    .cart-depth-controls {
+        margin-top: 16px;
+        display: flex;
+        gap: 8px;
+    }
+
+    .cart-depth-btn {
+        background: #29251f;
+        color: #fff;
+        border: none;
+        padding: 9px 15px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background .2s ease;
+    }
+
+    .cart-depth-btn:hover {
+        background: #514637;
+    }
+
+    .cart-reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity .55s ease, transform .55s ease;
+    }
+
+    .cart-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
     @media(max-width: 850px) {
-        .cart-layout {
+
+        .cart-layout,
+        .cart-metrics-row,
+        .cart-split-card,
+        .cart-depth-track {
             grid-template-columns: 1fr;
         }
 
@@ -315,6 +634,13 @@
             para transformar tus espacios.
         </p>
     </header>
+
+    {% if not g.usuario %}
+    <div class="cart-guest-banner">
+        <span>Inicia sesión con tu cuenta de cliente para guardar tu carrito en Supabase y continuar al pago.</span>
+        <a href="{{ url_for('login') }}">Iniciar sesión →</a>
+    </div>
+    {% endif %}
 
     <div class="cart-layout">
 
@@ -376,9 +702,196 @@
 
     </div>
 
+    <!-- BLOQUE DE RESPALDO EN FILA -->
+    <section class="cart-metrics-row cart-reveal" aria-label="Ventajas de compra en Salomé Muebles">
+        <div class="cart-metric-box">
+            <strong>Validación</strong>
+            <span>Confirmamos inventario y envío antes de cobrar</span>
+        </div>
+        <div class="cart-metric-box">
+            <strong>A Medida</strong>
+            <span>Ajustes de tamaño y acabados según tu espacio</span>
+        </div>
+        <div class="cart-metric-box">
+            <strong>Asesoría</strong>
+            <span>Acompañamiento directo en cada etapa de tu pedido</span>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DIVIDIDA + TIPOGRAFÍA MONUMENTAL CON SCROLL -->
+    <section class="cart-split-section cart-reveal">
+        <div class="cart-split-card">
+            <div>
+                <span>Complementa tu selección</span>
+                <h2>¿Quieres adaptar medidas o acabados?</h2>
+                <p>
+                    Si buscas combinar tus piezas con un mueble diseñado a tu medida,
+                    nuestro equipo te orienta para armonizar todo el ambiente.
+                </p>
+                <a href="{{ url_for('personalizar') }}" class="cart-split-btn">Personalizar espacio →</a>
+            </div>
+            <div class="cart-split-media">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Inspiración de ambientes Salomé Muebles" loading="lazy">
+            </div>
+        </div>
+
+        <div class="cart-giant-banner">
+            <div class="cart-giant-text" id="cartGiantText">
+                ARMONÍA EN <em>CADA PIEZA</em><br>DE TU HOGAR
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRUSEL DE COMPLEMENTOS EN PERSPECTIVA -->
+    <section class="cart-depth-box cart-reveal" aria-label="Completa tu ambiente">
+        <span style="color:#b18b45;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
+            Completa tu ambiente
+        </span>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:34px;margin:6px 0 0;">
+            Ideas para combinar con tu compra
+        </h2>
+
+        <div class="cart-depth-track" id="cartDepthTrack">
+            <article class="cart-depth-card">
+                <img src="https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=800&q=85"
+                    alt="Comedores Salomé" loading="lazy">
+                <div class="cart-depth-card-body">
+                    <small>Espacio social</small>
+                    <h3>Comedores</h3>
+                    <a href="{{ url_for('catalogo') }}">Explorar colección →</a>
+                </div>
+            </article>
+
+            <article class="cart-depth-card is-focus">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85"
+                    alt="Salas Salomé" loading="lazy">
+                <div class="cart-depth-card-body">
+                    <small>Ambiente principal</small>
+                    <h3>Salas</h3>
+                    <a href="{{ url_for('catalogo') }}">Explorar colección →</a>
+                </div>
+            </article>
+
+            <article class="cart-depth-card">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=85"
+                    alt="Habitaciones Salomé" loading="lazy">
+                <div class="cart-depth-card-body">
+                    <small>Descanso</small>
+                    <h3>Habitaciones</h3>
+                    <a href="{{ url_for('catalogo') }}">Explorar colección →</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="cart-depth-controls">
+            <button type="button" class="cart-depth-btn" id="cartDepthPrev">← Anterior</button>
+            <button type="button" class="cart-depth-btn" id="cartDepthNext">Siguiente →</button>
+        </div>
+    </section>
+
 </main>
 {% endblock %}
 
 {% block extra_js %}
 <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const contenedorItems = document.getElementById("cartItems");
+        if (!contenedorItems) return;
+
+        function imagenMuebleCarrito(nombre) {
+            const c = (nombre || "").toLowerCase();
+            if (c.includes("cocina") || c.includes("alacena") || c.includes("isla") || c.includes("gabinete")) {
+                return "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=85";
+            }
+            if (c.includes("cama") || c.includes("cabecero") || c.includes("alcoba") || c.includes("habitacion") || c.includes("habitación") || c.includes("nocher")) {
+                return "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=85";
+            }
+            if (c.includes("closet") || c.includes("clóset") || c.includes("armario") || c.includes("ropero") || c.includes("vestier")) {
+                return "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=600&q=85";
+            }
+            if (c.includes("silla") || c.includes("poltrona") || c.includes("butaca") || c.includes("taburete")) {
+                return "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=600&q=85";
+            }
+            if (c.includes("comedor") || c.includes("mesa") || c.includes("aparador") || c.includes("buffet")) {
+                return "https://images.unsplash.com/photo-1617806118233-18e1c0c9aa2d?auto=format&fit=crop&w=600&q=85";
+            }
+            if (c.includes("escritorio") || c.includes("oficina") || c.includes("estudio") || c.includes("biblioteca") || c.includes("estante")) {
+                return "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=600&q=85";
+            }
+            return "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=85";
+        }
+
+        function protegerImagenesCarrito() {
+            contenedorItems.querySelectorAll(".cart-item").forEach(function (item) {
+                const titulo = item.querySelector("h3");
+                const nombre = titulo ? titulo.textContent : "";
+                const cajaImg = item.querySelector(".cart-item-image");
+                if (!cajaImg) return;
+
+                let img = cajaImg.querySelector("img");
+                if (!img) {
+                    cajaImg.innerHTML = '<img src="' + imagenMuebleCarrito(nombre) + '" alt="' + nombre.replace(/"/g, "") + '">';
+                    return;
+                }
+
+                img.addEventListener("error", function () {
+                    if (this.dataset.fallbackDone === "1") return;
+                    this.dataset.fallbackDone = "1";
+                    this.src = imagenMuebleCarrito(nombre);
+                });
+            });
+        }
+
+        const observador = new MutationObserver(protegerImagenesCarrito);
+        observador.observe(contenedorItems, { childList: true, subtree: true });
+        protegerImagenesCarrito();
+
+        /* SCROLL MONUMENTAL */
+        const cartGiant = document.getElementById("cartGiantText");
+        if (cartGiant) {
+            window.addEventListener("scroll", function () {
+                const rect = cartGiant.getBoundingClientRect();
+                const ratio = Math.max(-1, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height) - 0.5));
+                cartGiant.style.transform = "translate3d(" + (ratio * -36).toFixed(1) + "px, 0, 0)";
+            }, { passive: true });
+        }
+
+        /* CARRUSEL EN PERSPECTIVA */
+        const depthCards = Array.from(document.querySelectorAll("#cartDepthTrack .cart-depth-card"));
+        const prevBtn = document.getElementById("cartDepthPrev");
+        const nextBtn = document.getElementById("cartDepthNext");
+        let focusIdx = 1;
+
+        function renderDepth() {
+            depthCards.forEach(function (c, i) {
+                c.classList.toggle("is-focus", i === focusIdx);
+            });
+        }
+
+        if (prevBtn) prevBtn.addEventListener("click", function () {
+            focusIdx = (focusIdx - 1 + depthCards.length) % depthCards.length;
+            renderDepth();
+        });
+        if (nextBtn) nextBtn.addEventListener("click", function () {
+            focusIdx = (focusIdx + 1) % depthCards.length;
+            renderDepth();
+        });
+
+        /* REVEAL AL HACER SCROLL */
+        const revealObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".cart-reveal").forEach(function (el) {
+            revealObs.observe(el);
+        });
+    });
+</script>
 {% endblock %}

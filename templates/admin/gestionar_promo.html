@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block title %}Promoción del día | Centro Ejecutivo{% endblock %}
+
+{% block extra_css %}
+<style>
+    @keyframes promoFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .promo-shell {
+        max-width: 1040px;
+        margin: 34px auto 68px;
+        padding: 0 22px;
+        color: #f3f0e9;
+        font-family: 'Montserrat', Arial, sans-serif;
+        animation: promoFadeUp .45s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .promo-panel {
+        background: #171715;
+        border: 1px solid rgba(199, 168, 121, .28);
+        border-radius: 14px;
+        padding: 30px;
+        box-shadow: 0 20px 48px rgba(0, 0, 0, .35);
+    }
+
+    .promo-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .promo-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(182, 154, 120, .16);
+        color: #e0c9a5;
+        border: 1px solid rgba(182, 154, 120, .35);
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .promo-live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #79c49a;
+        background: rgba(121, 196, 154, .1);
+        border: 1px solid rgba(121, 196, 154, .25);
+        padding: 6px 12px;
+        border-radius: 999px;
+    }
+
+    .promo-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #79c49a;
+        box-shadow: 0 0 8px rgba(121, 196, 154, .75);
+    }
+
+    .promo-svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+    }
+
+    .promo-title {
+        margin: 18px 0 8px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(32px, 4vw, 44px);
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .promo-desc {
+        color: #a6a297;
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .promo-showcase-card {
+        margin-top: 26px;
+        padding: 26px;
+        border: 1px solid rgba(182, 154, 120, .38);
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(199, 168, 121, .14), rgba(32, 32, 29, .85));
+        transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .promo-showcase-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(229, 210, 181, .58);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, .3);
+    }
+
+    .promo-day-label {
+        margin: 0;
+        color: #e0c9a5;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    .promo-headline {
+        margin: 10px 0;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        color: #fff;
+        font-size: clamp(26px, 3.6vw, 38px);
+        font-weight: 600;
+        line-height: 1.15;
+    }
+
+    .promo-subnote {
+        margin: 0;
+        color: #b7ad9d;
+        font-size: 12.5px;
+    }
+
+    .promo-scope-box {
+        margin-top: 24px;
+        padding: 15px 18px;
+        border-left: 3px solid #c7a879;
+        border-radius: 0 8px 8px 0;
+        background: rgba(199, 168, 121, .08);
+        color: #d6cfc2;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .promo-scope-box strong {
+        color: #e4cba3;
+    }
+
+    .promo-actions {
+        margin-top: 26px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .promo-link-gold {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #171410;
+        background: #d7b77e;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 10px 16px;
+        border-radius: 8px;
+        transition: transform .2s ease, background .2s ease;
+    }
+
+    .promo-link-gold:hover {
+        background: #e6c996;
+        transform: translateY(-2px);
+    }
+
+    .promo-link-muted {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #c8c1b6;
+        border: 1px solid rgba(255, 255, 255, .14);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 8px;
+        transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .promo-link-muted:hover {
+        background: rgba(255, 255, 255, .06);
+        color: #fff;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="promo-shell">
+    <div class="promo-panel">
+        <div class="promo-top-row">
+            <span class="promo-badge">
+                <svg class="promo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m3 11 18-5v12L3 14v-3z"></path>
+                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                </svg>
+                Comunicación Comercial
+            </span>
+
+            <span class="promo-live-pill">
+                <span class="promo-live-dot"></span>
+                Consulta activa
+            </span>
+        </div>
+
+        <h1 class="promo-title">Promoción del día</h1>
+        <p class="promo-desc">
+            Consulta la promoción que actualmente comunica la tienda. Esta pantalla refleja la promoción diaria
+            configurada
+            en la aplicación; todavía no permite crear, editar ni publicar campañas desde el panel.
+        </p>
+
+        {% if promo_actual %}
+        <section class="promo-showcase-card">
+            <p class="promo-day-label">
+                {{ promo_actual.get('dia', 'Promoción vigente') }}
+            </p>
+            <h2 class="promo-headline">
+                {{ promo_actual.get('promo', 'No hay una promoción disponible.') }}
+            </h2>
+            <p class="promo-subnote">
+                Promoción informativa según el día de la semana.
+            </p>
+        </section>
+        {% else %}
+        <p style="margin-top:24px;color:#a6a297;font-size:13px;">No hay información de promoción disponible.</p>
+        {% endif %}
+
+        <div class="promo-scope-box">
+            <strong>Alcance actual:</strong> la promoción se calcula automáticamente y se muestra en
+            modo consulta. La gestión de campañas con fechas, productos, descuentos, condiciones y publicación requiere
+            un
+            módulo de datos y operaciones específico; no se simula aquí una edición que todavía no está conectada a
+            Supabase.
+        </div>
+
+        <div class="promo-actions">
+            <a href="{{ url_for('admin_dashboard') }}" class="promo-link-gold">← Volver al Centro Ejecutivo</a>
+            <a href="{{ url_for('index') }}" class="promo-link-muted">Ver promoción en la tienda ↗</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

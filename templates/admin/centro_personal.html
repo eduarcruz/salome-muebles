@@ -1,0 +1,841 @@
+{% extends "base.html" %}
+
+{% block title %}Centro de personal | Salomé Muebles{% endblock %}
+
+{% block extra_css %}
+<style>
+    @keyframes cpFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .centro-personal {
+        --oro: #b69a78;
+        --oro-claro: #e5d2b5;
+        --fondo: #171512;
+        --panel: #211e19;
+        --borde: rgba(229, 210, 181, .14);
+        --texto: #f5f0e8;
+        --suave: #aaa195;
+        color: var(--texto);
+        padding: 30px;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #171512, #242019);
+        animation: cpFadeUp .45s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .centro-personal * {
+        box-sizing: border-box
+    }
+
+    .cp-svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+    }
+
+    .cp-contenedor {
+        max-width: 1500px;
+        margin: auto
+    }
+
+    .cp-encabezado {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 28px
+    }
+
+    .cp-acciones-top {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .cp-marca {
+        color: var(--oro-claro);
+        letter-spacing: 5px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .cp-titulo {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(32px, 4vw, 46px);
+        font-weight: 600;
+        margin: 10px 0
+    }
+
+    .cp-subtitulo {
+        color: var(--suave);
+        font-size: 13px;
+        line-height: 1.7
+    }
+
+    .cp-volver {
+        color: var(--oro-claro);
+        text-decoration: none;
+        border: 1px solid var(--borde);
+        padding: 11px 16px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: transform .2s ease, background .2s ease;
+    }
+
+    .cp-volver:hover {
+        background: rgba(229, 210, 181, .1);
+        transform: translateY(-2px);
+    }
+
+    .cp-indicadores {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+        margin: 25px 0
+    }
+
+    .cp-indicador,
+    .cp-panel {
+        background: var(--panel);
+        border: 1px solid var(--borde);
+        border-radius: 13px;
+        padding: 21px;
+        transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+    }
+
+    .cp-indicador:hover {
+        transform: translateY(-4px);
+        border-color: rgba(229, 210, 181, .36);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+    }
+
+    .cp-indicador-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .cp-indicador span {
+        display: block;
+        color: var(--suave);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .cp-indicador-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: rgba(182, 154, 120, .14);
+        color: var(--oro-claro);
+    }
+
+    .cp-indicador strong {
+        display: block;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 34px;
+        font-weight: 600;
+        color: var(--oro-claro);
+        margin-top: 10px
+    }
+
+    .cp-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px
+    }
+
+    .cp-panel {
+        margin-bottom: 18px
+    }
+
+    .cp-panel:hover {
+        border-color: rgba(229, 210, 181, .28);
+    }
+
+    .cp-panel h2 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 26px;
+        font-weight: 600;
+        margin: 0 0 8px;
+        color: var(--oro-claro)
+    }
+
+    .cp-panel>p {
+        font-size: 12px;
+        color: var(--suave);
+        line-height: 1.6;
+        margin: 0 0 20px
+    }
+
+    .cp-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px
+    }
+
+    .cp-campo {
+        display: flex;
+        flex-direction: column;
+        gap: 7px
+    }
+
+    .cp-campo.completo {
+        grid-column: 1/-1
+    }
+
+    .cp-campo label {
+        font-size: 11px;
+        color: #d4c7b5;
+        font-weight: 600;
+    }
+
+    .cp-campo input,
+    .cp-campo select,
+    .cp-campo textarea {
+        width: 100%;
+        background: #15130f;
+        color: var(--texto);
+        border: 1px solid var(--borde);
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 12px;
+        outline: none;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .cp-campo select option {
+        background: #211e19
+    }
+
+    .cp-campo input:focus,
+    .cp-campo select:focus,
+    .cp-campo textarea:focus {
+        border-color: var(--oro);
+        box-shadow: 0 0 0 3px rgba(182, 154, 120, .14);
+    }
+
+    .cp-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        color: #d4c7b5;
+        cursor: pointer;
+    }
+
+    .cp-check input[type="checkbox"] {
+        width: auto;
+    }
+
+    .cp-boton {
+        background: linear-gradient(135deg, #c6aa83, #a88a62);
+        color: #211b13;
+        border: 0;
+        border-radius: 8px;
+        padding: 13px 18px;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: .8px;
+        cursor: pointer;
+        transition: transform .2s ease, filter .2s ease;
+    }
+
+    .cp-boton:hover {
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+    }
+
+    .cp-aviso {
+        padding: 13px 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-size: 12px
+    }
+
+    .cp-aviso.success {
+        background: #193326;
+        color: #a8e0bd
+    }
+
+    .cp-aviso.error {
+        background: #3b211e;
+        color: #efb4a9
+    }
+
+    .cp-tabla-wrap {
+        overflow-x: auto
+    }
+
+    .cp-tabla {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 720px
+    }
+
+    .cp-tabla th {
+        text-align: left;
+        color: var(--oro);
+        font-size: 10px;
+        font-weight: 600;
+        padding: 12px;
+        border-bottom: 1px solid var(--borde)
+    }
+
+    .cp-tabla td {
+        font-size: 11px;
+        color: #ded6ca;
+        padding: 13px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, .05);
+        transition: background .18s ease;
+    }
+
+    .cp-tabla tbody tr:hover td {
+        background: rgba(182, 154, 120, .06);
+    }
+
+    .cp-chip {
+        display: inline-block;
+        border: 1px solid var(--borde);
+        padding: 5px 8px;
+        border-radius: 20px;
+        color: var(--oro-claro);
+        font-size: 10px;
+        margin: 2px 4px 2px 0;
+    }
+
+    .cp-chip-area {
+        display: inline-block;
+        border: 1px solid rgba(229, 210, 181, .26);
+        background: rgba(229, 210, 181, .06);
+        padding: 4px 8px;
+        border-radius: 12px;
+        color: #d7c7ae;
+        font-size: 10px;
+        margin: 2px 4px 2px 0;
+    }
+
+    .cp-oficinas {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px
+    }
+
+    .cp-oficina {
+        background: #191713;
+        border: 1px solid var(--borde);
+        padding: 16px;
+        border-radius: 10px;
+        transition: transform .22s ease, border-color .22s ease;
+    }
+
+    .cp-oficina:hover {
+        transform: translateY(-3px);
+        border-color: rgba(229, 210, 181, .35);
+    }
+
+    .cp-oficina strong {
+        display: block;
+        font-size: 14px;
+        color: var(--oro-claro);
+        margin-bottom: 7px
+    }
+
+    .cp-oficina span {
+        display: block;
+        font-size: 10.5px;
+        color: var(--suave);
+        margin-bottom: 8px;
+    }
+
+    @media(max-width:900px) {
+        .cp-indicadores {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .cp-grid {
+            grid-template-columns: 1fr
+        }
+
+        .cp-oficinas {
+            grid-template-columns: repeat(2, 1fr)
+        }
+    }
+
+    @media(max-width:600px) {
+        .centro-personal {
+            padding: 18px 12px
+        }
+
+        .cp-indicadores,
+        .cp-oficinas {
+            grid-template-columns: 1fr
+        }
+
+        .cp-form {
+            grid-template-columns: 1fr
+        }
+
+        .cp-campo.completo {
+            grid-column: auto
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% set empleados_activos = empleados | selectattr('activo') | list %}
+<div class="centro-personal">
+    <div class="cp-contenedor">
+
+        <header class="cp-encabezado">
+            <div>
+                <div class="cp-marca">SALOMÉ MUEBLES · DIRECCIÓN GENERAL</div>
+                <h1 class="cp-titulo">Centro de control del personal</h1>
+                <p class="cp-subtitulo">Administración de empleados, roles, oficinas, áreas, cargos, permisos y equipos
+                    de trabajo.</p>
+            </div>
+            <div class="cp-acciones-top">
+                <a class="cp-volver" href="{{ url_for('admin_dashboard') }}">← Centro ejecutivo</a>
+                <a class="cp-volver" href="{{ url_for('admin_usuarios') }}">Gestión de usuarios</a>
+            </div>
+        </header>
+
+        {% with mensajes=get_flashed_messages(with_categories=true) %}
+        {% for categoria,mensaje in mensajes %}
+        <div class="cp-aviso {{ 'success' if categoria=='success' else 'error' }}">{{ mensaje }}</div>
+        {% endfor %}
+        {% endwith %}
+
+        <section class="cp-indicadores">
+            <article class="cp-indicador">
+                <div class="cp-indicador-top">
+                    <span>Empleados activos</span>
+                    <span class="cp-indicador-icon">
+                        <svg class="cp-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                </div>
+                <strong>{{ empleados_activos|length }}</strong>
+            </article>
+            <article class="cp-indicador">
+                <div class="cp-indicador-top">
+                    <span>Oficinas disponibles</span>
+                    <span class="cp-indicador-icon">
+                        <svg class="cp-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+                        </svg>
+                    </span>
+                </div>
+                <strong>{{ oficinas|length }} / 24</strong>
+            </article>
+            <article class="cp-indicador">
+                <div class="cp-indicador-top">
+                    <span>Áreas activas</span>
+                    <span class="cp-indicador-icon">
+                        <svg class="cp-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                    </span>
+                </div>
+                <strong>{{ areas|length }}</strong>
+            </article>
+            <article class="cp-indicador">
+                <div class="cp-indicador-top">
+                    <span>Equipos creados</span>
+                    <span class="cp-indicador-icon">
+                        <svg class="cp-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        </svg>
+                    </span>
+                </div>
+                <strong>{{ equipos|length }}</strong>
+            </article>
+        </section>
+
+        <div class="cp-grid">
+            <section class="cp-panel">
+                <h2>Asignar empleado a oficina, área y cargo</h2>
+                <p>Define el rol, la oficina, el cargo y el área específica. Cada colaborador operará según su nivel y
+                    área asignada.</p>
+                <form class="cp-form" method="POST" action="{{ url_for('admin_centro_personal') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="accion" value="asignar">
+
+                    <div class="cp-campo completo">
+                        <label>Empleado</label>
+                        <select name="usuario_id" required>
+                            <option value="">Seleccionar empleado</option>
+                            {% for e in empleados %}
+                            <option value="{{ e.usuario_id }}">
+                                {{ e.nombre_completo or e.correo }} · {{ e.correo }}{{ '' if e.activo else ' (Inactivo)'
+                                }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Rol del sistema</label>
+                        <select name="rol_id" required>
+                            <option value="">Seleccionar rol</option>
+                            {% for r in roles %}
+                            <option value="{{ r.id }}">{{ r.nombre|capitalize }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Oficina</label>
+                        <select name="oficina_id" id="cpOficina" required>
+                            <option value="">Seleccionar oficina</option>
+                            {% for o in oficinas %}
+                            <option value="{{ o.id }}">{{ o.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Área de la oficina</label>
+                        <select name="area_id" id="cpArea">
+                            <option value="">Selecciona un área</option>
+                            {% for a in areas %}
+                            <option value="{{ a.id }}" data-oficina="{{ a.oficina_id }}">{{ a.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Cargo habilitado</label>
+                        <select name="cargo_id">
+                            <option value="">Sin cargo por ahora</option>
+                            {% for c in cargos %}
+                            <option value="{{ c.id }}">{{ c.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Permiso individual adicional</label>
+                        <select name="permiso_id">
+                            <option value="">Sin permiso adicional</option>
+                            {% for p in permisos_catalogo %}
+                            <option value="{{ p.id }}">{{ p.codigo }}{% if p.descripcion %} - {{ p.descripcion }}{%
+                                endif %}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Estado de vinculación</label>
+                        <select name="estado_vinculacion">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <button class="cp-boton" type="submit">GUARDAR ASIGNACIÓN</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="cp-panel">
+                <h2>Crear equipo de trabajo</h2>
+                <p>Organiza equipos dentro de una oficina y área y asigna un líder que pertenezca a esa oficina.</p>
+                <form class="cp-form" method="POST" action="{{ url_for('admin_centro_personal') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="accion" value="crear_equipo">
+
+                    <div class="cp-campo completo">
+                        <label>Nombre del equipo</label>
+                        <input name="nombre_equipo" maxlength="120" placeholder="Ej. Equipo de catálogo y medios"
+                            required>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Oficina</label>
+                        <select name="oficina_equipo" id="cpOficinaEquipo" required>
+                            <option value="">Seleccionar oficina</option>
+                            {% for o in oficinas %}
+                            <option value="{{ o.id }}">{{ o.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Área</label>
+                        <select name="area_equipo" id="cpAreaEquipo">
+                            <option value="">Sin área</option>
+                            {% for a in areas %}
+                            <option value="{{ a.id }}" data-oficina="{{ a.oficina_id }}">{{ a.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <label>Descripción</label>
+                        <textarea name="descripcion_equipo" rows="2" maxlength="500"
+                            placeholder="Objetivo y funciones del equipo"></textarea>
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <label>Líder del equipo</label>
+                        <select name="lider_id">
+                            <option value="">Seleccionar posteriormente</option>
+                            {% for e in empleados %}
+                            <option value="{{ e.usuario_id }}">{{ e.nombre_completo or e.correo }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <button class="cp-boton" type="submit">CREAR EQUIPO</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <div class="cp-grid">
+            <section class="cp-panel">
+                <h2>Crear oficina o área</h2>
+                <p>Registra nuevas sedes/oficinas o áreas internas vinculadas a una oficina.</p>
+                <form class="cp-form" method="POST" action="{{ url_for('admin_centro_personal') }}"
+                    style="margin-bottom: 18px;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="accion" value="crear_oficina">
+
+                    <div class="cp-campo">
+                        <label>Nombre de la oficina</label>
+                        <input name="nombre_oficina" maxlength="120" placeholder="Ej. Oficina de Logística" required>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Nivel jerárquico</label>
+                        <input type="number" name="nivel_jerarquico" min="1" max="10" value="2">
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Oficina superior (opcional)</label>
+                        <select name="oficina_padre_id">
+                            <option value="">Dirección principal</option>
+                            {% for o in oficinas %}
+                            <option value="{{ o.id }}">{{ o.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Descripción</label>
+                        <input name="descripcion_oficina" maxlength="250" placeholder="Función principal de la oficina">
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <button class="cp-boton" type="submit">CREAR OFICINA</button>
+                    </div>
+                </form>
+
+                <form class="cp-form" method="POST" action="{{ url_for('admin_centro_personal') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="accion" value="crear_area">
+
+                    <div class="cp-campo">
+                        <label>Oficina del área</label>
+                        <select name="oficina_area" required>
+                            <option value="">Seleccionar oficina</option>
+                            {% for o in oficinas %}
+                            <option value="{{ o.id }}">{{ o.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Nombre del área</label>
+                        <input name="nombre_area" maxlength="120" placeholder="Ej. Despachos y rutas" required>
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <label>Descripción del área</label>
+                        <input name="descripcion_area" maxlength="250" placeholder="Alcance del área">
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <button class="cp-boton" type="submit">CREAR ÁREA</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="cp-panel">
+                <h2>Crear cargo</h2>
+                <p>Crea un cargo corporativo y vincúlalo opcionalmente a una oficina.</p>
+                <form class="cp-form" method="POST" action="{{ url_for('admin_centro_personal') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="accion" value="crear_cargo">
+
+                    <div class="cp-campo">
+                        <label>Nombre del cargo</label>
+                        <input name="nombre_cargo" maxlength="120" placeholder="Ej. Encargado de área" required>
+                    </div>
+
+                    <div class="cp-campo">
+                        <label>Nivel jerárquico</label>
+                        <input type="number" name="nivel_jerarquico_cargo" min="1" max="10" value="2">
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <label>Oficina asociada (opcional)</label>
+                        <select name="oficina_cargo_id">
+                            <option value="">Sin vincular a oficina por ahora</option>
+                            {% for o in oficinas %}
+                            <option value="{{ o.id }}">{{ o.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <label>Descripción del cargo</label>
+                        <textarea name="descripcion_cargo" rows="2" maxlength="400"
+                            placeholder="Responsabilidades principales del cargo"></textarea>
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <label class="cp-check">
+                            <input type="checkbox" name="es_cargo_responsable">
+                            Marcar como cargo responsable de la oficina seleccionada
+                        </label>
+                    </div>
+
+                    <div class="cp-campo completo">
+                        <button class="cp-boton" type="submit">CREAR CARGO</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <section class="cp-panel">
+            <h2>Directorio de personal y asignaciones</h2>
+            <p>Vista general de empleados y sus asignaciones vigentes de rol, oficina y cargo.</p>
+            <div class="cp-tabla-wrap">
+                <table class="cp-tabla">
+                    <thead>
+                        <tr>
+                            <th>Empleado</th>
+                            <th>Correo</th>
+                            <th>Rol</th>
+                            <th>Oficinas y cargos asignados</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in empleados %}
+                        {% set rol_match = roles | selectattr('id', 'equalto', e.rol_id) | list %}
+                        <tr>
+                            <td>{{ e.nombre_completo or 'Sin nombre' }}</td>
+                            <td>{{ e.correo }}</td>
+                            <td>
+                                <span class="cp-chip">
+                                    {{ (rol_match[0].nombre|capitalize) if rol_match else (e.rol_id or 'Sin rol') }}
+                                </span>
+                            </td>
+                            <td>
+                                {% set ns=namespace(items=[]) %}
+                                {% for a in asignaciones if a.usuario_id==e.usuario_id %}
+                                {% set of_match = oficinas | selectattr('id', 'equalto', a.oficina_id) | list %}
+                                {% set cg_match = cargos | selectattr('id', 'equalto', a.cargo_id) | list if a.cargo_id
+                                else [] %}
+                                {% set of_nombre = of_match[0].nombre if of_match else a.oficina_id %}
+                                {% set cg_nombre = (' · ' ~ cg_match[0].nombre) if cg_match else '' %}
+                                {% set ns.items = ns.items + [of_nombre ~ cg_nombre] %}
+                                {% endfor %}
+                                {% if ns.items %}
+                                {% for etiqueta in ns.items %}
+                                <span class="cp-chip">{{ etiqueta }}</span>
+                                {% endfor %}
+                                {% else %}
+                                Sin asignación
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="cp-chip">{{ 'Activo' if e.activo else 'Inactivo' }}</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cp-panel">
+            <h2>Las oficinas y áreas de Salomé Muebles</h2>
+            <p>Oficinas activas registradas en la base de datos y sus áreas vinculadas.</p>
+            <div class="cp-oficinas">
+                {% for o in oficinas %}
+                <article class="cp-oficina">
+                    <strong>{{ o.nombre }}</strong>
+                    <span>{{ o.descripcion or 'Área de trabajo corporativa' }}</span>
+                    <div>
+                        {% set areas_oficina = areas | selectattr('oficina_id', 'equalto', o.id) | list %}
+                        {% for ar in areas_oficina %}
+                        <span class="cp-chip-area">{{ ar.nombre }}</span>
+                        {% else %}
+                        <span style="font-size:10px; color:#8d8375;">Sin áreas creadas aún</span>
+                        {% endfor %}
+                    </div>
+                </article>
+                {% else %}
+                <p>No hay oficinas activas registradas.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<script>
+    (function () {
+        function filtrarAreas(oficinaSelect, areaSelect) {
+            if (!oficinaSelect || !areaSelect) return;
+            function actualizar() {
+                const oficina = oficinaSelect.value;
+                Array.from(areaSelect.options).forEach(function (opcion) {
+                    if (!opcion.value) { opcion.hidden = false; return; }
+                    opcion.hidden = opcion.dataset.oficina !== oficina;
+                });
+                if (areaSelect.selectedOptions.length && areaSelect.selectedOptions[0].hidden) {
+                    areaSelect.value = "";
+                }
+            }
+            oficinaSelect.addEventListener("change", actualizar);
+            actualizar();
+        }
+        filtrarAreas(document.getElementById("cpOficina"), document.getElementById("cpArea"));
+        filtrarAreas(document.getElementById("cpOficinaEquipo"), document.getElementById("cpAreaEquipo"));
+    })();
+</script>
+{% endblock %}

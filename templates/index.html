@@ -15,7 +15,7 @@
         max-height: 950px;
         overflow: hidden;
         isolation: isolate;
-        background: #171510;
+        background: #14120f;
         color: #fff;
     }
 
@@ -26,8 +26,8 @@
         z-index: 1;
         pointer-events: none;
         background:
-            linear-gradient(90deg, rgba(15, 13, 11, .72), rgba(15, 13, 11, .25) 52%, rgba(15, 13, 11, .05)),
-            linear-gradient(0deg, rgba(15, 13, 11, .45), transparent 48%);
+            linear-gradient(90deg, rgba(15, 13, 11, .76), rgba(15, 13, 11, .28) 54%, rgba(15, 13, 11, .08)),
+            linear-gradient(0deg, rgba(15, 13, 11, .52), transparent 48%);
     }
 
     .luxury-background {
@@ -152,8 +152,7 @@
     }
 
     /* ==========================================
-   LÁMPARA INTERACTIVA - DISEÑO ESCULTÓRICO
-   Se conserva el showroom original.
+   LÁMPARA INTERACTIVA 4K - AROS SUSPENDIDOS
 ========================================== */
 
     .lamp-welcome {
@@ -165,9 +164,8 @@
         justify-content: center;
         overflow: hidden;
         background:
-            radial-gradient(ellipse at 50% 36%, rgba(31, 25, 17, .18), rgba(5, 5, 4, .78) 76%),
-            rgba(7, 6, 5, .66);
-        transition: opacity 1.2s ease, visibility 1.2s ease, background 1.4s ease;
+            radial-gradient(circle at 54% 26%, rgba(255, 214, 138, .14), rgba(5, 6, 9, .86) 58%, rgba(3, 4, 6, .95) 100%);
+        transition: opacity 1.25s cubic-bezier(.22, 1, .36, 1), visibility 1.25s ease, background 1.2s ease;
     }
 
     .lamp-welcome.is-on {
@@ -182,141 +180,43 @@
         flex-direction: column;
         align-items: center;
         height: 100%;
-        width: min(760px, 100%);
-        filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45));
+        width: min(820px, 100%);
+        filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .65));
     }
 
-    /* Cable fino de suspensión */
-    .lamp-wire {
-        position: relative;
-        width: 1px;
-        height: clamp(55px, 10vh, 105px);
-        background: linear-gradient(90deg,
-                rgba(117, 83, 42, .8),
-                #f2d9a6 48%,
-                rgba(122, 88, 46, .8));
-        box-shadow: 0 0 3px rgba(255, 222, 166, .45);
+    .lamp-canvas-4k {
+        width: min(640px, 94vw);
+        height: min(470px, 56vh);
+        display: block;
+        pointer-events: none;
+        transition: filter 1.1s ease, transform 1.1s ease;
     }
 
-    /* Base superior de la luminaria */
-    .lamp-wire::before {
-        content: "";
-        position: absolute;
-        top: -2px;
-        left: 50%;
-        width: 72px;
-        height: 13px;
-        transform: translateX(-50%);
-        border-radius: 50%;
-        background: linear-gradient(180deg, #f5dfb1, #98703c 55%, #e7c88d);
-        box-shadow:
-            0 3px 10px rgba(0, 0, 0, .45),
-            0 0 20px rgba(226, 187, 119, .16);
-    }
-
-    /* Cuerpo central con acabado dorado */
-    .lamp-shade {
-        position: relative;
-        width: clamp(260px, 43vw, 520px);
-        height: clamp(105px, 17vw, 190px);
-        margin-top: 0;
-        background: transparent;
-        border: 0;
-        border-radius: 0;
-        clip-path: none;
-        box-shadow: none;
-        transform-style: preserve-3d;
-        transition: filter .9s ease, transform .9s ease;
-    }
-
-    /* Tres aros de cristal y metal dorado */
-    .lamp-shade::before {
-        content: "";
-        position: absolute;
-        inset: 8% 4% 30%;
-        border: clamp(7px, 1.15vw, 13px) solid #d8b36f;
-        border-radius: 50%;
-        transform: rotate(-8deg) perspective(500px) rotateX(8deg);
-        background:
-            repeating-linear-gradient(90deg,
-                rgba(255, 255, 255, .82) 0 2px,
-                rgba(255, 229, 174, .2) 2px 5px,
-                rgba(141, 100, 45, .6) 5px 7px,
-                rgba(255, 255, 255, .25) 7px 9px);
-        background-clip: padding-box;
-        box-shadow:
-            inset 0 2px 5px rgba(255, 255, 255, .8),
-            inset 0 -5px 9px rgba(104, 67, 25, .55),
-            0 0 9px rgba(255, 220, 153, .75),
-            0 0 25px rgba(255, 205, 124, .35),
-            0 8px 18px rgba(0, 0, 0, .45);
-    }
-
-    .lamp-shade::after {
-        content: "";
-        position: absolute;
-        inset: 39% 17% 0 17%;
-        border: clamp(7px, 1.1vw, 12px) solid #e2bf7d;
-        border-radius: 50%;
-        transform: rotate(8deg) perspective(500px) rotateX(8deg);
-        background:
-            repeating-linear-gradient(90deg,
-                rgba(255, 255, 255, .86) 0 2px,
-                rgba(255, 226, 170, .3) 2px 5px,
-                rgba(152, 109, 48, .55) 5px 7px,
-                rgba(255, 255, 255, .28) 7px 9px);
-        background-clip: padding-box;
-        box-shadow:
-            inset 0 2px 5px rgba(255, 255, 255, .8),
-            inset 0 -5px 9px rgba(104, 67, 25, .55),
-            0 0 12px rgba(255, 220, 153, .75),
-            0 0 28px rgba(255, 205, 124, .38),
-            0 8px 18px rgba(0, 0, 0, .45);
-    }
-
-    /* Luz interior cálida */
-    .lamp-bulb {
-        position: absolute;
-        top: 43%;
-        left: 50%;
-        width: 11px;
-        height: 11px;
-        margin: 0;
-        transform: translateX(-50%);
-        border-radius: 50%;
-        background: #ffe8b8;
-        opacity: .24;
-        box-shadow: 0 0 0 rgba(255, 224, 170, 0);
-        transition: all .9s ease;
-    }
-
-    /* Proyección de luz hacia la sala original */
     .lamp-light-beam {
         position: absolute;
         z-index: 0;
-        top: clamp(155px, 26vh, 270px);
-        left: 50%;
-        width: min(90vw, 1050px);
-        height: min(72vw, 700px);
+        top: clamp(135px, 23vh, 240px);
+        left: 52%;
+        width: min(96vw, 1180px);
+        height: min(78vw, 760px);
         transform: translateX(-50%);
         background:
             radial-gradient(ellipse at 50% 0%,
-                rgba(255, 235, 191, .54) 0%,
-                rgba(255, 218, 158, .28) 24%,
-                rgba(255, 198, 119, .12) 48%,
-                transparent 74%);
-        filter: blur(8px);
+                rgba(255, 232, 180, .68) 0%,
+                rgba(255, 205, 125, .34) 28%,
+                rgba(255, 184, 92, .14) 52%,
+                transparent 76%);
+        filter: blur(14px);
         opacity: 0;
         pointer-events: none;
-        transition: opacity 1.6s ease;
+        transition: opacity 1.35s ease, transform 1.35s ease;
     }
 
-    /* Cadena y tirador */
     .lamp-pull {
         position: absolute;
         z-index: 3;
-        top: calc(clamp(55px, 10vh, 105px) + clamp(105px, 17vw, 190px) - 4px);
-        left: calc(50% + clamp(75px, 12vw, 145px));
+        top: calc(min(470px, 56vh) - 66px);
+        left: calc(50% + clamp(70px, 11vw, 130px));
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -334,34 +234,34 @@
         width: 2px;
         height: 105px;
         background: repeating-linear-gradient(to bottom,
-                #f1d39b 0 2px,
-                #9d743f 2px 4px,
+                #f6dc9f 0 2px,
+                #a3793f 2px 4px,
                 transparent 4px 7px);
-        filter: drop-shadow(0 0 3px rgba(255, 215, 148, .55));
+        filter: drop-shadow(0 0 4px rgba(255, 214, 138, .65));
         transition: height .3s ease;
     }
 
     .lamp-handle {
-        width: 13px;
-        height: 23px;
-        border-radius: 50% 50% 5px 5px;
-        background: linear-gradient(90deg, #a77d48, #f0d2a2, #967044);
+        width: 14px;
+        height: 24px;
+        border-radius: 50% 50% 6px 6px;
+        background: linear-gradient(90deg, #a77d48, #f5d8a6, #967044);
         box-shadow:
-            0 2px 8px rgba(0, 0, 0, .4),
-            0 0 9px rgba(255, 213, 145, .2);
+            0 4px 12px rgba(0, 0, 0, .55),
+            0 0 14px rgba(255, 213, 145, .35);
     }
 
     .lamp-instruction {
         position: absolute;
         z-index: 2;
-        bottom: 15%;
+        bottom: 13%;
         left: 50%;
         transform: translateX(-50%);
-        width: min(90%, 430px);
+        width: min(90%, 450px);
         text-align: center;
         color: white;
         pointer-events: none;
-        text-shadow: 0 3px 20px rgba(0, 0, 0, .75);
+        text-shadow: 0 3px 22px rgba(0, 0, 0, .85);
     }
 
     .lamp-instruction small {
@@ -370,7 +270,7 @@
         letter-spacing: 4px;
         color: #e7c99e;
         text-transform: uppercase;
-        margin-bottom: 13px;
+        margin-bottom: 12px;
     }
 
     .lamp-instruction strong {
@@ -382,35 +282,29 @@
 
     .lamp-instruction span {
         display: block;
-        font-size: 10px;
-        letter-spacing: 1px;
+        font-size: 11px;
+        letter-spacing: .8px;
         margin-top: 12px;
-        color: rgba(255, 255, 255, .85);
+        color: rgba(255, 255, 255, .88);
     }
 
     .lamp-welcome.lamp-lit {
-        background: rgba(12, 11, 9, .08);
+        background: rgba(12, 11, 9, .04);
     }
 
     .lamp-welcome.lamp-lit .lamp-light-beam {
         opacity: 1;
+        transform: translateX(-50%) scale(1.06);
     }
 
-    .lamp-welcome.lamp-lit .lamp-bulb {
-        opacity: 1;
-        box-shadow:
-            0 0 25px 12px rgba(255, 224, 170, .85),
-            0 0 85px 35px rgba(255, 211, 143, .38);
-    }
-
-    .lamp-welcome.lamp-lit .lamp-shade {
-        filter: brightness(1.45) saturate(1.12);
-        transform: scale(1.025);
+    .lamp-welcome.lamp-lit .lamp-canvas-4k {
+        filter: brightness(1.32) contrast(1.06) drop-shadow(0 0 36px rgba(255, 212, 130, .75));
+        transform: scale(1.03);
     }
 
     .lamp-welcome.lamp-lit .lamp-instruction {
         opacity: 0;
-        transition: opacity .6s ease;
+        transition: opacity .55s ease;
     }
 
     /* ==========================================
@@ -497,6 +391,217 @@
         color: rgba(255, 255, 255, .8);
         font-size: 11px;
         line-height: 1.8;
+    }
+
+    /* ==========================================
+   BLOQUES INSPIRADOS EN EL VIDEO
+========================================== */
+
+    .home-metrics-strip {
+        background: #171411;
+        padding: 36px 7%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        border-top: 1px solid rgba(217, 183, 127, .22);
+        border-bottom: 1px solid rgba(217, 183, 127, .22);
+    }
+
+    .home-metric-item {
+        background: #201c17;
+        border: 1px solid rgba(217, 183, 127, .28);
+        border-radius: 8px;
+        padding: 22px 20px;
+        text-align: center;
+        color: #fff;
+        transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .home-metric-item:hover {
+        transform: translateY(-4px);
+        border-color: #d9b77f;
+    }
+
+    .home-metric-item strong {
+        display: block;
+        font-family: var(--font-title, Georgia, serif);
+        font-size: 36px;
+        font-weight: 400;
+        color: #d9b77f;
+        margin-bottom: 6px;
+    }
+
+    .home-metric-item span {
+        font-size: 12px;
+        color: rgba(255, 255, 255, .78);
+        letter-spacing: .5px;
+    }
+
+    .home-split-showcase {
+        padding: 78px 7% 44px;
+        background: #f4f0e9;
+    }
+
+    .home-split-box {
+        background: #171411;
+        color: #fff;
+        border-radius: 10px;
+        padding: 36px;
+        display: grid;
+        grid-template-columns: 1.05fr .95fr;
+        gap: 28px;
+        align-items: center;
+    }
+
+    .home-split-box span {
+        color: #d9b77f;
+        font-size: 10px;
+        letter-spacing: 3.5px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .home-split-box h2 {
+        margin: 0 0 14px;
+        font-family: var(--font-title, Georgia, serif);
+        font-size: clamp(34px, 4.4vw, 52px);
+        font-weight: 400;
+        line-height: 1.05;
+    }
+
+    .home-split-box p {
+        margin: 0 0 22px;
+        color: rgba(255, 255, 255, .8);
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .home-split-media {
+        border-radius: 8px;
+        overflow: hidden;
+        max-height: 320px;
+    }
+
+    .home-split-media img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        display: block;
+        transition: transform .6s ease;
+    }
+
+    .home-split-box:hover .home-split-media img {
+        transform: scale(1.04);
+    }
+
+    .home-giant-statement {
+        margin-top: 24px;
+        overflow: hidden;
+    }
+
+    .home-giant-statement-text {
+        font-family: var(--font-title, Georgia, serif);
+        font-size: clamp(46px, 8vw, 94px);
+        line-height: .94;
+        text-transform: uppercase;
+        color: #27221c;
+        transform: translate3d(0, 0, 0);
+        transition: transform .12s linear;
+        will-change: transform;
+    }
+
+    .home-giant-statement-text em {
+        font-style: normal;
+        color: #a17e4e;
+    }
+
+    .home-cube-section {
+        padding: 48px 7% 82px;
+        background: #f4f0e9;
+    }
+
+    .home-cube-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        align-items: center;
+        perspective: 900px;
+    }
+
+    .home-cube-card {
+        background: #fff;
+        border: 1px solid #e4ddd2;
+        border-radius: 8px;
+        overflow: hidden;
+        opacity: .74;
+        transform: scale(.94) rotateY(4deg);
+        transition: transform .45s ease, opacity .45s ease, box-shadow .45s ease;
+    }
+
+    .home-cube-card.is-focus {
+        opacity: 1;
+        transform: scale(1.02) rotateY(0deg);
+        border-color: #c5a46b;
+        box-shadow: 0 16px 34px rgba(39, 34, 28, .12);
+        z-index: 2;
+    }
+
+    .home-cube-card img {
+        width: 100%;
+        height: 215px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .home-cube-body {
+        padding: 18px;
+    }
+
+    .home-cube-body small {
+        color: #a17e4e;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .home-cube-body h3 {
+        margin: 0 0 8px;
+        font-family: var(--font-title, Georgia, serif);
+        font-size: 25px;
+        font-weight: 400;
+    }
+
+    .home-cube-body a {
+        color: #27221c;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        border-bottom: 1px solid #c5a46b;
+        padding-bottom: 3px;
+    }
+
+    .home-cube-controls {
+        margin-top: 18px;
+        display: flex;
+        gap: 10px;
+    }
+
+    .home-cube-btn {
+        background: #27221c;
+        color: #fff;
+        border: 1px solid #27221c;
+        padding: 9px 16px;
+        border-radius: 24px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: background .2s ease;
+    }
+
+    .home-cube-btn:hover {
+        background: #4b4135;
     }
 
     /* ==========================================
@@ -658,8 +763,14 @@
             width: 70%;
         }
 
-        .luxury-categories {
+        .luxury-categories,
+        .home-metrics-strip,
+        .home-cube-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .home-split-box {
+            grid-template-columns: 1fr;
         }
     }
 
@@ -682,7 +793,9 @@
             font-size: 12px;
         }
 
-        .luxury-categories {
+        .luxury-categories,
+        .home-metrics-strip,
+        .home-cube-grid {
             grid-template-columns: 1fr;
         }
 
@@ -698,13 +811,19 @@
             width: 100%;
         }
 
+        .lamp-canvas-4k {
+            width: 96vw;
+            height: 44vh;
+        }
+
         .lamp-instruction {
             bottom: 10%;
             width: 88%;
         }
 
         .lamp-pull {
-            left: calc(50% + 72px);
+            top: 38vh;
+            left: calc(50% + 66px);
         }
 
         .lamp-light-beam {
@@ -750,9 +869,7 @@
 
         <div class="lamp-stage">
 
-            <div class="lamp-wire"></div>
-            <div class="lamp-shade"></div>
-            <div class="lamp-bulb"></div>
+            <canvas id="lampCanvas4K" class="lamp-canvas-4k" width="1600" height="1100" aria-hidden="true"></canvas>
 
             <div class="lamp-pull" id="lampPull" role="button" tabindex="0"
                 aria-label="Tirar de la cadena para encender la lámpara">
@@ -830,6 +947,26 @@
 
 
 <!-- ==========================================
+     DESTACADOS EN FILA
+========================================== -->
+
+<section class="home-metrics-strip" aria-label="Propuesta de Salomé Muebles">
+    <div class="home-metric-item">
+        <strong>A Medida</strong>
+        <span>Adaptamos proporciones y acabados a tu hogar</span>
+    </div>
+    <div class="home-metric-item">
+        <strong>Ambientes</strong>
+        <span>Soluciones integrales para sala, comedor y alcoba</span>
+    </div>
+    <div class="home-metric-item">
+        <strong>Acompañamiento</strong>
+        <span>Asesoría cercana desde la elección hasta la entrega</span>
+    </div>
+</section>
+
+
+<!-- ==========================================
      AMBIENTES
 ========================================== -->
 
@@ -875,6 +1012,86 @@
 
     </div>
 
+</section>
+
+
+<!-- ==========================================
+     SECCIÓN DIVIDIDA + TIPOGRAFÍA CON SCROLL
+========================================== -->
+
+<section class="home-split-showcase">
+    <div class="home-split-box">
+        <div>
+            <span>Diseño interior y mobiliario</span>
+            <h2>Haz crecer la armonía de tu hogar</h2>
+            <p>
+                Combina piezas listas con propuestas personalizadas para darle identidad,
+                calidez y funcionalidad a cada rincón de tu casa o apartamento.
+            </p>
+            <a href="{{ url_for('personalizar') }}" class="luxury-primary">
+                Personalizar mi espacio ↗
+            </a>
+        </div>
+        <div class="home-split-media">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85"
+                alt="Detalle de interiorismo Salomé Muebles" loading="lazy">
+        </div>
+    </div>
+
+    <div class="home-giant-statement">
+        <div class="home-giant-statement-text" id="homeGiantText">
+            TRANSFORMA TU <em>HOGAR</em><br>AL SIGUIENTE NIVEL
+        </div>
+    </div>
+</section>
+
+
+<!-- ==========================================
+     CARRUSEL CON PROFUNDIDAD
+========================================== -->
+
+<section class="home-cube-section" aria-label="Colecciones en perspectiva">
+    <div class="luxury-section-header" style="margin-bottom: 28px;">
+        <span>Explora más estilos</span>
+        <h2>Ambientes que conectan contigo</h2>
+    </div>
+
+    <div class="home-cube-grid" id="homeCubeGrid">
+        <article class="home-cube-card">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85"
+                alt="Cocinas y espacios funcionales" loading="lazy">
+            <div class="home-cube-body">
+                <small>Espacio funcional</small>
+                <h3>Cocinas y alacenas</h3>
+                <a href="{{ url_for('catalogo') }}">Ver en catálogo →</a>
+            </div>
+        </article>
+
+        <article class="home-cube-card is-focus">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+                alt="Salas y mobiliario principal" loading="lazy">
+            <div class="home-cube-body">
+                <small>Espacio principal</small>
+                <h3>Salas contemporáneas</h3>
+                <a href="{{ url_for('catalogo') }}">Ver en catálogo →</a>
+            </div>
+        </article>
+
+        <article class="home-cube-card">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+                alt="Estudios y oficinas" loading="lazy">
+            <div class="home-cube-body">
+                <small>Espacio de enfoque</small>
+                <h3>Estudios y oficinas</h3>
+                <a href="{{ url_for('catalogo') }}">Ver en catálogo →</a>
+            </div>
+        </article>
+    </div>
+
+    <div class="home-cube-controls">
+        <button type="button" class="home-cube-btn" id="homeCubePrev">← Anterior</button>
+        <button type="button" class="home-cube-btn" id="homeCubeNext">Siguiente →</button>
+    </div>
 </section>
 
 
@@ -930,6 +1147,96 @@
     document.addEventListener("DOMContentLoaded", function () {
 
         /* ==========================================
+           RENDER 4K DE LÁMPARA SUSPENDIDA DE AROS
+        ========================================== */
+
+        const canvas = document.getElementById("lampCanvas4K");
+        let intensidadLuz = 0.42;
+        let objetivoLuz = 0.42;
+
+        function dibujarLuminaria4K(glow) {
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const cx = w * 0.52;
+            const haloRadio = w * (0.24 + glow * 0.16);
+            const halo = ctx.createRadialGradient(cx, h * 0.36, 12, cx, h * 0.38, haloRadio);
+            halo.addColorStop(0, "rgba(255, 224, 152, " + (0.25 + glow * 0.48) + ")");
+            halo.addColorStop(0.45, "rgba(255, 195, 105, " + (0.10 + glow * 0.24) + ")");
+            halo.addColorStop(1, "rgba(255, 180, 80, 0)");
+            ctx.fillStyle = halo;
+            ctx.fillRect(0, 0, w, h);
+
+            const aros = [
+                { x: cx - 10, y: 390, rx: 330, ry: 88, rot: -0.24, grosor: 24, susp: [0.58, 0.86] },
+                { x: cx + 18, y: 525, rx: 245, ry: 68, rot: -0.34, grosor: 21, susp: [0.64, 0.84] },
+                { x: cx + 8, y: 660, rx: 165, ry: 48, rot: -0.44, grosor: 18, susp: [0.72] }
+            ];
+
+            aros.forEach(function (aro) {
+                aro.susp.forEach(function (frac) {
+                    const ang = (frac - 0.5) * Math.PI * 1.4;
+                    const px = aro.x + Math.cos(ang) * aro.rx * Math.cos(aro.rot) - Math.sin(ang) * aro.ry * Math.sin(aro.rot);
+                    const py = aro.y + Math.cos(ang) * aro.rx * Math.sin(aro.rot) + Math.sin(ang) * aro.ry * Math.cos(aro.rot);
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.moveTo(cx, 0);
+                    ctx.lineTo(px, py);
+                    ctx.strokeStyle = "rgba(232, 214, 180, " + (0.34 + glow * 0.35) + ")";
+                    ctx.lineWidth = 2.2;
+                    ctx.stroke();
+                    ctx.restore();
+                });
+            });
+
+            aros.forEach(function (aro) {
+                ctx.save();
+                ctx.translate(aro.x, aro.y);
+                ctx.rotate(aro.rot);
+
+                ctx.shadowColor = "rgba(255, 204, 112, " + (0.45 + glow * 0.55) + ")";
+                ctx.shadowBlur = 18 + glow * 34;
+
+                const gradMetal = ctx.createLinearGradient(-aro.rx, -aro.ry, aro.rx, aro.ry);
+                gradMetal.addColorStop(0, "#fff4d2");
+                gradMetal.addColorStop(0.35, "#dfb567");
+                gradMetal.addColorStop(0.7, "#a87932");
+                gradMetal.addColorStop(1, "#f7dc9f");
+
+                ctx.beginPath();
+                ctx.ellipse(0, 0, aro.rx, aro.ry, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = gradMetal;
+                ctx.lineWidth = aro.grosor;
+                ctx.stroke();
+
+                ctx.shadowBlur = 8 + glow * 18;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, aro.rx, aro.ry, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = "rgba(255, 248, 224, " + (0.55 + glow * 0.45) + ")";
+                ctx.lineWidth = Math.max(4, aro.grosor * 0.28);
+                ctx.stroke();
+
+                ctx.restore();
+            });
+        }
+
+        function animarLuminaria() {
+            intensidadLuz += (objetivoLuz - intensidadLuz) * 0.12;
+            dibujarLuminaria4K(intensidadLuz);
+            requestAnimationFrame(animarLuminaria);
+        }
+
+        dibujarLuminaria4K(intensidadLuz);
+        requestAnimationFrame(animarLuminaria);
+
+
+        /* ==========================================
            MOVIMIENTO CINEMATOGRÁFICO DEL SHOWROOM
         ========================================== */
 
@@ -979,12 +1286,13 @@
                 if (lampActivated) return;
 
                 lampActivated = true;
+                objetivoLuz = 1.0;
 
                 lampWelcome.classList.add("lamp-lit");
 
                 window.setTimeout(function () {
                     lampWelcome.classList.add("is-on");
-                }, 1500);
+                }, 1450);
 
             }
 
@@ -995,6 +1303,7 @@
                 dragging = true;
                 startY = event.clientY;
                 distance = 0;
+                objetivoLuz = 0.72;
 
                 lampPull.setPointerCapture(event.pointerId);
 
@@ -1021,6 +1330,7 @@
 
                 dragging = false;
                 distance = 0;
+                objetivoLuz = 0.42;
                 lampChain.style.height = "105px";
 
             }
@@ -1105,6 +1415,39 @@
 
             });
         }
+
+        /* ==========================================
+           SCROLL MONUMENTAL + CARRUSEL EN PROFUNDIDAD
+        ========================================== */
+
+        const giantText = document.getElementById("homeGiantText");
+        if (giantText) {
+            window.addEventListener("scroll", function () {
+                const rect = giantText.getBoundingClientRect();
+                const ratio = Math.max(-1, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height) - 0.5));
+                giantText.style.transform = "translate3d(" + (ratio * -40).toFixed(1) + "px, 0, 0)";
+            }, { passive: true });
+        }
+
+        const cubeCards = Array.from(document.querySelectorAll("#homeCubeGrid .home-cube-card"));
+        const cubePrev = document.getElementById("homeCubePrev");
+        const cubeNext = document.getElementById("homeCubeNext");
+        let focusIdx = 1;
+
+        function actualizarEnfoque() {
+            cubeCards.forEach(function (c, i) {
+                c.classList.toggle("is-focus", i === focusIdx);
+            });
+        }
+
+        if (cubePrev) cubePrev.addEventListener("click", function () {
+            focusIdx = (focusIdx - 1 + cubeCards.length) % cubeCards.length;
+            actualizarEnfoque();
+        });
+        if (cubeNext) cubeNext.addEventListener("click", function () {
+            focusIdx = (focusIdx + 1) % cubeCards.length;
+            actualizarEnfoque();
+        });
 
     });
 </script>
