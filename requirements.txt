@@ -36,3 +36,4 @@ typing_extensions==4.16.0
 websockets==15.0.1
 Werkzeug==3.1.9
 yarl==1.25.1
+gunicorn
